@@ -458,10 +458,10 @@ The project follows PEP 8 coding standards for Python code.
 ### Development Team
 - **Tushar Neje**: System Design, Architecture, Backend Development (Python Django), Database Design & Development (MySQL)
 - **Neha Patil**: Frontend Development (HTML, CSS, Bootstrap, JavaScript)
-
 ### Support & Contributions
-- **Hrusheekesh Neje**: UX/UI Design & Suggestions
-- **Vivek Nagarale**: Testing & Quality Assurance
+- **Hrusheekesh Neje**: UX/UI Design & Suggestions [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/hrusheekesh-neje-83624419b/)
+- **Vivek Nagarale**: Testing & Quality Assurance [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/vivek-nagarale-530864113/)
+
 
 ## Support & Contact
 
