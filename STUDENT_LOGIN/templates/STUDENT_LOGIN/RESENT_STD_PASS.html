@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://kit.fontawesome.com/c130a7452a.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet" />
+    <title>Login As a Student</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" />
+
+        <link rel="icon" href="{{CDN}}/icon.png">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            overflow-y: scroll;
+            background: rgba(222, 190, 255, 0.5);
+            font-family: "Lexend", sans-serif;
+        }
+
+        .container {
+            padding-left: 5%;
+            padding-right: 5%;
+            gap: 30px;
+
+        }
+
+        .top i {
+
+            font-size: 1.3rem;
+            margin-bottom: 8%;
+        }
+
+        .head h3 {
+            font-size: 1.7rem;
+            font-weight: 600;
+        }
+
+        .head h6 {
+            font-size: 1rem;
+            font-size: 100;
+            color: #7C7C7C;
+        }
+
+        .head h6 span {
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+
+        .btn-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 10%;
+        }
+
+        .btn {
+            padding-left: 35px;
+            padding-right: 35px;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .regenerate {
+            text-decoration: none !important;
+            padding: 5px;
+            background-color: #B368FF;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 50px;
+            height: auto !important;
+            border-radius: 5px;
+        }
+
+        #horizontal-div {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            overflow-x: auto;
+            height: max-content;
+            gap: 10px;
+            height: auto;
+        }
+
+        .btn-primary {
+            background-color: #B368FF;
+            border: none;
+        }
+
+        .btn-primary::after {
+            background-color: #B368FF;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #B368FF;
+            border: none;
+        }
+
+        .btn-primary::selection {
+            background-color: #B368FF;
+            border: none;
+        }
+
+        .btn-primary::before {
+            background-color: #B368FF;
+            border: none;
+        }
+
+        .btn-primary:active {
+            background-color: #B368FF;
+            border: none;
+        }
+
+        .error {
+            font-family: 'Lexend', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+            width: auto;
+            padding: 12px;
+            display: none;
+            flex-direction: row;
+            align-items: center;
+            justify-content: start;
+            background: #EF665B;
+            border-radius: 8px;
+            box-shadow: 0px 0px 5px -3px #111;
+            margin-inline: 5%;
+            margin-top: 2%;
+        }
+
+        .error__icon {
+            color: white;
+        }
+
+
+        .error__title {
+            font-weight: 500;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .error__close {
+            color: white;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .transalation {
+            color: rgb(113, 113, 255);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .transalation:hover {
+            color: rgb(113, 113, 255);
+            font-weight: 400;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    {% if not first %}
+    {% if err %}
+    <script>
+        alert('{{msg}}');
+    </script>
+    {% else %}
+    <script>
+        alert('{{msg}}');
+        window.location.href = '/STUDENT_LOGIN';
+    </script>
+    {% endif %}
+    {% endif %}
+
+
+
+    <div class="container">
+        <div class="top mt-4" onclick="window.history.back()" style="cursor: pointer;">
+            <i class="fa-solid fa-angle-left"></i>
+        </div>
+        <div class="head mb-3">
+            <h3>Reset Password</h3>
+            <h6>Reset Password for <span>Student</span></h6>
+        </div>
+
+        <form class="mt-4" method="post" action="/STUDENT_LOGIN/RESET_PASS">
+            {% csrf_token %}
+            <p><i class="fa-solid fa-note-sticky fa-fade"></i>&nbsp;<b>NOTE:</b> <span id="notice">You can only reset
+                    your password once. After that, you won't be able to change it again. Please choose a new password
+                    carefully and make sure to <b>remember</b> it.</span>
+                <a id="toggleTranslate" class="transalation"><i class="fa-solid fa-language transalation"></i>&nbsp;See
+                    Transalation</a>
+            </p>
+
+
+            <div class="mb-3">
+                <label for="usrename" class="form-label">Enter Username</label>
+                <input type="number" oninput="getPass(this)" class="form-control" id="username" name="username"
+                    placeholder="Username"/>
+                <label class="mt-1" id="status" style="color: #ff392b;"><i
+                        class="fa-solid fa-circle-exclamation"></i>&nbsp;
+                    Enter Propper Username!</label>
+            </div>
+            <div class="mb-3" id="pass1">
+                <label for="usrename" class="form-label">Enter New Password</label>
+                <div id="horizontal-div">
+                    <input type="text" oninput="validatePass(this)" class="form-control" id="password" name="password"
+                        placeholder="Password" />
+                </div>
+                <label class="mt-1" id="strongpass" style="color: #ff392b; display: none;"></label>
+            </div>
+
+            <div class="mb-3" id="pass2">
+                <label for="usrename" class="form-label">Re-enter Password</label>
+                <div id="horizontal-div">
+                    <input oninput="checkPassword()" type="text" class="form-control" id="repassword" name="repassword"
+                        placeholder="Re-enter Password" />
+                </div>
+                <label class="mt-1" id="passstatus" style="color: #ff392b; display: none;"></label>
+            </div>
+
+            <div style="display: flex; width: auto;">
+                <button type="submit" id="submit_btn" class="form-control btn btn-primary">Reset Password</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function isStrongPassword(password) {
+            // Regular expression for a strong password
+            const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+            // Test the password against the regular expression
+            return strongPasswordRegex.test(password);
+        }
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        function getPass(elem) {
+            const csrftoken = getCookie('csrftoken');
+            uname = elem.value
+
+            f1 = document.getElementById('pass1');
+            f2 = document.getElementById('pass2');
+            status = document.getElementById('status');
+            const data = {
+                username: uname,
+            };
+
+            fetch('/STUDENT_LOGIN/GET_STUDENT_PASSWORD/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrftoken
+                },
+                body: JSON.stringify(data),
+            })
+                .then(response => response.json())
+                .then(result => {
+                    if (result.state) {
+                        document.getElementById('status').innerHTML = `<i class="fa-regular fa-circle-check"></i>&nbsp; ${result.msg}`;
+                        document.getElementById('status').style.color = '#51b051';
+                        document.getElementById('pass1').style.display = '';
+                        document.getElementById('pass2').style.display = '';
+                    } else {
+                        document.getElementById('status').innerHTML = `<i class="fa-solid fa-circle-exclamation"></i>&nbsp; ${result.msg}`;
+                        document.getElementById('status').style.color = '#ff392b';
+                        document.getElementById('pass1').style.display = 'none';
+                        document.getElementById('pass2').style.display = 'none';
+                        document.getElementById('submit_btn').style.display = 'none';
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+        function checkPassword() {
+            pass = document.getElementById('password').value;
+            repass = document.getElementById('repassword').value;
+            if (pass == repass) {
+                document.getElementById('passstatus').innerHTML = `<i class="fa-regular fa-circle-check"></i>&nbsp; Password Matched!`;
+                document.getElementById('passstatus').style.color = '#51b051';
+                document.getElementById('passstatus').style.display = '';
+                document.getElementById('submit_btn').style.display = '';
+            }
+            else {
+                document.getElementById('passstatus').style.color = '#ff392b';
+                document.getElementById('passstatus').style.display = '';
+                document.getElementById('passstatus').innerHTML = `<i class="fa-regular fa-circle-xmark"></i>&nbsp; Password Not Matched!`;
+            }
+        }
+        function validatePass(elem) {
+            if (isStrongPassword(elem.value)) {
+                document.getElementById('strongpass').style.color = '#51b051';
+                document.getElementById('strongpass').style.display = '';
+                document.getElementById('strongpass').innerHTML = `<i class="fa-regular fa-circle-check"></i>&nbsp; Password is Strong!`;
+
+            }
+            else {
+                document.getElementById('strongpass').style.color = '#ff392b';
+                document.getElementById('strongpass').style.display = '';
+                document.getElementById('strongpass').innerHTML = `<i class="fa-regular fa-circle-xmark"></i>&nbsp; Password is Not Strong enough!`;
+            }
+        }
+
+        const translations = {
+            english: "You can only reset your password once. After that, you won't be able to change it again. Please choose a new password carefully and make sure to <b>remember</b> it.",
+            marathi: "तुम्ही तुमचा पासवर्ड एकदाच रीसेट करू शकता. त्यानंतर, तुम्ही ते पुन्हा बदलू शकणार नाही. कृपया नवीन पासवर्ड काळजीपूर्वक निवडा आणि तो <b>लक्षात ठेवण्याची खात्री करा.</b>"
+        };
+
+        let isEnglish = true;
+
+        document.getElementById("toggleTranslate").addEventListener("click", function (event) {
+            event.preventDefault(); // Prevent default anchor behavior
+
+            const textElement = document.getElementById("notice");
+            const toggleTextElement = document.getElementById("toggleTranslate");
+
+            if (isEnglish) {
+                textElement.innerHTML = translations.marathi;
+                toggleTextElement.innerHTML = `<i
+                        class="fa-solid fa-language transalation"></i>&nbsp;See Original</a>`;
+            } else {
+                textElement.innerHTML = translations.english;
+                toggleTextElement.innerHTML = `<i
+                        class="fa-solid fa-language transalation"></i>&nbsp;See Translation</a>`;
+            }
+
+            isEnglish = !isEnglish;
+        });
+
+
+
+    </script>
+
+
+</body>
+<script>
+    document.getElementById('pass1').style.display = 'none';
+    document.getElementById('pass2').style.display = 'none';
+    document.getElementById('submit_btn').style.display = 'none';
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+    crossorigin="anonymous"></script>
+
+</html>

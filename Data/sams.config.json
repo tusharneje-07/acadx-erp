@@ -1,0 +1,18 @@
+{
+    "dashboard_selected_class" : [
+        "SYCWA",
+        "SYCWB",
+        "TYCWA"
+    ],
+    "dashboard_selected_class_full":[
+        "Attendance Of Class Second Year Division (A)",
+        "Attendance Of Class Second Year Division (B)",
+        "Attendance Of Class Third Year Division (B)"
+    ],
+    "low_attendance_classes" : [
+        "SYCWA",
+        "SYCWB",
+        "TYCWA"
+    ]
+
+}

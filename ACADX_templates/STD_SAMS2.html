@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acadx | SD-SAMS2 </title>
+    <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <link rel="icon" href="{{CDN}}/icon.ico" type="image/x-icon">
+    <!-- <link rel="stylesheet" href="{% static 'STD_SAMS2.css'%}" /> -->
+    <link rel="stylesheet" href="{{CDN}}/STD_SAMS2.css" />
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="container-xxl">
+            <!-- NAVBAR -->
+            <header class="header">
+                <div class="left" onclick="window.location.href='/STUDENT_LOGIN/STUDENT_HOME'">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </div>
+                <div class="center">
+                    <img src="{{CDN}}/text_sams.png" alt="img" class="img" />
+                    <h6>Student Attendance Management System</h6>
+                </div>
+                <div class="right">
+                    <i class="fa-solid fa-bars" id="menu"></i>
+                </div>
+            </header>
+
+            <!-- POPUP WINDOW FOR SETTING -->
+            <div id="menu-popup" class="popup hidden">
+                <div class="setting-item">
+                    <span id="theme-text">Dark Theme</span>
+                    <i class="fa-solid fa-toggle-off fa-xl" id="theme-toggle"></i>
+                </div>
+                <hr />
+                <div>
+                    <button class="submit-btn" onclick="printStudentList()" style="width: 100%">
+                        <i class="fa-solid fa-print"></i> Print
+                    </button>
+                </div>
+                <!-- <hr /> -->
+                <!-- <div>
+                    <button class="submit-btn" style="background-color: #9caeff; color: #0a1133;" onclick="window.location.href='/STUDENT_SAMS/'" style="width: 100%">
+                        <i class="fa-solid fa-hourglass-start"></i>&nbsp; Load Older Version <sub>(1.2.0v)</sub>
+                    </button>
+                </div> -->
+            </div>
+
+            <!-- LOADER -->
+            <div class="loader-container">
+                <div class="dot-spinner">
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                    <div class="dot-spinner__dot"></div>
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <form action="/STUDENT_SAMS2/" method="post" class="row form">
+                {% csrf_token %}
+                <div class="col-6">
+                    <label for="select-class-year" class="form-label">Select Month</label>
+                    <div class="custom-select-container">
+                        <select class="custom-select input" id="month" name="month">
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <label for="selectSem" class="form-label">Select Semester</label>
+                    <div class="custom-select-container">
+                        <select class="input custom-select" id="selectSem" name="sem">
+                            {% for sem in semes %}
+                            <option value="{{sem}}" selected>Semester {{sem}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col bttn">
+                    <button class="submit-btn"onclick="StartProgressBar()" >Submit</button>
+                </div>
+            </form>
+
+            <hr style="margin: 1.5rem;">
+            <!-- STUDENT INFORMATION -->
+            {% if form_submit and not err%}
+
+            <script>
+                document.getElementById('month').value = '{{month}}';
+                document.getElementById('selectSem').value = '{{sem}}'
+            </script>
+
+            <div class="student-info mt-4 p-4 row">
+                <table>
+                    <tr>
+                        <td colspan="2">
+                            <span style="
+                    margin-bottom: 10px;
+                    font-size: 0.7rem;
+                    font-weight: 400;
+                  ">Roll.No & Name </span><br />
+                            ({{std_roll}}) {{std_name}}
+                        </td>
+                        <td style="padding-left: 15%">
+                            <span style="
+                    margin-bottom: 10px;
+                    font-size: 0.7rem;
+                    font-weight: 400;
+                  ">Class</span><br />
+                            {{std_class}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span style="
+                    margin-bottom: 10px;
+                    font-size: 0.7rem;
+                    font-weight: 400;
+                  ">Enrollment No.</span><br />
+                            {{std_enroll}}
+                        </td>
+                        <td style="padding-left: 6%">
+                            <span style="
+                    margin-bottom: 10px;
+                    font-size: 0.7rem;
+                    font-weight: 400;
+                  ">Month</span><br />
+                            {{std_month}}
+                        </td>
+                        <td style="padding-left: 15%">
+                            <span style="
+                    margin-bottom: 10px;
+                    font-size: 0.7rem;
+                    font-weight: 400;
+                  ">Overall Attendance</span><br />
+                            {% if overall_performance >= 90.00 %}
+                            <span style="color: #2fb600">{{overall_performance}}%</span>
+                            {% elif overall_performance >= 75.00 and overall_performance < 90.00 %}
+                            <span style="color: #ff9a26">{{overall_performance}}%</span>
+                            {% elif overall_performance < 75.00 %}
+                            <span style="color: #d21818">{{overall_performance}}%</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- PIE CHART -->
+            <!-- <h4>Subject wise Attendance</h4> -->
+
+            <div class="pie-chart mt-4 row">
+                <div class="chart-container mb-4 col">
+                    <h4 class="mb-2">Subject wise Attendance</h4>
+                    <div class="embed-responsive embed-responsive-16by9 mt-4">
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container mb-4 col">
+                    <h4 class="mb-2">Theory/Practical Attendance <sub>(Selected Month Based)</sub></h4>
+                    <div class="embed-responsive embed-responsive-16by9 mt-4"></div>
+                    <canvas id="myLineChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="student-info mt-4 p-4" style="text-align: center;">
+                <p style="margin: 0px; margin-bottom: 10px;">Access Full Report by Generating Printout. (Desktop Only)</p>
+                <button class="submit-btn" onclick="printStudentList()">
+                    <i class="fa-solid fa-print"></i> Print
+                </button>
+                <button class="submit-btn" onclick="detailReport()">
+                    <i class="fa-solid fa-eye"></i> See Detailed Report
+                </button>
+            </div>
+            <!-- DEMO TABLE -->
+            <div class="table" id="print_table">
+                <div style="text-align: center; margin-bottom: 2rem; border-bottom: 1px solid #ccc;">
+                    <img src="{{CDN}}/text_sams.png" alt="SAMS" width="150" />
+                    <h3 style="padding-top: 2px;">Student Attendance Management System</h3>
+                </div>
+                <style>
+                    .th {
+                        font-weight: 600;
+                        text-align: center;
+                        padding: 1rem;
+                        font-size: 18px;
+                    }
+
+                    .td {
+                        font-weight: 500;
+                        padding: 1rem;
+                        text-align: left;
+                    }
+
+                    .make-bold {
+                        font-weight: 300;
+                        color: rgb(57, 57, 57);
+                        font-size: 12px;
+                    }
+
+                    .data {
+                        font-weight: 300;
+                    }
+
+                    .foooter {
+                        margin-top: 5rem;
+                    }
+
+                    .foooter p {
+                        padding: 0px;
+                        margin: 0px;
+                    }
+                    .printinfo p{
+                        font-size: 8px;
+                        font-style: italic;
+                    }
+
+                    .sign {
+                        text-align: right;
+                    }
+
+                    .name {
+                        padding: 0px;
+                    }
+                </style>
+                <table class="five-column-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2" class="th"><i class="fa-solid fa-user-graduate"></i>&nbsp; Student
+                                Information</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">Student Roll No.</span>
+                                <br> {{std_roll}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Student Name</span>
+                                <br>
+                                {{std_name}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">Enrollment No.</span>
+                                <br> {{std_enroll}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Month</span>
+                                <br>
+                                {{std_month}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">Class & Batch</span>
+                                <br> {{std_class}} - {{std_batch}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Overall Performance</span>
+                                <br>
+                                {{overall_performance}}%
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="five-column-table" style="margin-top: 1rem;">
+                    <thead>
+                        <tr>
+                            <th colspan="3" class="th"><i class="fa-solid fa-clipboard"></i>&nbsp; TH/PR Overall
+                                Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">Total Taken Lecture/(s)</span>
+                                <br> {{th_pr_report.0}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Total Attended Lecture/(s)</span>
+                                <br>
+                                {{th_pr_report.1}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Lecture Attendance Performance in (%)</span>
+                                <br>
+                                {{th_pr_report.2}}%
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">Total Taken Practical/(s)</span>
+                                <br> {{th_pr_report.3}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Total Attended Practical/(s)</span>
+                                <br>
+                                {{th_pr_report.4}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Practical Attendance Performance in (%)</span>
+                                <br>
+                                {{th_pr_report.5}}%
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="five-column-table" style="margin-top: 1rem;">
+                    <thead>
+                        <tr>
+                            <th colspan="3" class="th"><i class="fa-solid fa-file"></i>&nbsp; Subject Wise
+                                Attendance Performance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for sub in print_subs %}
+                        <tr>
+                            <td colspan="3" class="td" style="font-size: 16px;"><i
+                                    class="fa-solid fa-square fa-xs"></i>&nbsp; {{sub.0}}</td>
+                        </tr>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">{{sub.1}} Taken Lecture/(s)</span>
+                                <br>
+                                {{sub.2.0}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">{{sub.1}} Taken Practical/(s)</span>
+                                <br>
+                                {{sub.2.1}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">{{sub.1}} Total</span>
+                                <br>
+                                {{sub.2.2}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">Student Attended Lecture/(s)</span>
+                                <br>
+                                {{sub.2.3}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Student Attended Practical/(s)</span>
+                                <br>
+                                {{sub.2.4}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Student Attended Total</span>
+                                <br>
+                                {{sub.2.5}}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <div>
+                    <div class="foooter">
+                        <div class="printinfo">
+                            <p>Printed By Acadx</p>
+                            <p id="printinfo"></p>
+
+                            <script>
+                                let d = new Date(),
+                                    f = n => ('0' + n).slice(-2),
+                                    t = d.toLocaleTimeString('en-US');
+                                document.getElementById("printinfo").innerHTML = (`${f(d.getDate())}/${f(d.getMonth() + 1)}/${d.getFullYear()} ${t}`);
+                            </script>
+                        </div>
+                        <div class="sign">
+                            <p>______________________</p>
+                            <p class="name">{{std_name}}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="watermark" style="text-align: center; margin-top: 1rem;">
+                    <p style="font-size: 12px;">Generated and Published By,</p>
+                    <img src="{{CDN}}/logo_dark.png" alt="" height="40">
+                </div> -->
+            </div>
+            <br><br>
+
+            <div class="table" id="detailed_report">
+                <div style="text-align: center; margin-bottom: 2rem; border-bottom: 1px solid #ccc;">
+                    <img src="{{CDN}}/text_sams.png" alt="SAMS" width="150" />
+                    <h3 style="padding-top: 2px;">Student Attendance Management System</h3>
+                </div>
+                <style>
+                    .th {
+                        font-weight: 600;
+                        text-align: center;
+                        padding: 1rem;
+                        font-size: 18px;
+                    }
+
+                    .td {
+                        font-weight: 500;
+                        padding: 1rem;
+                        text-align: left;
+                    }
+
+                    .make-bold {
+                        font-weight: 300;
+                        color: rgb(57, 57, 57);
+                        font-size: 12px;
+                    }
+
+                    .data {
+                        font-weight: 300;
+                    }
+
+                    .foooter {
+                        margin-top: 5rem;
+                    }
+
+                    .foooter p {
+                        padding: 0px;
+                        margin: 0px;
+                    }
+                    .printinfo p{
+                        font-size: 8px;
+                        font-style: italic;
+                    }
+
+                    .sign {
+                        text-align: right;
+                    }
+
+                    .name {
+                        padding: 0px;
+                    }
+                </style>
+                <table class="five-column-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2" class="th"><i class="fa-solid fa-user-graduate"></i>&nbsp; Student
+                                Information</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">Student Roll No.</span>
+                                <br> {{std_roll}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Student Name</span>
+                                <br>
+                                {{std_name}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">Enrollment No.</span>
+                                <br> {{std_enroll}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Month</span>
+                                <br>
+                                {{std_month}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">Class & Batch</span>
+                                <br> {{std_class}} - {{std_batch}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Overall Performance</span>
+                                <br>
+                                {{overall_performance}}%
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="five-column-table" style="margin-top: 1rem;">
+                    <thead>
+                        <tr>
+                            <th colspan="3" class="th"><i class="fa-solid fa-clipboard"></i>&nbsp; TH/PR Overall
+                                Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">Total Taken Lecture/(s)</span>
+                                <br> {{th_pr_report.0}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Total Attended Lecture/(s)</span>
+                                <br>
+                                {{th_pr_report.1}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Lecture Attendance Performance in (%)</span>
+                                <br>
+                                {{th_pr_report.2}}%
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">Total Taken Practical/(s)</span>
+                                <br> {{th_pr_report.3}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Total Attended Practical/(s)</span>
+                                <br>
+                                {{th_pr_report.4}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Practical Attendance Performance in (%)</span>
+                                <br>
+                                {{th_pr_report.5}}%
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="five-column-table" style="margin-top: 1rem;">
+                    <thead>
+                        <tr>
+                            <th colspan="3" class="th"><i class="fa-solid fa-file"></i>&nbsp; Subject Wise
+                                Attendance Performance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for sub in print_subs %}
+                        <tr>
+                            <td colspan="3" class="td" style="font-size: 16px;"><i
+                                    class="fa-solid fa-square fa-xs"></i>&nbsp; {{sub.0}}</td>
+                        </tr>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">{{sub.1}} Taken Lecture/(s)</span>
+                                <br>
+                                {{sub.2.0}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">{{sub.1}} Taken Practical/(s)</span>
+                                <br>
+                                {{sub.2.1}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">{{sub.1}} Total</span>
+                                <br>
+                                {{sub.2.2}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="td">
+                                <span class="make-bold">Student Attended Lecture/(s)</span>
+                                <br>
+                                {{sub.2.3}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Student Attended Practical/(s)</span>
+                                <br>
+                                {{sub.2.4}}
+                            </td>
+                            <td class="td">
+                                <span class="make-bold">Student Attended Total</span>
+                                <br>
+                                {{sub.2.5}}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+                <!-- <div class="watermark" style="text-align: center; margin-top: 1rem;">
+                    <p style="font-size: 12px;">Generated and Published By,</p>
+                    <img src="{{CDN}}/logo_dark.png" alt="" height="40">
+                </div> -->
+            </div>
+
+            {% else %}
+
+            {% if err %}
+            <script>
+                document.getElementById('month').value = '{{month}}';
+                document.getElementById('selectSem').value = '{{sem}}'
+            </script>
+            <div style="text-align: center; margin: 1.5rem;">
+                <img style="margin: 1.5rem;" src="{{CDN}}/sams2_error.svg" alt=""
+                    height="280" width="280" alt="Complete the form to unlock your results!">
+                <p style="padding-bottom: 0.5rem; font-weight: 700;">Oops! Something went wrong. Please try selecting a
+                    Different Parameter or Data.</p>
+                <p style="padding-bottom: 0.5rem;">{{error_data}}</p>
+            </div>
+            {% else %}
+            <div style="text-align: center;">
+                <img style="margin: 1.5rem;" src="{{CDN}}/fill_data.svg" alt=""
+                    height="200" width="200" alt="Complete the form to unlock your results!">
+                <p>Complete the form to unlock your results!</p>
+            </div>
+            {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+    <script src="{{CDN}}/STD_SAMS2.js"></script>
+    <script>
+        var subper = [];
+        var subname = [];
+        var TH_PR_Data = [];
+    </script>
+    {% for subname,subper in sendData %}
+    <script>
+        subname.push("{{subname}}");
+        subper.push(parseInt("{{subper}}"));
+    </script>
+    {% endfor %}
+
+
+    {% for data in th_pr_data %}
+    <script>
+        TH_PR_Data.push("{{data}}");
+    </script>
+    {% endfor %}
+
+
+
+    <script>
+        StopProgressBar()
+        popup();
+        // /PASS VALUES TO PIE CHART
+        const label = subname;
+        const data = subper;
+        pieChart(label, data);
+
+        // PASS VALUES TO LINE CHART
+        const value = TH_PR_Data;
+        lineChart(value);
+
+    </script>
+</body>
+
+</html>

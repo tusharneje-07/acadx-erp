@@ -1,0 +1,53 @@
+{
+    "ACTIVATION_STATUS": {
+        "execute": false
+    },
+    "ACTIVATION_STRING": {
+        "execute": ""
+    },
+    "ADMIN_USERNAME": {
+        "execute": ""
+    },
+    "ADMIN_PASSWORD": {
+        "execute": ""
+    },
+    "C_ID": {
+        "execute": ""
+    },
+    "C_NAME": {
+        "execute": ""
+    },
+    "C_LICENSE": {
+        "execute": "PR"
+    },
+    "dept": {
+        "execute": "CW"
+    },
+    "C_VALIDTY": {
+        "execute": "LIFE-TIME"
+    },
+    "C_VERSION": {
+        "execute": "2025.06.19"
+    },
+    "USER_TYPE": {
+        "execute": [
+            "HOD",
+            "FA",
+            "LA"
+        ]
+    },
+    "CSRF_ORIGIN": {
+        "execute": [
+            "http://localhost:3000"
+        ]
+    },
+    "SELECTED_SERVER": {
+        "execute": "PKTRIOT"
+    },
+    "APPLICATION_SERVER_EXE": {
+        "execute": "ACADX-1-0-2v.exe"
+    },
+    "PRODUCTION": {
+        "execute": true
+    }
+}

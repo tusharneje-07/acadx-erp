@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<!-- Need to change Home Page -->
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 " />
+    <!-- <link rel="icon" href="./homepagefiles/Vector.png" type="image/x-icon" /> -->
+    <link rel="icon" href="{%static 'HOME/homepagefiles/Vector.png'%}" type="image/x-icon" />
+    <title>ACADX | HOME</title>
+    <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <!-- <link rel="stylesheet" href="./homepagefiles/style.css" /> -->
+
+    <link rel="stylesheet" href="{{CDN}}/HOME_style.css" />
+    <link rel="icon" href="{{CDN}}/icon.png">
+
+</head>
+<style>
+
+</style>
+
+<body>
+    <div id="DESKTOP_HOME">
+
+        <div class="top-section">
+            <div class="txt">ACADX : Departmental ERP System <sup style="color: red;">BETA</sup></div>
+            <div class="left">
+                <div class="btn">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <a href="/LOGOUT/" style="text-decoration: none; color: black;" class="log-out">LOG OUT</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-container">
+            <div class="container">
+                <a href="/SAMS/" class="first">
+                    <div class="card" id="SAMS" style="width: 15rem; height: 20rem;">
+                        <div class="card-body">
+                            <h5 class="card-title">SAMS</h5>
+                            <p class="card-text">Student Attendance Management System</p>
+                        </div>
+                        <!-- <img src="./homepagefiles/SAMS.png" class="img1" class="image"> -->
+
+                        <img src="{{CDN}}/SAMS.png" class="img1" class="image"
+                            style="padding-bottom: 5%;">
+                    </div>
+                </a>
+
+
+
+                {% if type != 'LA' %}
+                <div class="card" id="SAIM" style="width: 15rem; height: 20rem;">
+                    <a class="first" href="/SASM/">
+
+                        <div class="card-body">
+                            <h5 class="card-title">SASM</h5>
+                            <p class="card-text">Student Academic Score Management System</p>
+                        </div>
+
+                        <img src="{{CDN}}/SASM.png" class="img1" class="image">
+                </div>
+                </a>
+                {% endif %}
+
+
+                <a href="/DNOC/" style="text-decoration: none; color: #000;">
+
+                    <div class="card" id="DNOC" style="width: 15rem; height: 20rem;">
+
+                        <div class="card-body">
+                            <h5 class="card-title">DNOC</h5>
+                            <p class="card-text">Digital NOC (No Objection Certificate)</p>
+                        </div>
+
+                        <img src="{{CDN}}/DNOC.png" class="img3" class="image">
+                    </div>
+                </a>
+
+                <!-- <a href="/DDFM/" style="text-decoration: none; color: #000;">
+
+                    <div class="card" id="DDFM" style="width: 15rem; height: 20rem;">
+
+                        <div class="card-body">
+                            <h5 class="card-title">DDFM</h5>
+                            <p class="card-text">Department Data & File Management System</p>
+                        </div>
+                        <img src="{%static 'HOME/homepagefiles/DDFM.png'%}" class="img2" class="image">
+                    </div>
+                </a> -->
+            </div>
+            <div class="container">
+                <a href="/MARK_ATTENDANCE/" style="font-size: 20px; text-decoration: none;"><i
+                        class="fa-solid fa-list-check"></i>&nbsp; Mark Student Attendance</a>
+
+                {% if type == 'HOD' %}
+                <a href="/MARK_ATTENDANCE/LOG/" style="font-size: 20px; text-decoration: none;"><i class="fa-solid fa-person-circle-question"></i>&nbsp; Who Has Marked?</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <script src="{{CDN}}/dashboard.js"></script>
+        <div class=" status-bar">
+            <div class="status-bar-left">
+                <a onmouseout="closePopup()" onmouseover="openPopup(this.innerHTML)"
+                    style="cursor: pointer; color: #7cff7a;">{{username}}</a> |
+                <a style="text-decoration: none; color: #7aa9ff;" href="/HOME/">HOME</a>
+            </div>
+            <div class="status-bar-right" id="copyrightinfo"></div>
+        </div>
+    </div>
+
+
+    <div id="MOBILE_HOME_PAGE" style="justify-content: center; align-items: center;">
+        <style>
+            body {
+                background: linear-gradient(#f2e6ff, #ffdefd) no-repeat fixed;
+
+                font-family: "Lexend", sans-serif;
+            }
+
+            .container_mobile {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-top: 30%;
+            }
+
+            .card {
+                width: 15rem;
+                height: 20rem;
+            }
+        </style>
+        <div class="mobile-view">
+            <div class="mob-container">
+                {% if type == 'HOD' %}
+                <h1 class="head">Welcome HOD!</h1>
+                <p>You are Logged in as a HOD You Can Mark the Attendance & Check Who Has Marked Their Subject
+                    Attendance.</p>
+                {% else %}
+                <h1 class="head">Welcome Faculty!</h1>
+                <p>You are Logged in as a Faculty You Can Mark the Attendance on Mobile View.</p>
+                {% endif %}
+                <hr>
+                <a href="/MARK_ATTENDANCE/" style="text-decoration: none;">
+                    <div class="mobile-card">
+                        <img src="{{CDN}}/MARKATT.png">
+                        <div class="inner">
+                            <h6>Mark Attendance</h6>
+                            <p>Seamlessly Mark Student Attendance by Selecting Absent Numbers</p>
+                        </div>
+                    </div>
+                </a>
+                {% if type == 'HOD' %}
+                <a href="/MARK_ATTENDANCE/LOG/" style="text-decoration: none;">
+                    <div class="mobile-card card2">
+                        <img src="{{CDN}}/WHO.png">
+                        <div class="inner">
+                            <h6>Who Has Marked?</h6>
+                            <p>Quickly Check Who Has Recorded Their Subject Attendance</p>
+                        </div>
+                    </div>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        <style>
+            .mob-container {
+                margin: 25px 25px 0px 25px;
+            }
+
+            .mobile-view {
+                display: block;
+                align-items: center;
+            }
+
+            .mobile-card {
+                padding: 10px;
+                margin-top: 20px;
+                margin-bottom: 20px;
+                display: flex !important;
+                background: rgb(231, 141, 254);
+                background: linear-gradient(218deg, rgb(238, 172, 255) 0%, rgba(255, 255, 255, 1) 60%);
+                border-radius: 0.8rem;
+                -webkit-box-shadow: 3px -3px 10px -4px rgba(133, 133, 133, 1);
+                -moz-box-shadow: 3px -3px 10px -4px rgba(133, 133, 133, 1);
+                box-shadow: 3px -3px 10px -4px rgba(133, 133, 133, 1);
+            }
+
+            .card2 {
+                background: rgb(231, 141, 254);
+                background: linear-gradient(218deg, rgb(255, 160, 160) 0%, rgba(255, 255, 255, 1) 60%);
+            }
+
+            .mobile-card img {
+                height: 120px;
+                padding-right: 10px;
+                mix-blend-mode: darken;
+            }
+
+
+            .inner {
+                width: 100%;
+                padding: 0.8rem;
+                color: #2b2b2b;
+            }
+
+            .inner p {
+                font-size: 0.8rem;
+            }
+        </style>
+    </div>
+
+</body>
+<script>
+    function isMobileDevice() {
+        return /Mobile|Android/.test(navigator.userAgent);
+    }
+
+    function checkDevice() {
+
+        if (isMobileDevice()) {
+            document.getElementById("DESKTOP_HOME").style.display = "none";
+            document.getElementById("MOBILE_HOME_PAGE").style.display = "block";
+        } else {
+            document.getElementById("MOBILE_HOME_PAGE").style.display = "none";
+            document.getElementById("DESKTOP_HOME").style.display = "block";
+        }
+    }
+    window.addEventListener('resize', checkDevice);
+    checkDevice()
+</script>
+
+</html>

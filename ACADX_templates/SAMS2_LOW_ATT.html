@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acadx | Low Attendance</title>
+  <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <!-- <link rel="stylesheet" href="{% static 'SAMS2_LOW_ATT.css'%}" /> -->
+  <link rel="stylesheet" href="{{CDN}}/SAMS2_LOW_ATT.css" />
+  <link rel="shortcut icon" href="{{CDN}}/icon.ico" type="image/x-icon">
+</head>
+
+<body>
+  <div class="main-container">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="left">
+        <img src="{{CDN}}/sams_logo_light.png" id="logo" alt="" width="100px" />
+      </div>
+
+      <div class="right">
+        <div class="icon">
+          <i class="fa-solid fa-bell" id="notification"></i>
+          <i class="fa-solid fa-gear" id="setting"></i>
+        </div>
+        <div class="line">
+          <div class="seperator"></div>
+        </div>
+        <div class="profile" id="profile">
+          <div class="img-container">
+            <img src="{{CDN}}/user.png" alt="pic" />
+          </div>
+          <div class="details">
+            <h6 class="details-text-name">{{username}}</h6>
+            <h6 class="details-text-role">{{type}}</h6>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- POPUP WINDOW FOR NOTIFICATION-->
+    <div id="popup" class="popup hidden">
+      <p>This is a notification popup!</p>
+    </div>
+
+    <!-- POPUP WINDOW FOR SETTING -->
+    <div id="settings-popup" class="popup hidden">
+      <div class="popup-arrow"></div>
+      <div class="setting-item">
+        <span id="theme-text">Dark Theme</span>
+        <i class="fa-solid fa-toggle-off fa-xl" id="theme-toggle"></i>
+      </div>
+    </div>
+
+    <!-- POPUP WINDOW FOR PROFILE -->
+    <div id="profile-popup" class="profile-popup">
+      <div class="profile-details">
+        <img src="{{CDN}}/user.png" alt="Profile Picture" class="profile-picture" />
+        <div class="profile-info mt-2">
+          <p class="profile-data">
+            <i class="fa-regular fa-user"></i>&nbsp; {{username}}
+          </p>
+          <p class="profile-data">
+            <i class="fa-regular fa-address-card"></i>&nbsp; {{type}}
+          </p>
+          <hr />
+        </div>
+        <div class="">
+          <button class="logout-button" onclick="window.location.href='/LOGOUT/'" style="cursor: pointer;">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress">
+      <div class="loader"></div>
+      <!-- <div class="progress-bar"></div> -->
+    </div>
+
+    <div class="content">
+      <!-- SIDE BAR -->
+      <div class="sidebar">
+        <div class="sidebar-item">
+          <i class="fa-solid fa-square-poll-vertical fa-lg"></i>
+          <span class="sidebar-text">Dashboard</span>
+          <i class="fas fa-chevron-down dropdown-icon"></i>
+        </div>
+        <div class="dropdown-content-wrapper">
+          <div class="dropdown-content">
+            <a href="/SAMS2/" class="sidebar-item sub-item" id="home-item">
+              <i class="fa-solid fa-house"></i>
+              <span class="sidebar-text">Home</span>
+            </a>
+            <a href="/SAMS2/GENERATE/" class="sidebar-item sub-item" id="report-item">
+              <i class="fa-solid fa-star"></i>
+              <span class="sidebar-text">Generative Report</span>
+            </a>
+          </div>
+        </div>
+        <!-- ATTENDANCE FEATURES -->
+        <div class="sidebar-item">
+          <i class="fa-solid fa-calendar-days" style="color: #1890ff"></i>
+          <span class="sidebar-text" style="color: #1890ff" onclick="window.location.href='/SAMS2/DAY_ATTENDANCE/'"
+          style="cursor: pointer;">Attendance</span>
+          <i class="fas fa-chevron-down Attendance-icon" data-target="attendance-dropdown"
+            style="transform: rotate(180deg);"></i>
+        </div>
+        <div class="dropdown-content-wrapper" id="attendance-dropdown">
+          <div class="attendance-content" style="display: flex;">
+            <a href="/SAMS2/DAY_ATTENDANCE/" class="sidebar-item sub-item" id="day-attendance-item">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span class="sidebar-text">Day Attendance</span>
+            </a>
+            <a href="/SAMS2/ATTENDANCE_SHEET/" class="sidebar-item sub-item" id="attendanceSheet-item">
+              <i class="fa-solid fa-users-rectangle"></i>
+              <span class="sidebar-text">Attendance Sheet</span>
+            </a>
+            <a href="/SAMS2/LOW_ATTENDANCE/" class="sidebar-item sub-item selected" id="attendanceSheet-item">
+              <i class="fa-solid fa-chart-column"></i>
+              <span class="sidebar-text">Low Attendance</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sidebar-item">
+          <i class="fa-solid fa-book"></i>
+          <span class="sidebar-text" onclick="window.location.href='/SAMS2/SUBJECT_ATTENDANCE/'"
+            style="cursor: pointer;">Subject</span>
+          <i class="fas fa-chevron-down subject-icon" data-target="attendance-dropdown"></i>
+        </div>
+        <div class="dropdown-content-wrapper" id="attendance-dropdown">
+          <div class="subject-content">
+            <a href="/SAMS2/SUBJECT_ATTENDANCE/" class="sidebar-item sub-item" id="day-attendance-item">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span class="sidebar-text">Subject Attendance</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="dashboard">
+        <div class="status">
+          <div class="back" onclick="window.history.back();" style="cursor: pointer;">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back</span>
+          </div>
+          <div class="back" onclick="window.location.href='/HOME/'" style="cursor: pointer;">
+            <i class="fa-solid fa-house"></i>
+            <span>HOME</span>
+          </div>
+          <div class="home">
+            <label>Attendance</label>
+            <label>/<span style="color: #1890ff; cursor: pointer"
+                onclick="window.location.reload(true); StartProgressBar();">
+                Low Attendance</span></label>
+          </div>
+        </div>
+        <!-- CONTAINER -->
+        <div class="container">
+          <div class="form">
+            <h5>Low Attendance</h5>
+            <form action="" method="post" class="row selecting-details">
+              {% csrf_token %}
+              <div class="col">
+                <label for="Select-date" class="form-label">From </label>
+                <input type="date" class="input custom-select" id="FromDate" name="from_date" style="width: 100%;" />
+              </div>
+
+              <div class="col">
+                <label for="Select-date" class="form-label">To</label>
+                <input type="date" class="input custom-select" id="ToDate" name="to_date" style="width: 100%;" />
+              </div>
+
+              <!-- Setting Current Date to Date Pickers -->
+              <script>
+                const today = new Date();
+                const year = today.getFullYear();
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+                const day = String(today.getDate()).padStart(2, '0');
+                const formattedDate = `${year}-${month}-${day}`;
+                const date_for_disp = `${day}/${month}/${year}`;
+                document.getElementById('FromDate').value = formattedDate;
+                document.getElementById('ToDate').value = formattedDate;
+              </script>
+
+              <div class="col">
+                <label for="inputCity" class="form-label">Set Limit</label>
+                <input class="input custom-select" type="number" value="{{limit}}" aria-label="default input example"
+                  id="searchInput" id="low_limit" name="low_limit" min="10" max="100" />
+              </div>
+          </div>
+          <div class="form" style="display: flex; margin-top: 2rem;">
+            <div class="col">
+              <label for="Select-date" class="form-label">Calculation &nbsp; <i
+                  class="fa-solid fa-circle-info"></i></label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="integer" name="integer"
+                  onchange="change_checkbox(this.checked)" />
+                <label class="form-check-label" for="integer">
+                  Integer (Round Up)
+                </label>
+              </div>
+            </div>
+
+            <div class="col">
+              <label for="Select-date" class="form-label">Valuation &nbsp; <i
+                  class="fa-solid fa-circle-info"></i></label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="round_down" name="round_down" />
+                <label class="form-check-label" for="avg_of">
+                  Round Down
+                </label>
+              </div>
+            </div>
+
+
+            <div class="col">
+              <label for="Select-date" class="form-label">TH/PR &nbsp; <i class="fa-solid fa-circle-info"></i></label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="only_th" name="only_th" />
+                <label class="form-check-label" for="avg_of">
+                  Only TH
+                </label>
+              </div>
+            </div>
+
+            <div class="col bttn">
+              <button class="submit-btn"
+                onclick="this.style.color = '#2a2b2a'; this.style.backgroundColor = '#969696'; StartProgressBar()"
+                style="padding: 0.4rem 1rem;">Submit</button>
+            </div>
+            </form>
+          </div>
+          <hr />
+          {% if form_submit and not err%}
+          <!-- Setting Back Data to Form -->
+          <script>
+            document.getElementById("FromDate").value = "{{from_date}}"
+            document.getElementById("ToDate").value = "{{to_date}}"
+            document.getElementById("low_limit").value = "{{limit}}"
+          </script>
+
+          {% if integer %}
+          <script>
+            document.getElementById("integer").checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById("integer").checked = false
+          </script>
+          {% endif %}
+
+          {% if only_th %}
+          <script>
+            document.getElementById("only_th").checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById("only_th").checked = false
+          </script>
+          {% endif %}
+
+          {% if round_down %}
+          <script>
+            document.getElementById("round_down").checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById("round_down").checked = false
+          </script>
+          {% endif %}
+
+          <div class="btn-section">
+            <h5 style="margin-bottom: 0">
+              Low Attendance Student List from <span>{{from_date}}</span> to <span>{{to_date}}</span> | Attendance Limit
+              - {{limit}}%
+            </h5>
+            <div class="btn-grp">
+              <div class="left-btns">
+                <button class="button" onclick="printStudentList()">
+                  <i class="fa-solid fa-print"></i>&nbsp; Print Student List
+                </button>
+                <button class="button" onclick="exportExcel()">
+                  <i class="fa-solid fa-file-excel"></i>&nbsp; Export Excel Sheet
+                </button>
+
+                {% if type == 'HOD' %}
+                <button class="button" onclick="expand_notice_menue(this)">
+                  <i class="fa-solid fa-angle-down"></i>&nbsp;
+                  Expand Notice Print Control
+                </button>
+                {% endif %}
+
+              </div>
+            </div>
+          </div>
+
+          <div id="print_menue" style="display: none;">
+            <div class="container print-control">
+              <h4 class="mb-3"><i class="fa-solid fa-gear"></i>&nbsp; Notice Generation and Print Control</h4>
+              <!-- PRINT CONTROL FOR NOTICE -->
+              <div class="form row">
+                <!-- Letter Head -->
+                <div class="col">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="down" id="letter_head_check"
+                      name="letter_head_check" onchange="add_remove_content(this.checked,'letter_head')" />
+                    <label class="form-check-label" for="letter_head_check">
+                      Letter Head
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Date -->
+                <div class="col">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="down" id="date_check" name="date_check"
+                      onchange="add_remove_content(this.checked,'date')" />
+                    <label class="form-check-label" for="date_check">
+                      Date
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Letter Title -->
+                <div class="col">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="down" id="title_check" name="title_check"
+                      onchange="add_remove_content(this.checked,'title')" />
+                    <label class="form-check-label" for="title_check">
+                      Letter Heading
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Notice -->
+                <div class="col">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="down" id="notice_check" name="notice_check"
+                      onchange="add_remove_content(this.checked,'notice')" />
+                    <label class="form-check-label" for="notice_check">
+                      Notice
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Student Table -->
+                <div class="col">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="down" id="student_table" name="student_table"
+                      onchange="add_remove_table(this.checked)" checked />
+                    <label class="form-check-label" for="student_table">
+                      Student Table
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Sign -->
+                <div class="col">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="down" id="sign_check" name="sign_check"
+                      onchange="add_remove_content(this.checked,'sign')" />
+                    <label class="form-check-label" for="sign_check">
+                      Signature
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form row" style="margin-top: 1rem;">
+                <!-- Water Mark -->
+                <div class="col">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="down" id="water_mark" name="water_mark"
+                      onchange="" checked disabled />
+                    <label class="form-check-label" for="water_mark">
+                      Remove Watermark <sub>(<i class="fa-solid fa-lock"></i>)</sub>
+                    </label>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="form row" style="margin-top: 1rem;">
+                <!-- font -->
+                <div class="col">
+                  <label for="Select-date" class="form-label">Select Font</label>
+                  <div class="custom-select-container">
+                    <select class="custom-select input" id="font_family" name="font_family"
+                      onchange="change_notice_font(this.value)">
+                      <option value="Default">Default</option>
+                      <option value="Arial" style="font-family: Arial;">Arial</option>
+                      <option value="Arial Black" style="font-family: 'Arial Black';">Arial Black
+                      </option>
+                      <option value="Comic Sans MS" style="font-family: 'Comic Sans MS';">Comic
+                        Sans MS</option>
+                      <option value="Courier New" style="font-family: 'Courier New';">Courier New
+                      </option>
+                      <option value="Georgia" style="font-family: Georgia;">Georgia</option>
+                      <option value="Impact" style="font-family: Impact;">Impact</option>
+                      <option value="Times New Roman" style="font-family: 'Times New Roman';">
+                        Times New Roman</option>
+                      <option value="Trebuchet MS" style="font-family: 'Trebuchet MS';">Trebuchet
+                        MS</option>
+                      <option value="Verdana" style="font-family: Verdana;">Verdana</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- font-size -->
+                <div class="col">
+                  <label for="Select-date" class="form-label">Select Font Size</label>
+                  <div class="custom-select-container">
+                    <select class="custom-select input" id="font_size" name="font_size"
+                      onchange="change_notice_font(this.value)">
+                      <option value="9">9</option>
+                      <option value="10">10</option>
+                      <option value="11">11</option>
+                      <option value="12">12</option>
+                      <option value="13">13</option>
+                      <option value="14">14</option>
+                      <option value="15">15</option>
+                      <option value="16" selected>16</option>
+                      <option value="17">17</option>
+                      <option value="18">18</option>
+                      <option value="19">19</option>
+                      <option value="20">20</option>
+                      <option value="21">21</option>
+                      <option value="22">22</option>
+                      <option value="23">23</option>
+                      <option value="24">24</option>
+                      <option value="25">25</option>
+                      <option value="26">26</option>
+                      <option value="27">27</option>
+                      <option value="28">28</option>
+                      <option value="29">29</option>
+                      <option value="30">30</option>
+                    </select>
+                  </div>
+                </div>
+
+              </div>
+              <div class="form row" style="margin-top: 0.2rem;">
+                <!-- Print Button -->
+                <div class="col">
+                  <button onclick="printNotice(document.getElementById('font_family').value)"
+                    class="bttn submit-btn print-btn" style="padding: 0.4rem 1rem; background-color: #3477eb;">
+                    <span style="justify-content: center;">
+                      <i class="fa-solid fa-print"></i>&nbsp; Print Notice
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <hr>
+              <!-- Edit Your Notice Here -->
+              <h6>
+                <i class="fa-regular fa-pen-to-square"></i>&nbsp; Edit Your Content Here... <sub>(You Can Use ##L or
+                  Basic HTML <a target="_blank" href="https://acadx.tusharneje.online/manuals/manual.html"><i
+                      class="fa-solid fa-circle-info"></i>&nbsp;Check Manual</a>)</sub>
+              </h6>
+
+              <!-- Edit Title (Heading) -->
+              <div id="title_edit" style="margin-top: 1rem; display: none;">
+                <label for="inputCity" class="form-label">Edit Notice Heading</label>
+                <input class="input custom-select" type="text" placeholder="Type Here..."
+                  aria-label="default input example" id="title_content" oninput="updateContent(this,'title')"
+                  name="title_content" />
+              </div>
+
+              <!-- Edit Notice Content -->
+              <div id="notice_edit" style="margin-top: 1rem; display: none;">
+                <label for="inputCity" class="form-label">Edit Notice Content</label>
+                <textarea rows="10" placeholder="Type Here..." oninput="updateContent(this,'notice')"
+                  name="notice_content" id="notice_content" class="input custom-select"></textarea>
+              </div>
+
+              <!-- Edit Signature -->
+              <div id="sign_edit" style="margin-top: 1rem; display: none;">
+                <label for="inputCity" class="form-label">Edit Signature</label>
+                <input class="input custom-select" type="text" placeholder="Type Here..."
+                  aria-label="default input example" id="sign_content" oninput="updateContent(this,'sign')"
+                  name="sign_content" />
+              </div>
+
+            </div>
+          </div>
+
+
+          <!-- When it's Expaned -->
+          <p id="print_area"
+            style="margin-top: 1rem; margin-bottom: 0px; color:#f00; font-weight: 300; font-size: 10px; display: none;">
+            *Print Area</p>
+
+          <!-- Hero (Main) Area and Notice Generation -->
+          <div class="std-list" id="print_area_disp">
+            <div id="std-list">
+
+              <!-- DISP - Letter Head -->
+              <div id="letter_head_disp" style="text-align: center; display: none;">
+                <img src="https://acadx.tusharneje.online/acadx-1.2.0/letterhead.png" alt="">
+              </div>
+
+              <!-- DISP - Letter Date -->
+              <div id="date_disp" style="text-align: right; display: none;">
+                <br>
+                <p>Date - <span id="today_date"></span></p>
+                <script>
+                  document.getElementById('today_date').innerHTML = `${date_for_disp}`;
+                </script>
+              </div>
+
+              <!-- DISP - Letter Title (Heading) -->
+              <div id="title_disp" style="text-align: center; display: none;">
+              </div>
+
+              <!-- DISP - Letter Notice Content -->
+              <div id="notice_disp" style="display: none;">
+              </div>
+
+              <!-- DISP - Student Table -->
+              <div style="display: block; text-align: center; justify-content: center;">
+                <div id="lowAttendancetable">
+
+                  {% for class_data in send_data %}
+                  <table>
+                    <thead>
+                      <tr>
+                        <th colspan="4">
+                          List of Class {{class_data.0}}
+                        </th>
+                      </tr>
+                      <tr>
+                        <th>Roll No</th>
+                        <th>Student Name</th>
+                        <th>Enrollment No</th>
+                        <th>Attendance in Percentage(%)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for std in class_data.1 %}
+                      <tr>
+                        {% for data in std %}
+                        <td>
+                          {{data}}
+                        </td>
+                        {% endfor %}
+                      </tr>
+                      {% endfor %}
+                      <!-- Add more rows as needed -->
+                    </tbody>
+                  </table>
+                  {% endfor %}
+
+
+                </div>
+
+              </div>
+
+              <!-- DISP - Letter Signature -->
+              <div id="sign_disp" style="text-align: right; display: none;">
+              </div>
+
+              <!-- DISP - Watermark -->
+              <div class="watermark" style="text-align: center; margin-top: 5rem;">
+                <p style="font-size: 12px;">Generated and Published By,</p>
+                <img src="{{CDN}}/logo_dark.png" alt="" height="40">
+              </div>
+            </div>
+          </div>
+          {% else %}
+          {% if err %}
+          <!-- Setting Back Data to Form -->
+          <script>
+            document.getElementById("FromDate").value = "{{from_date}}"
+            document.getElementById("ToDate").value = "{{to_date}}"
+            document.getElementById("low_limit").value = "{{limit}}"
+          </script>
+
+          {% if integer %}
+          <script>
+            document.getElementById("integer").checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById("integer").checked = false
+          </script>
+          {% endif %}
+
+          {% if only_th %}
+          <script>
+            document.getElementById("only_th").checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById("only_th").checked = false
+          </script>
+          {% endif %}
+
+          {% if round_down %}
+          <script>
+            document.getElementById("round_down").checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById("round_down").checked = false
+          </script>
+          {% endif %}
+          <div style="text-align: center;">
+            <img style="margin: 1.5rem;" src="{{CDN}}/sams2_error.svg" alt=""
+              height="280" width="280" alt="Complete the form to unlock your results!">
+            <p style="padding-bottom: 0.5rem; font-weight: 700;">Oops! Something went wrong. Please try selecting a
+              Different Parameter or Data.</p>
+            <p style="padding-bottom: 0.5rem;">{{error_data}}</p>
+          </div>
+          {% else %}
+          <div style="text-align: center;">
+            <img style="margin: 1.5rem;" src="{{CDN}}/fill_data.svg" alt=""
+              height="300" width="300" alt="Complete the form to unlock your results!">
+            <p>Complete the form to unlock your results!</p>
+          </div>
+          {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.16.9/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- <script src="{% static 'SAMS2_LOW_ATT.js'%}"></script> -->
+  <script src="{{CDN}}/SAMS2_LOW_ATT.js"></script>
+
+  <script>
+    //SIDEBAR FUNCTIONS
+    dashboardDrop();
+    // selectingFeature();
+
+    //PROGRESSBAR FUNCTIONS
+    // progressBar();
+
+    //POPUP FUNCTIONS
+    popupNotification();
+    // popupSettings();
+    popupProfile();
+
+    // printStudentList();
+    function Notifications(notification) {
+      const newParagraph = document.createElement('p');
+      newParagraph.innerHTML = notification;
+      const popupElement = document.getElementById('popup');
+      const newHrLine = document.createElement('hr');
+      newHrLine.style.borderBottom = '1px solid #000;'
+      if (popupElement) {
+        popupElement.appendChild(newParagraph);
+        popupElement.appendChild(newHrLine);
+
+      } else {
+        console.error('Element with ID "popup" not found.');
+      }
+    }
+    function decodeHtmlEntities(encodedStr) {
+      const txt = document.createElement('textarea');
+      txt.innerHTML = encodedStr;
+      return txt.value;
+    }
+  </script>
+  {% for item in notifications %}
+  <script>
+    var data = decodeHtmlEntities("{{item}}")
+    Notifications(data)
+  </script>
+  {% endfor %}
+</body>
+
+</html>

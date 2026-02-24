@@ -1,0 +1,244 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Control Panel [VERSIONS]</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+    <!-- CDN FOR FONT AWESOME -->
+    <script src="https://kit.fontawesome.com/c130a7452a.js" crossorigin="anonymous"></script>
+    <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css' rel='stylesheet'>
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css' rel='stylesheet'>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
+
+    <link rel="stylesheet" href="{{CDN}}ACADX_ADMIN_style.css">
+
+    <script>
+        var studentDict = {};
+    </script>
+</head>
+    <body>
+        <div>
+            <button class=" btn btn-primary">
+
+    <i class="fa-solid fa-sm fa-server fa-fade"> <span style="font-family: 'Lexiend';">ACTIVE : {{dbname}}</span> </i>
+    </button>
+
+    <a href="/ACADX_ADMIN/ACADX_ADMIN_HOME" class="btn btn-primary">
+        <i class="fa-solid fa-house fa-lg"></i> HOME
+    </a>
+
+    <a href="/ACADX_ADMIN/" class="btn btn-danger">
+        <i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal fa-lg"></i> LOG OUT
+    </a>
+
+    </div>
+
+
+
+
+    <div id="student-data" class="height-auto cont-1 mt-2">
+        <div class="ml-5 p-3">
+            <!-- <span class="title">Student Data</span> -->
+            <h2> Digital NOC Management </h2>
+            <div class="col-12">
+                <h5 for="combo1" class="form-label"><i class="fa-solid fa-star"></i> Priority Database is : <b>
+                        {{priority_database}}</b></h5>
+
+
+                <label for="combo1" class="form-label">Select Class</label>
+
+                <select class="form-select mt-1" id="year" onchange="changeSem(this.value)">
+                    {% for class in classes %}
+                    <option value="{{class}}">{{class}}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="combo1" class="form-label mt-2">Select Division</label>
+                <select class="form-select mt-1" id="division" onchange="getDNCOStatus()">
+                    {% for div in divs %}
+                    <option value="{{div}}">{{div}}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="combo1" class="form-label mt-2">Select Semester</label>
+                <select class="form-select mt-1" id="semester" onchange="getDNCOStatus()">
+                    <option id="first" value="1">Semester 1</option>
+                    <option id="second" value="2">Semester 2</option>
+                </select>
+            </div>
+
+            <script>
+                function getDNCOStatus() {
+                    var sem = document.getElementById("semester").value
+                    var year = document.getElementById("year").value
+                    var div = document.getElementById("division").value
+
+                    data = { year: year, div: div, sem: sem }
+                    endpoint = '/ACADX_ADMIN/CHECK_DNOC_STATUS/?'
+
+                    const params = new URLSearchParams(data);
+
+                    fetch(endpoint + params.toString(), {
+                        method: 'GET'
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            document.getElementById("dnocfor").innerHTML = "DNOC for " + data.class_name
+                            if (data.status) {
+                                document.getElementById("tb_status").innerHTML = `<i class="fa-solid fa-square-check"></i>&nbsp; Active!`
+                                document.getElementById("tb_status").style.color = "green"
+                                document.getElementById("createDNOC").style.display = "none"
+                                document.getElementById("deleteDNOC").style.display = ""
+                            }
+                            else {
+                                document.getElementById("tb_status").innerHTML = "Not Created! Inactive!"
+                                document.getElementById("tb_status").style.color = "red"
+                                if(data.subject_reg_status){
+                                    document.getElementById("createDNOC").style.display = ""
+                                    document.getElementById("createDNOC").disabled = false
+                                    document.getElementById("createDNOC").innerHTML = `<i class="fa-solid fa-circle-plus"></i>&nbsp; Create New DNOC`
+
+                                }
+                                else{
+                                    document.getElementById("createDNOC").style.display = ""
+                                    document.getElementById("createDNOC").disabled = true
+                                    document.getElementById("createDNOC").innerHTML = `<i class="fa-solid fa-circle-xmark"></i>&nbsp; Register the Faculty/Subject First!`
+                                }
+                                document.getElementById("deleteDNOC").style.display = "none"
+                            }
+                            document.getElementById("tb_sub").innerHTML = data.subject_list
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        })
+                }
+                function changeSem(elem) {
+                    if (elem == "FY") {
+                        document.getElementById("first").value = "1"
+                        document.getElementById("first").innerHTML = "Semester 1"
+                        document.getElementById("second").value = "2"
+                        document.getElementById("second").innerHTML = "Semester 2"
+                    }
+                    else if (elem == "SY") {
+                        document.getElementById("first").value = "3"
+                        document.getElementById("first").innerHTML = "Semester 3"
+                        document.getElementById("second").value = "4"
+                        document.getElementById("second").innerHTML = "Semester 4"
+                    } else {
+                        document.getElementById("first").value = "5"
+                        document.getElementById("first").innerHTML = "Semester 5"
+                        document.getElementById("second").value = "6"
+                        document.getElementById("second").innerHTML = "Semester 6"
+                    }
+                    getDNCOStatus()
+                }
+
+
+            </script>
+
+
+
+
+            <!-- Button -->
+            <div class="col-12 mt-3">
+                <h6 id="dnocfor">DNOC for {{class_name}}</h6>
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>DNOC Status</td>
+                            <td id="tb_status"></td>
+                        </tr>
+                        <tr>
+                            <td>Subjects</td>
+                            <td id="tb_sub"></td>
+                        </tr>
+                    </tbody>
+                    </tbody>
+                </table>
+
+                <div class="col-12 mt-3" id="buttongrp">
+
+                    <button class="btn btn-primary" type="button" id="createDNOC" onclick="createNewDNOC()">
+                        <i class="fa-solid fa-circle-plus"></i>&nbsp; Create New DNOC</button>
+
+                    <button class="btn btn-danger" onclick="deleteDNOC()" type="button" id="deleteDNOC">
+                        <i class="fa-solid fa-trash"></i>&nbsp; Drop DNOC</button>
+
+                    <script>
+                        function deleteDNOC() {
+                            data = {  }
+                            endpoint = '/ACADX_ADMIN/DROP_DNOC_DATA/?'
+
+                            const params = new URLSearchParams(data);
+
+                            fetch(endpoint + params.toString(), {
+                                method: 'GET'
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    
+                                    if (data.status) {
+                                        alert(data.msg)
+                                        getDNCOStatus()
+                                    }
+                                    else {
+                                        alert(data.msg)
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                })
+                        }
+                        function createNewDNOC() {
+                            data = {  }
+                            endpoint = '/ACADX_ADMIN/CREATE_DNOC_DATA/?'
+
+                            const params = new URLSearchParams(data);
+
+                            fetch(endpoint + params.toString(), {
+                                method: 'GET'
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    
+                                    if (data.status) {
+                                        alert(data.msg)
+                                        getDNCOStatus()
+                                    }
+                                    else {
+                                        alert(data.msg)
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                })
+                        }
+                    </script>
+
+                </div>
+            </div>
+
+        </div>
+
+        <script>
+            getDNCOStatus()
+        </script>
+        <script type='text/javascript'
+            src='https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js'></script>
+        </body>
+
+</html>

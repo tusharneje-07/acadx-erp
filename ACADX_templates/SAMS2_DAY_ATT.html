@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acadx | Day Attendance</title>
+  <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  {% load static %}
+  <!-- <link rel="stylesheet" href="{% static 'SAMS2_DAY_ATT.css'%}" /> -->
+  <link rel="stylesheet" href="{{CDN}}/SAMS2_DAY_ATT.css" />
+  <link rel="shortcut icon" href="{{CDN}}/icon.ico" type="image/x-icon">
+
+</head>
+
+<body>
+  <div class="main-container">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="left">
+        <img src="{{CDN}}/sams_logo_light.png" id="logo" alt="" width="100px" />
+      </div>
+
+      <div class="right">
+        <div class="icon">
+          <i class="fa-solid fa-bell" id="notification"></i>
+          <i class="fa-solid fa-gear" id="setting"></i>
+        </div>
+        <div class="line">
+          <div class="seperator"></div>
+        </div>
+        <div class="profile" id="profile">
+          <div class="img-container">
+            <img src="{{CDN}}/user.png" alt="pic" />
+          </div>
+          <div class="details">
+            <h6 class="details-text-name">{{username}}</h6>
+            <h6 class="details-text-role">{{type}}</h6>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- POPUP WINDOW FOR NOTIFICATION-->
+    <div id="popup" class="popup hidden">
+    </div>
+
+    <!-- POPUP WINDOW FOR SETTING -->
+    <div id="settings-popup" class="popup hidden">
+      <div class="popup-arrow"></div>
+      <div class="setting-item">
+        <span id="theme-text">Dark Theme</span>
+        <i class="fa-solid fa-toggle-off fa-xl" id="theme-toggle"></i>
+      </div>
+    </div>
+
+    <!-- POPUP WINDOW FOR PROFILE -->
+    <div id="profile-popup" class="profile-popup">
+      <div class="profile-details">
+        <img src="{{CDN}}/user.png" alt="Profile Picture" class="profile-picture" />
+        <div class="profile-info mt-2">
+          <p class="profile-data">
+            <i class="fa-regular fa-user"></i>&nbsp; {{username}}
+          </p>
+          <p class="profile-data">
+            <i class="fa-regular fa-address-card"></i>&nbsp; {{type}}
+          </p>
+          <hr />
+        </div>
+        <div class="">
+          <button class="logout-button" onclick="window.location.href='/LOGOUT/'" style="cursor: pointer;">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress">
+      <div class="loader"></div>
+      <!-- <div class="progress-bar"></div> -->
+    </div>
+
+    <div class="content">
+      <!-- SIDE BAR -->
+      <div class="sidebar">
+        <div class="sidebar-item">
+          <i class="fa-solid fa-square-poll-vertical fa-lg"></i>
+          <span class="sidebar-text" onclick="window.location.href='/SAMS2/'" style="cursor: pointer;">Dashboard</span>
+          <i class="fas fa-chevron-down dropdown-icon"></i>
+        </div>
+        <div class="dropdown-content-wrapper">
+          <div class="dropdown-content">
+            <a href="/SAMS2/" class="sidebar-item sub-item" id="home-item">
+              <i class="fa-solid fa-house"></i>
+              <span class="sidebar-text">Home</span>
+            </a>
+            <a href="/SAMS2/GENERATE/" class="sidebar-item sub-item" id="report-item">
+              <i class="fa-solid fa-star"></i>
+              <span class="sidebar-text">Generative Report</span>
+            </a>
+          </div>
+        </div>
+        <!-- ATTENDANCE FEATURES -->
+        <div class="sidebar-item">
+          <i class="fa-solid fa-calendar-days" style="color: #1890ff"></i>
+          <span class="sidebar-text" style="color: #1890ff" onclick="window.location.href='/SAMS2/DAY_ATTENDANCE/'"
+          style="cursor: pointer;">Attendance</span>
+          <i class="fas fa-chevron-down Attendance-icon" data-target="attendance-dropdown"
+            style="transform: rotate(180deg);"></i>
+        </div>
+        <div class="dropdown-content-wrapper" id="attendance-dropdown">
+          <div class="attendance-content" style="display: flex;">
+            <a href="/SAMS2/DAY_ATTENDANCE/" class="sidebar-item sub-item selected" id="day-attendance-item">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span class="sidebar-text">Day Attendance</span>
+            </a>
+            <a href="/SAMS2/ATTENDANCE_SHEET/" class="sidebar-item sub-item" id="attendanceSheet-item">
+              <i class="fa-solid fa-users-rectangle"></i>
+              <span class="sidebar-text">Attendance Sheet</span>
+            </a>
+            <a href="/SAMS2/LOW_ATTENDANCE/" class="sidebar-item sub-item" id="attendanceSheet-item">
+              <i class="fa-solid fa-chart-column"></i>
+              <span class="sidebar-text">Low Attendance</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sidebar-item">
+          <i class="fa-solid fa-book"></i>
+          <span class="sidebar-text" onclick="window.location.href='/SAMS2/SUBJECT_ATTENDANCE/'"
+            style="cursor: pointer;">Subject</span>
+          <i class="fas fa-chevron-down subject-icon" data-target="attendance-dropdown"></i>
+        </div>
+        <div class="dropdown-content-wrapper" id="attendance-dropdown">
+          <div class="subject-content">
+            <a href="/SAMS2/SUBJECT_ATTENDANCE/" class="sidebar-item sub-item" id="day-attendance-item">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span class="sidebar-text">Subject Attendance</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard">
+        <div class="status">
+          <div class="back" onclick="window.history.back()" style="cursor: pointer;">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back</span>
+          </div>
+          <div class="back" onclick="window.location.href='/HOME/'" style="cursor: pointer;">
+            <i class="fa-solid fa-house"></i>
+            <span>HOME</span>
+          </div>
+          <div class="home" onclick="window.location.reload(true)">
+            <label>Attendance</label>
+            <label>/<span style="color: #1890ff; cursor: pointer">
+                Day Attendance</span></label>
+          </div>
+        </div>
+        <!-- CONTAINER -->
+        <div class="container">
+          <div class="form">
+            <h5>Day Attendance</h5>
+            <form action="/SAMS2/DAY_ATTENDANCE_FETCH/" method="post" id="base_form" class="row selecting-details">
+              {% csrf_token %}
+              <div class="col">
+                <label for="Select-date" class="form-label">Select Date</label>
+                <input type="date" class="input custom-select" id="Select-date" name="date" style="width: 100%"
+                  onchange="form.submit(); this.disabled = true; StartProgressBar()" />
+                <script>
+                  const today = new Date();
+
+                  const year = today.getFullYear();
+                  const month = String(today.getMonth() + 1).padStart(2, '0');
+                  const day = String(today.getDate()).padStart(2, '0');
+                  const formattedDate = `${year}-${month}-${day}`;
+                  document.getElementById('Select-date').value = formattedDate;
+                </script>
+              </div>
+              <div class="col">
+                <label for="select-class" class="form-label">Select Class</label>
+                <div class="custom-select-container">
+                  <select class="custom-select input" id="year" name="year"
+                    onchange="form.submit(); this.disabled = true; StartProgressBar()">
+                    <option value="FY">FY</option>
+                    <option value="SY" selected>SY</option>
+                    <option value="TY">TY</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col">
+                <label for="inputCity" class="form-label">Select Division</label>
+                <div class="custom-select-container">
+                  <select class="input custom-select" id="div" name="div"
+                    onchange="form.submit(); this.disabled = true; StartProgressBar()">
+                    <option value="A" selected>A</option>
+                    <option value="B">B</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col">
+                <label for="" class="form-label">Select Contact Information</label>
+                <div class="check">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="Student" name="student" checked
+                      onchange="form.submit(); this.disabled = true; StartProgressBar()" />
+                    <label class="form-check-label" for="Student">
+                      Students
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="Parent" name="parent"
+                      onchange="form.submit(); this.disabled = true; StartProgressBar()" checked />
+                    <label class="form-check-label" for="Parent">
+                      Parents
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </form>
+            <hr>
+            {% if form_update %}
+            <script>
+              document.getElementById('Select-date').value = '{{date}}'
+              document.getElementById('year').value = '{{year}}'
+              document.getElementById('div').value = '{{div}}'
+            </script>
+            {% if student %}
+            <script>
+              document.getElementById('Student').checked = true
+            </script>
+            {% else %}
+            <script>
+              document.getElementById('Student').checked = false
+            </script>
+            {% endif %}
+
+            {% if parent %}
+            <script>
+              document.getElementById('Parent').checked = true
+            </script>
+            {% else %}
+            <script>
+              document.getElementById('Parent').checked = false
+            </script>
+            {% endif %}
+            {% endif %}
+
+            {% if form_update %}
+
+            {% if hasrows %}
+            <div class="btn-section">
+              <h5 style="margin-bottom: 0">
+                Student Attendance List for Date <span>{{date}} of Class {{class_name}}</span>
+              </h5>
+              <div class="btn-grp">
+                <div class="left-btns">
+                  <button class="button" onclick="printStudentList()">
+                    <i class="fa-solid fa-print"></i>&nbsp; Print Student List
+                  </button>
+                  <button class="button">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>&nbsp;
+                    Start What'Z <sub>(<i class="fa-solid fa-lock"></i>&nbsp; Premium)</sub>
+                  </button>
+                  <button class="wp">
+                    <i class="fa-brands fa-whatsapp"></i>&nbsp; Send Whatsapp
+                    Message <sub>(<i class="fa-solid fa-lock"></i>&nbsp; Premium)</sub>
+                  </button>
+                </div>
+                <div class="copy-btn">
+                  <button class="button" onclick="copy_data('{{copy_data}}')">
+                    <i class="fa-solid fa-copy"></i>&nbsp; Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="copy_popup" class="copy_popup">
+              <div class="popup-message" id="popupMessage"><i class="fa-regular fa-clipboard fa-shake"></i>&nbsp; Text
+                copied
+                to clipboard!</div>
+              <div class="popup-border"></div>
+            </div>
+
+            <script>
+
+            </script>
+
+
+            <div class="std-list">
+              <h6>Total Number Of Students : {{total_std}}</h6>
+              <div id="std-list">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Roll No</th>
+                      <th>Enrollment No</th>
+                      <th>Student Name</th>
+                      {% if student %}
+                      <th>Student Contact No.</th>
+                      {% endif %}
+                      {% if parent %}
+                      <th>Parent Contact No.</th>
+                      {% endif %}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for data in final_data %}
+                    <tr>
+                      {% for item in data %}
+                      <td>{{item}}</td>
+                      {% endfor %}
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+                <style>
+                  .watermark {
+                    display: block;
+                    justify-content: center;
+                    text-align: center;
+                    margin-top: 5rem;
+                  }
+
+                  .watermark p {
+                    font-size: 10px;
+                    margin: 0px;
+                  }
+                </style>
+                <div class="watermark">
+                  <p>Generated and Published By,</p>
+                  <img src="{{CDN}}/logo_dark.png" alt="" height="40">
+                </div>
+              </div>
+            </div>
+
+            {% else %}
+          </div>
+          <div style="text-align: center;">
+            <!-- <img src="{{CDN}}/sams_logo_light.png" alt="No Recored Found for Selected Parameter!"> -->
+
+            <img src="{{CDN}}/no_data.svg" alt="" height="350" width="350"
+              alt="No Recored Found for Selected Parameter!">
+            <p>Oops! We couldn't find anything that matches your selection.</p>
+          </div>
+          {% endif %}
+          {% endif%}
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- <script src="{% static 'SAMS2_DAY_ATT.js'%}"></script> -->
+  <script src="{{CDN}}/SAMS2_DAY_ATT.js"></script>
+
+  <script>
+    dashboardDrop();
+
+    StartProgressBar()
+    StopProgressBar()
+
+    popupNotification();
+    popupProfile();
+
+    function Notifications(notification) {
+      const newParagraph = document.createElement('p');
+      newParagraph.innerHTML = notification;
+      const popupElement = document.getElementById('popup');
+      const newHrLine = document.createElement('hr');
+      if (popupElement) {
+        popupElement.appendChild(newParagraph);
+        popupElement.appendChild(newHrLine);
+
+      } else {
+        console.error('Element with ID "popup" not found.');
+      }
+    }
+    function decodeHtmlEntities(encodedStr) {
+      const txt = document.createElement('textarea');
+      txt.innerHTML = encodedStr;
+      return txt.value;
+    }
+    function copy_data(data) {
+      var tempTextArea = document.createElement("textarea");
+      tempTextArea.value = data.replace(/\|/g, '\n');;
+
+      document.body.appendChild(tempTextArea);
+
+      tempTextArea.select();
+      tempTextArea.setSelectionRange(0, 99999);
+
+      document.execCommand("copy");
+      document.body.removeChild(tempTextArea);
+      showPopup_copy();
+
+      setTimeout(function () { closePopup_copy() }, 2000);
+    }
+
+    function showPopup_copy() {
+      document.getElementById("copy_popup").style.display = "block";
+    }
+
+    function closePopup_copy() {
+      document.getElementById("copy_popup").style.display = "none";
+    }
+
+  </script>
+  {% for item in notifications %}
+  <script>
+    var data = decodeHtmlEntities("{{item}}")
+    Notifications(data)
+  </script>
+  {% endfor %}
+
+  {% if not form_update %}
+  <script>
+    StartProgressBar();
+    document.getElementById("base_form").submit();
+  </script>
+  {% endif %}
+</body>
+
+</html>

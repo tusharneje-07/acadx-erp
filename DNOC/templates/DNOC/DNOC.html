@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACADX | DNOC</title>
+  <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    integrity="sha512-/at/ZwvIOUCv/XgZo1VXtKuyIcvFkD8aZRYnX5m2rA7UeW1EVNf0tJhxzVgPrvif9aE8FIO0EPlHkYXJ5MOIe7w=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  {% load static %}
+  <link rel="icon" href="{{CDN}}/icon.png">
+  <!--CSS Starts-->
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: "Lexend", sans-serif;
+      background: #ffecd6;
+      overflow-y: scroll;
+    }
+
+    .top-section {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 2%;
+      padding-left: 2%;
+      padding-right: 2%;
+      padding-bottom: 1.6%;
+    }
+
+    .txt {
+      font-family: Lexend;
+      font-size: 1.2rem;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 103%;
+      margin-left: 5.5rem;
+    }
+
+    .left {
+      display: flex;
+      gap: 15px;
+      margin-right: 5rem;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 0.625rem;
+      background: #db9544;
+      color: white !important;
+      ;
+      font-size: 0.9rem;
+    }
+
+    .btn i {
+      size: 0.9rem;
+    }
+
+    .log-out {
+      border: none;
+      background: #db9544;
+      color: white;
+    }
+
+    .container {
+      background-color: #fff;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 1%;
+    }
+
+    .form-1 {
+      width: 100%;
+      margin-top: 0.8%;
+      margin-bottom: 0.8%;
+      margin-left: 2%;
+      margin-right: 2%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-select {
+      width: 20%;
+    }
+
+    .sem {
+      width: 25%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .input {
+      width: 20%;
+    }
+
+    .n-btn {
+      width: auto;
+      text-align: center;
+      justify-content: center;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    .in {
+      width: 30%;
+      color: #000;
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-top: 3%;
+    }
+
+    .sub {
+      margin-left: 2%;
+      width: 50%;
+    }
+
+    .detail {
+      display: flex;
+      margin-right: 2%;
+      gap: 15px;
+    }
+
+    .status-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: black;
+      height: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      padding: 0 10px;
+      font-size: 13px;
+    }
+
+    .status-bar-right {
+      flex: 1;
+      text-align: right;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .line {
+      display: flex;
+      align-items: center;
+      padding: 1% 0;
+    }
+
+    .seperator {
+      background-color: #5b5d5f;
+      height: 30px;
+      width: 1.5px;
+      margin: 0 1%;
+    }
+
+    .stud-list {
+      width: 100%;
+      margin-left: 2%;
+      margin-right: 2%;
+      margin-bottom: 2%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+      padding-left: 1.3%;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    .highlight {
+      background-color: #db9544;
+      font-weight: bold;
+    }
+  </style>
+  <!--CSS Ends-->
+</head>
+
+<body>
+  <!--Navbar-->
+  <div class="top-section">
+    <div class="txt">
+      Digital NOC Form (No Objection Certificate)
+      <sup style="color: red">BETA</sup>
+    </div>
+    <div class="left">
+      <a href="/LOGOUT/" style="border: none; text-decoration: none;">
+        <div class="btn">
+          <i class="fa-solid fa-arrow-right-from-bracket" style="color: #fff"></i>
+          <button class="log-out">LOG OUT</button>
+        </div>
+      </a>
+    </div>
+  </div>
+
+
+  {% if FORMCONTROL == "F1" or FORMCONTROL == "F1F2" %}
+  <div class="container">
+    <form action="CLASS_SELECTED" class="form-1" method="post">
+      {% csrf_token %}
+      <select name="YEAR" class="form-select" aria-label="Default select example" id="selectYear"
+        onchange="changeSemester(this.value)">
+        <option value="FY" selected>FY</option>
+        <option value="SY">SY</option>
+        <option value="TY">TY</option>
+      </select>
+      <div class="line">
+        <div class="seperator"></div>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="SEM" id="semester1" value="1" checked />
+        <label class="form-check-label" for="semester1" class="text" id="semesterLableOdd">
+          &nbsp Sem 1
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="SEM" id="semester2" value="2" />
+        <label class="form-check-label" for="semester2" class="text" id="semesterLableEven">
+          &nbsp Sem 2
+        </label>
+      </div>
+      <div class="line">
+        <div class="seperator"></div>
+      </div>
+
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="DIV" id="DIVA" value="A" checked />
+        <label class="form-check-label" for="semester2" class="text" id="Div-label-B">
+          Div A
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="DIV" id="DIVB" value="B" />
+        <label class="form-check-label" for="semester2" class="text" id="Div-label-B">
+          Div B
+        </label>
+      </div>
+      <div class="line">
+        <div class="seperator"></div>
+      </div>
+      {% if usertype != "LA" %}
+      <input class="form-control input mt-0" type="number" placeholder="Enter Subject Code"
+        aria-label="default input example" name="SUBJECT_CODE" />
+      <div class="line">
+        <div class="seperator"></div>
+      </div>
+      {% endif %}
+      <input class="btn n-btn" type="submit" value="Submit" style="color: #fff" />
+    </form>
+  </div>
+  {% endif %}
+
+
+
+  {% if FORMCONTROL == "F1F2" %}
+  <script>
+    document.getElementById("selectYear").value = "{{YEAR}}"
+    document.getElementById("DIV{{DIV}}").checked = true;
+  </script>
+  {% if usertype == "HOD" and HODVIEW %}
+  <div class="container">
+    <div class="head">
+      <div class="sub">
+        <h4> Class Name : {{class}}</h4>
+      
+        <h5>Logged in as the Head of Department (HOD), you are currently reviewing the status of the {{class}} students.
+        </h5>
+        <div class="container p-0 m-0">
+          <button class="btn n-btn m-0" style="border-radius: 4px" onclick="location.reload(true)">
+            <i class="fa fa-refresh" aria-hidden="true"></i>
+            Refresh
+          </button>
+        </div>
+        <!-- <div class="mt-3">
+          <button style="border-radius: 4px; 
+          background-color: #ffb5b5; 
+          color: #ff1616; 
+          border-radius: 4px;
+          padding: 5px;
+          border: none;
+          ">Hall Ticket not Allowed</button>
+
+
+          <button style="border-radius: 4px; 
+          background-color: #ffee96; 
+          color: #ff9100; 
+          border-radius: 4px;
+          border: none;
+          padding: 5px;
+          ">Hall Ticket Allowed</button>
+
+
+          <button style="border-radius: 4px; 
+          background-color: #90fca6; 
+          color: #00c728; 
+          border-radius: 4px;
+          border: none;
+          padding: 5px;
+          ">Hall Ticket Taken</button>
+        </div> -->
+      </div>
+      <div class="detail">
+        <input class="form-control mt-0" type="text" placeholder="Search Here" aria-label="default input example"
+          id="searchInput" />
+        <button class="btn n-btn" onclick="search()">Search</button>
+      </div>
+    </div>
+    <div class="container m-3 mt-2">
+      {% for item in rolllist %}
+      {% if item.1 == '1000' or item.1 == '1001' %}
+      <Button class="m-1 mb-0" style="border-radius: 4px; 
+          background-color: #ffd1d1; 
+          color: #ff6b6b; 
+          border-radius: 4px;
+          border: none;
+          width: 30px;
+          height: 30px;
+          ">{{item.0}}</Button>
+      {% elif item.1 == '1002' %}
+      <Button class="m-1 mb-0" style="border-radius: 4px; 
+          background-color: #ffee96; 
+          color: #ff9100; 
+          border-radius: 4px;
+          border: none;
+          width: 30px;
+          height: 30px;
+          ">{{item.0}}</Button>
+      {% else %}
+      <Button class="m-1 mb-0" style="border-radius: 4px; 
+          background-color: #90fca6; 
+          color: #00c728; 
+          border-radius: 4px;
+          border: none;
+          width: 30px;
+          height: 30px;
+          ">{{item.0}}</Button>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <div class="stud-list">
+      <table>
+        <thead>
+          <tr>
+            {% for item in tableHeaders %}
+            <th>{{item}}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in sentTableData %}
+          <tr>
+            {% for data in row %}
+            {% if data == 0 %}
+            <td>
+              <i class="fa fa-times" aria-hidden="true" style="color: red;"></i>
+            </td>
+            {% elif data == 1 %}
+            <td>
+              <i class="fa fa-check" aria-hidden="true" style="color: #51bd82;"></i>
+            </td>
+            {% elif data == '1003' %}
+            <td>
+              <i class="fa fa-check" aria-hidden="true" style="color: #51bd82;"></i> &nbsp;Hall Ticket Taken
+            </td>
+            {% elif data == '1002' %}
+            <td style="place-items: center">
+              <input class="btn n-btn" style="border-radius: 4px; background-color: #90fca6" type="submit"
+                value="Allowed">
+            </td>
+            {% elif data == '1001' %}
+            <td style="place-items: center">
+              <form action="ALLOWHALLTKT" method="POST">
+                {% csrf_token %}
+                <input type="text" value="{{row.1}}" name="enroll" hidden>
+                <input class="btn n-btn" style="border-radius: 4px" type="submit" value="Allow Hall Ticket">
+              </form>
+            </td>
+            {% elif data == '1000' %}
+            <td style="place-items: center">
+              <button class="btn n-btn" style="border-radius: 4px" disabled>
+                Allow Hall Ticket
+              </button>
+            </td>
+            {% else %}
+            <td>{{data}} </td>
+            {% endif %}
+            {% endfor %}
+          </tr>
+          {% endfor %}
+          <!-- <tr>
+            <td>1</td>
+            <td>2115770127</td>
+            <td>226510</td>
+            <td>Patil Neha Rajgonda</td>
+            <td style="place-items: center">
+              <button class="btn n-btn" style="border-radius: 4px">
+                Allow Hall Ticket
+              </button>
+            </td>
+          </tr> -->
+          <!-- Add more rows as needed -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% elif usertype == "FA" or usertype == "HOD" %}
+  <div class="container">
+    <div class="head">
+      <div class="sub">
+        <h4>{{SENDsubjectFullName}} - {{SENDsubjectName}}({{SENDsubjectCode}})</h4>
+        <h5>By - {{SENDsubjectFaculty}}</h5>
+      </div>
+      <div class="detail">
+        <input class="form-control mt-0" type="text" placeholder="Search Here" aria-label="default input example"
+          id="searchInput" />
+        <button class="btn n-btn" onclick="search()">Search</button>
+      </div>
+    </div>
+    <div class="stud-list">
+      <table>
+        <thead>
+          <tr>
+            <th>Roll No</th>
+            <th>Exam Seat No</th>
+            <th>Enrollment No</th>
+            <th>Student Name</th>
+            <th>Lab Manual</th>
+            <th>Microproject</th>
+            <th>Assignment</th> 
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in sentData %}
+          <form action="UPDATESTATUSFA" method="post" id="ER{{row.2}}">
+            {% csrf_token %}
+            <input type="text" name="enroll" value="{{row.2}}" hidden>
+            <tr>
+              {% for data in row %}
+              {% if data == 'MP0' or data == 'LM0' or data == 'LM1' or data == 'MP1' %}
+              <td>
+                {% if data == 'MP0' or data == 'LM0'%}
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="" name="{{data}}" />
+                  <label class="form-check-label" for="flexCheckDefault">
+                    Submitted
+                  </label>
+                </div>
+                {% else %}
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" name="{{data}}"
+                    checked />
+                  <label class="form-check-label" for="flexCheckDefault">
+                    Submitted
+                  </label>
+                </div>
+                {% endif %}
+              </td>
+              {% elif data == '100' %}
+              <td>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="" name="ASSINGMENT" />
+                  <label class="form-check-label" for="flexCheckDefault">
+                    Submitted
+                  </label>
+                </div>
+              </td>
+              <td style="place-items: center">
+                <input type="submit" class="btn" value="Update" style="border-radius: 4px">
+              </td>
+              {% else %}
+              <td>{{data}}</td>
+              {% endif %}
+              {% endfor %}
+            </tr>
+          </form>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <h4 class="m-4">Get Back Student Submission Status -</h4>
+    <div class="stud-list">
+      <table>
+        <thead>
+          <tr>
+            <th>Roll No</th>
+            <th>Exam Seat No</th>
+            <th>Enrollment No</th>
+            <th>Student Name</th>
+            <th>Lab Manual</th>
+            <th>Microproject</th>
+            <th>Assignment</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in SENDgetBackStudentList %}
+          <form action="GETBACKSTUDENT" method="post">
+            {% csrf_token %}
+            <input type="text" name="enroll" value="{{row.2}}" hidden>
+            <tr>
+              {% for data in row %}
+              {% if data == 'MP0' or data == 'LM0' or data == 'LM1' or data == 'MP1' %}
+              <td>
+                {% if data == 'MP0' or data == 'LM0'%}
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="" name="{{data}}" />
+                  <label class="form-check-label" for="flexCheckDefault">
+                    Submitted
+                  </label>
+                </div>
+                {% else %}
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" name="{{data}}"
+                    checked />
+                  <label class="form-check-label" for="flexCheckDefault">
+                    Submitted
+                  </label>
+                </div>
+
+
+                {% endif %}
+              </td>
+              {% elif data == '101' %}
+              <td>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="" name="ASSINGMENT" checked />
+                  <label class="form-check-label" for="flexCheckDefault">
+                    Submitted
+                  </label>
+                </div>
+              </td>
+              <td style="place-items: center">
+                <input type="submit" class="btn" value="Get Back" style="border-radius: 4px">
+              </td>
+              {% else %}
+              <td>{{data}}</td>
+              {% endif %}
+              {% endfor %}
+            </tr>
+          </form>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="container">
+    <div class="head">
+      <div class="sub">
+        <h4>{{class}} <span id="Currentyear"></span></h4>
+        <script>
+          document.getElementById("Currentyear").innerHTML = new Date().getFullYear();
+        </script>
+        <h5>Logged in as the LA (Lab Assistant), you are currently reviewing the status of the {{class}} students.
+        </h5>
+      </div>
+      <div class="detail">
+        <input class="form-control mt-0" type="text" placeholder="Search Here" aria-label="default input example"
+          id="searchInput" />
+        <button class="btn n-btn" onclick="search()">Search</button>
+      </div>
+    </div>
+    <div class="stud-list">
+      <table>
+        <thead>
+          <tr>
+            <th>Roll. No</th>
+            <th>Enrollment No.</th>
+            <th>Studnet Name</th>
+            <th>Operation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in sentTableData %}
+          <tr>
+            {% for data in row %}
+            {% if data == 0 %}
+            <td>
+              <i class="fa fa-times" aria-hidden="true" style="color: red;"></i>
+            </td>
+            {% elif data == '1002' %}
+            <td>
+              <form action="GRANTHALLTKT" method="POST">
+                {% csrf_token %}
+                <input type="text" name="enroll" name="enroll" value="{{row.1}}" hidden>
+                <button class="btn n-btn m-2" style="border-radius: 4px">
+                  <i class="fa fa-check-circle" aria-hidden="true"></i>
+                  Grant Hall Ticket
+                </button>
+              </form>
+            </td>
+            {% elif data == '1003' %}
+            <button class="btn n-btn m-2" style="border-radius: 4px">
+              <i class="fa fa-external-link-square" aria-hidden="true"></i>
+              Hall Ticket Taken
+            </button>
+            {% else %}
+            <td>{{data}} </td>
+            {% endif %}
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="container mb-10">
+    <div class="head">
+      <div class="sub">
+        <h4>{{class}} <span id="Currentyear"></span></h4>
+        <script>
+          document.getElementById("Currentyear").innerHTML = new Date().getFullYear();
+        </script>
+        <h5>List of Hall-Ticket Taken Students of {{class}}
+        </h5>
+        <div class="container p-0 m-0">
+          <button class="btn n-btn m-2" style="border-radius: 4px" onclick="printStudentList()">
+            <i class="fa fa-print" aria-hidden="true"></i>
+            Print {{class}} NOC Status
+          </button>
+          <button class="btn n-btn m-2" style="border-radius: 4px" onclick="location.reload(true)">
+            <i class="fa fa-refresh" aria-hidden="true"></i>
+            Refresh
+          </button>
+        </div>
+      </div>
+      <div class="detail">
+        <input class="form-control mt-0" type="text" placeholder="Search Here" aria-label="default input example"
+          id="searchInput" />
+        <button class="btn n-btn" onclick="search()">Search</button>
+      </div>
+    </div>
+    <div class="stud-list" id="tablediv">
+      <table>
+        <thead>
+          <tr>
+            <th>Roll. No</th>
+            <th>Enrollment No.</th>
+            <th>Studnet Name</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in takenData %}
+          <tr>
+            {% for data in row %}
+            {% if data == '1003' %}
+            <td><i class="fa fa-check-circle" aria-hidden="true"></i> Taken</td>
+            {% else %}
+            <td>{{data}}</td>
+            {% endif %}
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <script>
+      function printStudentList() {
+        var a = document.getElementById('tablediv').innerHTML;
+        var newWindow = window.open('', '_blank');
+        newWindow.document.write("<html><head><title>Hall Ticket Taked Student List</title>");
+        newWindow.document.write("</head><body>")
+        newWindow.document.write(a);
+        newWindow.document.write("</body></html>");
+        newWindow.print();
+      }
+    </script>
+  </div>
+  {% endif %}
+  {% endif %}
+
+  <!--Status Bar-->
+  <div class=" status-bar">
+    <div class="status-bar-left">
+      <a onmouseout="closePopup()" onmouseover="openPopup(this.innerHTML)"
+        style="cursor: pointer; color: #7cff7a;">{{username}}</a> |
+      <a style="text-decoration: none; color: #7aa9ff;" href="/HOME/">HOME</a>
+      <a style="text-decoration: none; color: #7aa9ff;" href="/DNOC/">/ DNOC</a>
+    </div>
+    <div class="status-bar-right" id="copyrightinfo"></div>
+  </div>
+  </div>
+  <!--Status Bar Ends-->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+  <script>
+
+    
+    //For Semester Selection
+    function changeSemester(value) {
+      if (value == "FY") {
+        document.getElementById("semester1").value = "1";
+        document.getElementById("semester2").value = "2";
+        document.getElementById("semesterLableOdd").innerHTML = "&nbsp Sem 1";
+        document.getElementById("semesterLableEven").innerHTML =
+          "&nbsp Sem 2";
+      }
+      if (value == "SY") {
+        document.getElementById("semester1").value = "3";
+        document.getElementById("semester2").value = "4";
+        document.getElementById("semesterLableOdd").innerHTML = "&nbsp Sem 3";
+        document.getElementById("semesterLableEven").innerHTML =
+          "&nbsp Sem 4";
+      }
+      if (value == "TY") {
+        document.getElementById("semester1").value = "5";
+        document.getElementById("semester2").value = "6";
+        document.getElementById("semesterLableOdd").innerHTML = "&nbsp Sem 5";
+        document.getElementById("semesterLableEven").innerHTML =
+          "&nbsp Sem 6";
+      }
+    }
+
+    //For search Bar
+    function search() {
+      var searchText = document.getElementById("searchInput").value;
+      var content = document.body.innerHTML;
+
+      // Remove previous highlights
+      document.body.innerHTML = content.replace(
+        /<span class="highlight">(.*?)<\/span>/g,
+        "$1"
+      );
+
+      // Use a regex to search only for text and numbers (excluding HTML tags)
+      var regex = new RegExp(">([^<]*)(" + searchText + ")([^>]*)<", "gi");
+
+      var highlightedContent = document.body.innerHTML.replace(
+        regex,
+        function (match, p1, p2, p3) {
+          return (
+            ">" + p1 + '<span class="highlight">' + p2 + "</span>" + p3 + "<"
+          );
+        }
+      );
+
+      document.body.innerHTML = highlightedContent;
+    }
+    // For ShortCut Key
+    function handleShortcut(event) {
+      // Check if Ctrl (or Cmd on Mac) and W keys are pressed
+      if ((event.ctrlKey || event.metaKey) && event.key === 'd') {
+        event.preventDefault(); // Prevent browser's default behavior (e.g., close tab)
+        document.getElementById('searchInput').focus(); // Set focus to the input field
+      }
+    }
+
+    // Attach the function to the 'keydown' event of the document
+    document.addEventListener('keydown', handleShortcut);
+
+    setInterval(function () { getFormattedDateTime() }, 1000);
+    function getFormattedDateTime() {
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+      const now = new Date();
+
+      const dayOfWeek = days[now.getDay()];
+      const date = now.getDate();
+      const month = months[now.getMonth()];
+      const year = now.getFullYear();
+
+      let hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+      const amPM = hours >= 12 ? 'PM' : 'AM';
+
+      // Convert hours to 12-hour format
+      hours %= 12;
+      hours = hours || 12; // Handle midnight (0 hours)
+
+      const formattedTime = `${dayOfWeek} - ${month} ${date}, ${year} - ${hours}:${minutes < 10 ? '0' + minutes : minutes}:${seconds < 10 ? '0' + seconds : seconds} ${amPM}`;
+
+      document.getElementById("copyrightinfo").innerHTML = formattedTime + " | " + `Copyright &copy; ${new Date().getFullYear()} <span style="color: #e41b45;">ACADX</span> | <a href="/ABOUT/" style="color : #f3ff70; text-decoration : none;">Get to Know Us</a>`;
+    }
+
+    function openPopup(msg) {
+      document.getElementById('overlay').style.display = 'flex';
+    }
+    function closePopup() {
+      // Hide the overlay
+      document.getElementById('overlay').style.display = 'none';
+    }
+    changeSemester(document.getElementById("selectYear").value);
+  </script>
+</body>
+
+</html>

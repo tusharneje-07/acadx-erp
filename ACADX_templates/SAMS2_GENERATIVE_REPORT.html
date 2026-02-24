@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acadx | Generative Report</title>
+  <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <!-- <link rel="stylesheet" href="{% static 'SAMS2_GENERATIVE_REPORT.css' %}" /> -->
+  <link rel="stylesheet" href="{{CDN}}/SAMS2_GENERATIVE_REPORT.css" />
+  <link rel="icon" href="{{CDN}}/icon.ico" type="image/x-icon">
+</head>
+
+<body>
+  <div class="main-container">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="left">
+        <img src="{{CDN}}/sams_logo_light.png" id="logo" alt="" width="100px" />
+      </div>
+
+      <div class="right">
+        <div class="icon">
+          <i class="fa-solid fa-bell" id="notification"></i>
+          <i class="fa-solid fa-gear" id="setting"></i>
+        </div>
+        <div class="line">
+          <div class="seperator"></div>
+        </div>
+        <div class="profile" id="profile">
+          <div class="img-container">
+            <img src="{{CDN}}/user.png" alt="pic" />
+          </div>
+          <div class="details">
+            <h6 class="details-text-name">{{username}}</h6>
+            <h6 class="details-text-role">{{type}}</h6>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- POPUP WINDOW FOR NOTIFICATION-->
+    <div id="popup" class="popup hidden">
+    </div>
+
+    <!-- POPUP WINDOW FOR SETTING -->
+    <div id="settings-popup" class="popup hidden">
+      <div class="popup-arrow"></div>
+      <div class="setting-item">
+        <span id="theme-text">Dark Theme</span>
+        <i class="fa-solid fa-toggle-off fa-xl" id="theme-toggle"></i>
+      </div>
+    </div>
+
+    <!-- POPUP WINDOW FOR PROFILE -->
+    <div id="profile-popup" class="profile-popup">
+      <div class="profile-details">
+        <img src="{{CDN}}/user.png" alt="Profile Picture" class="profile-picture" />
+        <div class="profile-info mt-2">
+          <p class="profile-data">
+            <i class="fa-regular fa-user"></i>&nbsp; {{username}}
+          </p>
+          <p class="profile-data">
+            <i class="fa-regular fa-address-card"></i>&nbsp; {{type}}
+          </p>
+          <hr />
+        </div>
+        <div class="" onclick="window.location.href='/LOGOUT/'">
+          <button class="logout-button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress">
+      <!-- <div class="progress-bar"></div> -->
+      <div class="loader" id="loader"></div>
+    </div>
+
+    <div class="content">
+      <!-- SIDE BAR -->
+      <div class="sidebar">
+        <div class="sidebar-item">
+          <i class="fa-solid fa-square-poll-vertical fa-lg" style="color: #1890ff"></i>
+          <span class="sidebar-text" style="color: #1890ff; cursor: pointer;" onclick="window.location.href='/SAMS2/'">Dashboard</span>
+          <!-- <i class="fas fa-chevron-up dropdown-icon"></i> -->
+          <i class="fas fa-chevron-down dropdown-icon" style="transform: rotate(180deg)"></i>
+        </div>
+        <div class="dropdown-content-wrapper">
+          <div class="dropdown-content" style="display: flex">
+            <a href="/SAMS2/" class="sidebar-item sub-item" id="home-item">
+              <i class="fa-solid fa-house"></i>
+              <span class="sidebar-text">Home</span>
+            </a>
+            <a href="/SAMS2/GENERATE/" class="sidebar-item sub-item selected" id="report-item">
+              <i class="fa-solid fa-star"></i>
+              <span class="sidebar-text">Generative Report</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ATTENDANCE FEATURES -->
+        <div class="sidebar-item">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span class="sidebar-text" onclick="window.location.href='/SAMS2/DAY_ATTENDANCE/'" style="cursor: pointer;">Attendance</span>
+          <i class="fas fa-chevron-down Attendance-icon" data-target="attendance-dropdown"></i>
+        </div>
+        <div class="dropdown-content-wrapper" id="attendance-dropdown">
+          <div class="attendance-content">
+            <a href="/SAMS2/DAY_ATTENDANCE/" class="sidebar-item sub-item" id="day-attendance-item">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span class="sidebar-text">Day Attendance</span>
+            </a>
+            <a href="/SAMS2/ATTENDANCE_SHEET/" class="sidebar-item sub-item" id="attendanceSheet-item">
+              <i class="fa-solid fa-users-rectangle"></i>
+              <span class="sidebar-text">Attendance Sheet</span>
+            </a>
+            <a href="/SAMS2/LOW_ATTENDANCE/" class="sidebar-item sub-item" id="attendanceSheet-item">
+              <i class="fa-solid fa-chart-column"></i>
+              <span class="sidebar-text">Low Attendance</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- SUBJECT WISE ATTENDANCE FEATURE -->
+        <div class="sidebar-item">
+          <i class="fa-solid fa-book"></i>
+          <span class="sidebar-text" onclick="window.location.href='/SAMS2/SUBJECT_ATTENDANCE/'" style="cursor: pointer;">Subject</span>
+          <i class="fas fa-chevron-down subject-icon"></i>
+        </div>
+        <div class="dropdown-content-wrapper">
+          <div class="subject-content">
+            <a href="/SAMS2/SUBJECT_ATTENDANCE/" class="sidebar-item sub-item" id="sub-item">
+              <i class="fa-solid fa-square-check"></i>
+              <span class="sidebar-text">Subject Attendance</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard">
+        <div class="status">
+          <div class="back" onclick="window.history.back(); StartProgressBar()" style="cursor: pointer;">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back</span>
+          </div>
+          <div class="back" onclick="window.location.href='/HOME/';" style="cursor: pointer;">
+            <i class="fa-solid fa-house"></i>
+            <span>HOME</span>
+          </div>
+          <div class="home">
+            <label>Dashboard</label>
+            <label onclick="window.location.reload(); StartProgressBar();">/<span
+                style="color: #1890ff; cursor: pointer">
+                Generative Report</span></label>
+          </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="container STD">
+          <div class="row" style="gap: 10px">
+            <h4 style="margin-bottom: 0" class="title mb-2">
+              <img src="{{CDN}}/star.svg" alt="AI+" height="25" width="25"> Generative Report <sup>
+                <span style="font-size: 10px; font-weight: 100; font-weight: 700;">
+                  (AI - <span style="text-decoration: underline;">0.0.1</span> )
+                </span>
+              </sup>
+            </h4>
+            <hr />
+            <h5>Generative Control</h5>
+            <form action="" method="post" class="row selecting-details">
+              <!-- PROFESSINAL LANGUAGE -->
+              <div class="col-3 mb-3">
+                <div class="check" id="th/pr">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="prof-lang" disabled />
+                    <label class="form-check-label" for="prof-lang">
+                      Professional <sub>(<i class="fa-solid fa-lock"></i>&nbsp;
+                        Premium)</sub>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ## LANGUAGE -->
+              <div class="col-3 mb-3">
+                <div class="check" id="batch">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="L-lang" disabled />
+                    <label class="form-check-label" for="L-lang">
+                      Use ##L Formating <sub>(<i class="fa-solid fa-lock"></i>&nbsp;
+                        Premium)</sub>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SHORT -->
+              <div class="col-3 mb-3">
+                <div class="check" id="batch">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="short" disabled />
+                    <label class="form-check-label" for="short">
+                      Use Simple English <sub>(<i class="fa-solid fa-lock"></i>&nbsp;
+                        Premium)</sub>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </form>
+            <hr />
+
+            <!-- TEXTAREA TO TYPE OR GENERATE -->
+
+            <div class="container">
+              <div class="row" style="gap: 10px">
+                <div class="mb-2 col card">
+                  <h4 class="mb-3">Enter Your Content</h4>
+                  <div class="form-floating">
+                    <textarea class="form-control" id="Textarea1" style="
+                          height: 230px;
+                          resize: none;
+                          padding-top: 0.5rem;
+                        " oninput="calculate_words(this)"></textarea>
+                  </div>
+                  <style>
+                    .words_counter {
+                      margin: 0.3rem;
+                      font-size: 12px;
+                      color: #8a8a8a;
+                      text-align: right;
+                    }
+                  </style>
+                    <p class="words_counter">
+                      Word Limit -  
+                      <span id="counter">0/{{max_words}}</span> | 
+                      Token Left - 
+                      <span id="token">{{token_limit}}/{{generation_limit_max}}</span>
+                    </p>
+                  <button class="bttn" style="width: auto;" id="generate_button" onclick="GENERATE_CONTENT()"><img
+                      src="{{CDN}}/star.png" alt="" height="20" width="25"> Generate</button>
+                </div>
+
+
+                <!-- Main Script -->
+                <script>
+                  function calculate_words(elem) {
+                    counter = document.getElementById('counter');
+                    content_len = elem.value.length
+                    counter.innerHTML = `${content_len}/{{max_words}}`
+                    btn = document.getElementById('generate_button')
+                    if (content_len > parseInt("{{max_words}}")) {
+                      counter.style.color = '#d11f1f'
+                      btn.disabled = true;
+                      btn.style.backgroundColor = "#5c5c5c"
+                      btn.innerHTML = `<i class="fa-solid fa-ban"></i>&nbsp; Limit Exceeded!`
+                    }
+                    else {
+                      counter.style.color = '#8a8a8a'
+                      btn.style.backgroundColor = "#1890FF"
+                      btn.disabled = false
+                      btn.innerHTML = `<img src="{{CDN}}/star.png" alt="" height="20"
+                      width="25"> Generate.`
+                    }
+                  }
+
+                  function GENERATE_CONTENT() {
+                    content = document.getElementById('Textarea1');
+                    op_container = document.getElementById('Textarea2');
+                    error_content = document.getElementById('error_content');
+                    btn = document.getElementById('generate_button')
+                    token = document.getElementById('token')
+                    btn.disabled = true;
+                    btn.style.backgroundColor = "#5c5c5c"
+                    btn.innerHTML = `<img src="{{CDN}}/star.gif" alt="" height="20"
+                      width="25"> Generating....`;
+                    const csrftoken = getCookie('csrftoken');
+                    const data = {
+                      content: content.value,
+                    };
+
+                    fetch('/SAMS2/GENERATE/', {
+                      method: 'POST',
+                      headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrftoken
+                      },
+                      body: JSON.stringify(data),
+                    })
+                      .then(response => response.json())
+                      .then(result => {
+                        if (result.output && !result.err) {
+                          op_container.value = result.response
+                          btn.style.backgroundColor = "#1890FF"
+                          btn.disabled = false
+                          btn.innerHTML = `<img src="{{CDN}}/star.png" alt="" height="20"
+                      width="25"> Generate`
+                          token.innerHTML = `${result.token_limit}/${result.generation_limit_max}`
+                          error_content.style.display = "none";
+                        } else {
+                          op_container.value = result.response
+                          btn.style.backgroundColor = "#1890FF"
+                          btn.disabled = false
+                          btn.innerHTML = `<img src="{% static 'star.png'%}" alt="" height="20"
+                      width="25"> Generate`
+                          error_content.style.display = "block";
+                          error_content.innerHTML = result.error_data
+
+                        }
+                      })
+                      .catch(error => console.error('Error:', error));
+
+                  }
+                </script>
+
+                <div class="mb-2 col card">
+                  <!-- <h4 class="mb-3" style="text-align: right;"><i class="fa-regular fa-copy"></i></h4> -->
+                  <h4 class="mb-3">Generated Content</h4>
+                  <div class="form-floating mb-3">
+                    <textarea readonly class="form-control" id="Textarea2" style="
+                          height: 240px;
+                          padding-top: 0.375rem;
+                        "></textarea>
+                  </div>
+                  <p style="color: #d11f1f; display: none;" id="error_content"></p>
+                  <button class="bttn" style="width: auto" id="copy_button" onclick="copy_data(this)">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+
+                  <script>
+                    function copy_data(btn) {
+                      btn.innerHTML = `<i class="fa-solid fa-check"></i> Content Copied!`
+                      btn.style.backgroundColor = "#8a8a8a"
+                      data = document.getElementById("Textarea2").value;
+                      var tempTextArea = document.createElement("textarea");
+                      tempTextArea.value = data
+
+                      document.body.appendChild(tempTextArea);
+
+                      tempTextArea.select();
+                      tempTextArea.setSelectionRange(0, 99999);
+
+                      document.execCommand("copy");
+                      document.body.removeChild(tempTextArea);
+                      setTimeout(function () {
+                        btn.innerHTML = `<i class="fa-regular fa-copy"></i>`
+                        btn.style.backgroundColor = "#1890FF"
+                      }, 2500)
+
+                    }
+                  </script>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+  <script src="{{CDN}}/SAMS2_GENERATIVE_REPORT.js"></script>
+
+  <script>
+    StartProgressBar()
+
+    //SIDEBAR FUNCTIONS
+    dashboardDrop();
+
+    //POPUP FUNCTIONS
+    popupNotification();
+    // popupSettings();
+    popupProfile();
+
+    function Notifications(notification) {
+      const newParagraph = document.createElement('p');
+      newParagraph.innerHTML = notification;
+      const popupElement = document.getElementById('popup');
+      const newHrLine = document.createElement('hr');
+      newHrLine.style.color = "black"
+      if (popupElement) {
+        popupElement.appendChild(newParagraph);
+        popupElement.appendChild(newHrLine);
+
+      } else {
+        console.error('Element with ID "popup" not found.');
+      }
+    }
+    function decodeHtmlEntities(encodedStr) {
+      const txt = document.createElement('textarea');
+      txt.innerHTML = encodedStr;
+      return txt.value;
+    }
+    StopProgressBar()
+
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          const cookie = cookies[i].trim();
+          if (cookie.substring(0, name.length + 1) === (name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+  </script>
+</body>
+{% for item in notifications %}
+<script>
+  var data = decodeHtmlEntities("{{item}}")
+  Notifications(data)
+</script>
+{% endfor %}
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+    rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+  <title>Login As a Student</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    integrity="sha512-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=="
+    crossorigin="anonymous" />
+    <link rel="icon" href="{{CDN}}/icon.png">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: linear-gradient(#d9b3ff, #ffdefd);
+      background-attachment: fixed;
+      height: 100%;
+      background-repeat: no-repeat;
+      font-family: "Lexend", sans-serif;
+    }
+
+    .container {
+      padding-left: 6%;
+      padding-right: 6%;
+      gap: 30px;
+    }
+
+
+
+    .txt {
+      font-size: 1.2rem;
+    }
+
+    .btn {
+      padding-left: 35px;
+      padding-right: 35px;
+      font-size: 1rem;
+    }
+
+    .circle-btn {
+      width: 60px;
+      height: 60px;
+      background-color: #B368FF;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .styled-table {
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 0.9em;
+      font-family: sans-serif;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+
+    .styled-table thead tr {
+      background-color: #B368FF;
+      color: #ffffff;
+    }
+
+    .styled-table th,
+    .styled-table td {
+      padding: 12px 15px;
+    }
+
+    .styled-table tbody tr {
+      border-bottom: 1px solid #dddddd;
+      background-color: #fff;
+    }
+
+    
+
+    .styled-table tbody tr:last-of-type {
+      border-bottom: 2px solid #B368FF;
+    }
+
+    .styled-table tbody tr.active-row {
+      font-weight: bold;
+      color: #B368FF;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main-container mb-3">
+    <div class="container">
+      <div class="head mt-4">
+        <h4>DNOC - Digital No Objection Certificate</h4>
+      </div>
+      <div class="info mt-3">
+        <div class="sem">
+          <label class="txt mb-1">Select Semester</label>
+          <form action="SELECT_SEM" id="SEMSELECT">
+            <select onchange="this.form.submit()" class="form-select" name="SEM" aria-label="Default select example"
+              id="selectYear">
+              <option value="1" selected>Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+            </select>
+          </form>
+        </div>
+        {% if formcontrol != 'LEVEL1' %}
+
+        <hr class="border-2 opacity-50" style="color: #000" />
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th colspan="2"><i class="fa-solid fa-user-graduate"></i>&nbsp; Student Information</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Student Name</th>
+              <td>{{SDNAME}}</td>
+            </tr>
+            <tr>
+              <th>Enrollment No</th>
+              <td>{{student_enroll}}</td>
+            </tr>
+            <tr>
+              <th>Class & Sem</th>
+              <td>{{classsem}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <hr class="border-2 opacity-50" style="color: #000" />
+    </div>
+
+    <!--<div class="container">
+      <table>
+        <thead>
+          <tr>
+            <th>Subjects</th>
+            <th>PWP</th>
+            <th>WBP</th>
+            <th>MAD</th>
+            <th>ETI</th>
+            <th>EDE</th>
+            <th>MGT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align: left">Total</td>
+            <td>16</td>
+            <td>15</td>
+            <td>12</td>
+            <td>12</td>
+            <td>12</td>
+            <td>14</td>
+          </tr>
+          <tr>
+            <td style="text-align: left">Completed</td>
+            <td>10</td>
+            <td>10</td>
+            <td>15</td>
+            <td>12</td>
+            <td>12</td>
+            <td>8</td>
+          </tr>
+        </tbody>
+      </table>
+      <hr class="border-2 opacity-50" style="color: #000" />
+    </div> -->
+
+
+    <div class="container">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Lab-Manual</th>
+            <th>Micro Project</th>
+            <!-- <th>Tutorials</th> -->
+          </tr>
+        </thead>
+        <tbody>
+
+
+          {% for data in sendDataOfStudentNOCBySubject %}
+          <tr>
+            {% for item in data %}
+            {% if item == "LM0" or item == "MP0" %}
+            <td style="color: rgb(255, 0, 0);">
+              <i class="fas fa-times"></i>
+            </td>
+            {% elif item == 'LM1' or item == 'MP1' %}
+            <td style="color: rgb(0, 165, 0);">
+              <i class="fa fa-check" aria-hidden="true"></i>
+            </td>
+            {% else %}
+            <td><b>{{item}}</b></td>
+            {% endif %}
+            {% endfor %}
+          </tr>
+          {% endfor %}
+
+        </tbody>
+      </table>
+    </div>
+    <div class="container">
+      <table class="styled-table">
+        <tbody>
+          <tr style="text-align: center;">
+            {% if masterStatus == "1001" or masterStatus == "1000"%}
+            <td style="text-align: center;"><b>HOD Digital Sign</b></td>
+            <td>Not Signed</td>
+            {% elif masterStatus == "1002" or masterStatus == "1003"%}
+            <td style="text-align: center;"><b>HOD Digital Sign</b></td>
+            
+            <td style="color: rgb(0, 165, 0);"><img height="50px" src="{{CDN}}/hod_sign.png" alt="Signature Done"></td>
+            {% endif %}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="container">
+      <table class="styled-table">
+        <tbody>
+          <tr>
+            {% if masterStatus == "1003"%}
+            <td><b>Hall Ticket Status</b></td>
+            <!-- hall_ticket -->
+            
+            <td><img height="50px" src="{{CDN}}/hall_ticket.png" alt="Hall Ticket Taken"></td>
+            {% else %}
+            <td><b>Hall Ticket Status</b></td>
+            <td>Not Taken</td>
+            {% endif %}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="container">
+      <table class="styled-table">
+        <tbody>
+          <tr>
+            {% if masterStatus == "1003"%}
+            <td style="color: rgb(55, 69, 149);">
+              
+              <img height="60px" src="{{CDN}}/all_clear.png" alt="All Clear...!">
+            </td>
+            {% else %}
+            {% endif %}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="container mt-3">
+      <center>
+        <img src="{{CDN}}/logo.png" alt="acadx" height="30px"> <br>
+      </center>
+    </div>
+  </div>
+  {% endif %}
+  <div class="container">
+    <button class="circle-btn" onclick="window.location.href='/STUDENT_LOGIN/STUDENT_HOME'"><i
+        class="fa-solid fa-home"></i></button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

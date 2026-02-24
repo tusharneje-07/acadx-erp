@@ -1,0 +1,368 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Control Panel [VERSIONS]</title>
+    <script src="https://kit.fontawesome.com/c130a7452a.js" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+    <!-- CDN FOR FONT AWESOME -->
+    <script src="https://kit.fontawesome.com/c130a7452a.js" crossorigin="anonymous"></script>
+    <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css' rel='stylesheet'>
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css' rel='stylesheet'>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
+
+    <link rel="stylesheet" href="{{CDN}}/ACADX_ADMIN_style.css">
+
+    <script>
+        var facData = {};
+        var fontSize = 17;
+    </script>
+</head>
+    <body>
+        <div>
+            <button class=" btn btn-primary"><i class="fa-solid fa-sm fa-server fa-fade"> <span
+            style="font-family: 'Lexiend';">ACTIVE : {{dbname}}</span></i></button>
+
+    <a href="/ACADX_ADMIN/ACADX_ADMIN_HOME" class="btn btn-primary"><i class="fa-solid fa-house fa-lg"></i> HOME</a>
+
+    <a href="/ACADX_ADMIN/" class="btn btn-danger"><i
+            class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal fa-lg"></i> LOG OUT</a>
+    </div>
+    <div class="container mt-5 cont-1">
+        <form>
+            <!-- First Row: Select Box and Button -->
+            <div class="form-row mb-3 d-flex align-items-center">
+                <div class="col-md-6">
+                    <label class="m-2">Select Username</label>
+                    <select id="selectedUsername" class="form-control" onchange="updateButtonText()">
+                        {% for item in cred_data %}
+                        <option value="{{item.1}}">{{item.1}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="m-2">
+                        <a style="color: #0d6efd; cursor: pointer;" onclick="showInfo()">Get Info</a>
+                    </label>
+                    <a type="button" onclick="deleteUsername()" id="deleteButton" class="btn btn-danger w-100">Delete Username</a>
+                </div>
+            </div>
+            <div class="form-row mb-3 d-flex align-items-center">
+                <div class="col-md-3">
+                    <label class="m-2">Select Usertype</label>
+                    <select class="form-control" id="enteredUserType">
+                        {% for item in user_types %}
+                        <option value="{{item}}">{{item}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label id="uname_status" class="m-2">Enter Username</label>
+
+                    <input type="text" oninput="checkAvailUserName(this)" class="form-control"
+                        placeholder="Enter Username" id="enteredUsername">
+                </div>
+                <div class="col-md-3">
+                    <label id="passwordLable" class="m-2">Enter Password</label>
+
+                    <input oninput="validatePassword(this)" type="text" class="form-control"
+                        placeholder="Enter Password" id="enteredPassword">
+                </div>
+                <div class="col-md-3">
+                    <label class="m-2">Note : Username Must be Unique</label>
+                    <a onclick="createNewUser()" style="background-color: red;" id="createNewUser" type="button" class="btn btn-danger w-100">
+                        <i class="fa-solid fa-circle-plus"></i>&nbsp; Create New User
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div id="operational" class="container mt-3 cont-1 p-1">
+        <div class="p-2">
+            <h4 id="tbtitle">Bootstrap Table with 7 Columns</h4>
+            <div class="mb-1 p-2">
+                <a id="deleteFA" class="btn btn-danger" onclick="clearCentralData()"><i
+                        class="fa-solid fa-trash"></i>&nbsp;
+                    Clear All Information</a>
+
+                <a id="fontSize" class="btn btn-success"></a>
+
+                <a id="longZoomIn" class="btn btn-success" onclick="zoomFont()"><i class="fa-solid fa-plus"></i>&nbsp;
+                    Font Size</a>
+
+                <a id="longZoomOut" class="btn btn-success" onclick="unzoomFont()"><i
+                        class="fa-solid fa-minus"></i>&nbsp;
+                    Font Size</a>
+            </div>
+
+            <table class="table table-striped" id="dataTable">
+                <thead>
+                    <tr style="justify-content: center; align-items: center; text-align: center;">
+                        <th scope="col">USER UID</th>
+                        <th scope="col">USERNAME</th>
+                        <th scope="col">PASSWORD</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Data 1</td>
+                        <td>Data 2</td>
+                        <td>Data 3</td>
+                        <td>Data 4</td>
+                        <td>Data 5</td>
+                        <td>Data 6</td>
+                        <td>Data 7</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    </body>
+    <script>
+        function updateButtonText(){
+            item = document.getElementById("selectedUsername").value
+            document.getElementById("deleteButton").innerHTML = `<i class="fa-regular fa-trash-can"></i>&nbsp; Delete Username ${item}`;
+
+        }
+        function hasNoSpace(str) {
+            return !str.includes(' ');
+        }
+        function showInfo() {
+            const csrftoken = getCookie('csrftoken');
+            uname = document.getElementById('selectedUsername').value
+            const data = {
+                username: uname,
+            };
+
+            fetch('/ACADX_ADMIN/SHOW_USER_INFO/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrftoken
+                },
+                body: JSON.stringify(data),
+            })
+                .then(response => response.json())
+                .then(result => {
+                    alert(result.allinfo.toString())
+                })
+                .catch(error => console.error('Error:', error));
+        }
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        function unzoomFont() {
+            if (fontSize > 10) {
+                fontSize = fontSize - 1;
+                document.getElementById('dataTable').style.fontSize = `${fontSize}px`
+                document.getElementById('fontSize').innerHTML = `${fontSize}px`
+            }
+        }
+        function zoomFont() {
+            if (fontSize < 20) {
+                fontSize = fontSize + 1;
+                document.getElementById('dataTable').style.fontSize = `${fontSize}px`
+                document.getElementById('fontSize').innerHTML = `${fontSize}px`
+            }
+        }
+        function setFontSize() {
+            document.getElementById('dataTable').style.fontSize = `${fontSize}px`
+            document.getElementById('fontSize').innerHTML = `${fontSize}px`
+        }
+        function deleteUsername() {
+            const csrftoken = getCookie('csrftoken');
+            data = {
+                username : document.getElementById('selectedUsername').value
+            }
+            fetch('/ACADX_ADMIN/DELETE_USER/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrftoken
+                },
+                body: JSON.stringify(data),
+            })
+                .then(response => response.json())
+                .then(result => {
+                    if (result.status) {
+                        alert("Username Deleted Sucessfully!")
+                        fetchUsernamePass();
+                        location.reload(true)
+                    }
+                    else {
+                        alert("Error While Deleting Username!")
+                        fetchUsernamePass();
+                        location.reload(true)
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+        function fetchUsernamePass() {
+            data = {}
+            endpoint = '/ACADX_ADMIN/SHOW_CRED_INFO/?'
+
+            const params = new URLSearchParams(data);
+
+            fetch(endpoint + params.toString(), {
+                method: 'GET'
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.empty) {
+                        document.getElementById('tbtitle').innerHTML = `<i class="fa-solid fa-square-check"></i>&nbsp;Central Subject Table`;
+                        tableData = JSON.parse(data.data)
+
+                        var courses = tableData
+
+                        var tableBody = document.querySelector('#dataTable tbody');
+                        tableBody.innerHTML = "";
+                        if (Array.isArray(courses)) {
+                            courses.forEach(function (course) {
+                                var row = document.createElement('tr');
+                                course.forEach(function (cellData) {
+                                    var cell = document.createElement('td');
+                                    if (cellData === '') {
+                                        cell.innerHTML = `<i class="fa-solid fa-circle-exclamation fa-beat-fade fa-2xl" style="color: #ff0000;"></i>`;
+                                    }
+                                    else {
+                                        cell.innerHTML = cellData;
+                                    }
+                                    row.appendChild(cell);
+                                });
+                                tableBody.appendChild(row);
+                            });
+                        } else {
+                            console.error("courses is not an array");
+                        }
+                    }
+                    else {
+                        document.getElementById('tbtitle').innerHTML = `<i class="fa-solid fa-square-xmark"></i>&nbsp;Central Subject Table is Empty`;
+
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                })
+        }
+        function checkAvailUserName(elem) {
+            data = { uname: elem.value }
+            endpoint = '/ACADX_ADMIN/CHECK_AVAILABLE_USERNAME/?'
+            console.log(elem.value.length)
+            const params = new URLSearchParams(data);
+
+            fetch(endpoint + params.toString(), {
+                method: 'GET'
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status || elem.value.length == 0 || !hasNoSpace(elem.value)) {
+                        if (elem.value.length == 0) {
+                            document.getElementById('uname_status').innerHTML = `<i class="fa-solid fa-square-xmark fa-bounce"></i>&nbsp; Please Enter Username`
+                        }
+                        else if (!hasNoSpace(elem.value)) {
+                            document.getElementById('uname_status').innerHTML = `<i class="fa-solid fa-square-xmark fa-bounce"></i>&nbsp; Do not Use Spaces`
+                        }
+                        else {
+                            document.getElementById('uname_status').innerHTML = `<i class="fa-solid fa-square-xmark fa-bounce"></i>&nbsp; "${elem.value}" is Already Taken!`
+                        }
+                        document.getElementById('uname_status').style.color = 'red';
+                        document.getElementById('createNewUser').style.backgroundColor = "red";
+
+                    }
+                    else {
+                        document.getElementById('uname_status').innerHTML = `<i class="fa-solid fa-square-check fa-bounce"></i>&nbsp; "${elem.value}" is Avilable!`
+                        document.getElementById('uname_status').style.color = 'green';
+                        document.getElementById('createNewUser').style.backgroundColor = "#0d6efd";
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                })
+        }
+        function validatePassword(elem) {
+            console.log(document.getElementById('createNewUser').style.backgroundColor)
+            password = elem.value
+            len = password.length
+            console.log(len)
+            lable = document.getElementById('passwordLable')
+            if (len == 0) {
+                lable.innerHTML = "Enter Password"
+                lable.style.color = 'black'
+                document.getElementById('createNewUser').style.backgroundColor = "red";
+            }
+            else if (len >= 4 && hasNoSpace(elem.value)) {
+                lable.innerHTML = `<i class="fa-solid fa-square-check fa-bounce"></i>&nbsp; "${elem.value}" is Valid Password`
+                lable.style.color = 'green'
+                document.getElementById('createNewUser').style.backgroundColor = "#0d6efd";
+            }
+            else {
+                lable.innerHTML = `<i class="fa-solid fa-square-xmark fa-bounce"></i>&nbsp; "${elem.value}" is Not Valid Password`
+                lable.style.color = 'red'
+                document.getElementById('createNewUser').style.backgroundColor = "red";
+            }
+        }
+        function createNewUser() {
+            if (document.getElementById('createNewUser').style.backgroundColor == 'red' || document.getElementById('createNewUser').style.backgroundColor == null || document.getElementById('enteredUsername').value.length == 0 || document.getElementById('enteredPassword').value.length == 0 ) {
+                alert("Please Enter Valid Credentials!")
+            } else {
+                const csrftoken = getCookie('csrftoken');
+                uname = document.getElementById('selectedUsername').value
+                const data = {
+                    username: document.getElementById('enteredUsername').value,
+                    password: document.getElementById('enteredPassword').value,
+                    enteredUserType: document.getElementById('enteredUserType').value,
+                };
+
+                fetch('/ACADX_ADMIN/CREATE_NEW_USER/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrftoken
+                    },
+                    body: JSON.stringify(data),
+                })
+                    .then(response => response.json())
+                    .then(result => {
+                        if (result.status) {
+                            alert("New User created successfully!")
+                            location.reload();
+                        }
+                        else {
+                            alert("Error While Creating New User!")
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+            }
+
+        }
+        fetchUsernamePass()
+        setFontSize()
+        updateButtonText()
+        console.log(document.getElementById('createNewUser').style.backgroundColor)
+    </script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</html>

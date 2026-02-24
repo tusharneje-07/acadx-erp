@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://kit.fontawesome.com/c130a7452a.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+    rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+  <title>Go to Attendance</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    
+    <link rel="stylesheet" href="{{CDN}}/MARK_ATTENDANCE_Style_goatt.css" />
+
+    <link rel="icon" href="{{CDN}}/icon.png">
+
+  <!-- <link rel="stylesheet" href="./gotoatt.css" /> -->
+</head>
+
+<body>
+  <div class="container">
+    <form name="gotoattform" action="MARK_STUDENT_ATTENDANCE/" method="post" class="login-section">
+      {% csrf_token %}
+      <div class="top">
+        <a href="/LOGOUT/" style="color: black;"><i class="fa-solid fa-angle-left"></i></a>
+      </div>
+
+      <div class="Department">
+        <label class="txt">Select Year</label>
+        <div class="dept">
+          <select class="form-select" aria-label="Default select example" name="year" id="year"
+            onchange="changesem(this)">
+            {% for a,b in classadata %}
+              <option selected value="{{b}}">{{a}}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="Semester">
+        <label class="txt">Select Semester</label>
+        <div class="sem">
+          <select id="sem" name="semester" class="form-select" onchange="checkClassAvailability()">
+
+          </select>
+        </div>
+      </div>
+
+      <div class="AMS">
+        <label class="txt">Choose Attendance Type</label>
+        <div class="ams">
+          <div>
+            <input class="form-check-input" type="radio" onchange="changeintype(this.value)" name="atttype"
+              id="atttype1" value="TH" aria-label="..." checked>
+            <label>Theory</label>
+          </div>
+          <div>
+            <input class="form-check-input" type="radio" onchange="changeintype(this.value)" name="atttype"
+              id="atttype2" value="PR" aria-label="...">
+            <label>Practical</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="DIV">
+        <label class="txt">Select Division</label>
+        <div class="div">
+
+            {% for div in divs %}
+            <div>
+              <input onchange="checkClassAvailability()" class="form-check-input" type="radio" name="division" id="divisionB" value="{{div}}" aria-label="...">
+              <label>{{div}}</label>
+            </div>
+            {% endfor %}
+          
+
+        </div>
+      </div>
+
+      <div id="batchselection" class="BAT">
+        <label class="txt">Batch</label>
+        <div class="batch">
+          <div>
+            <input class="form-check-input" type="radio" name="batch" id="batch-1" value="1" aria-label="..." checked>
+            <label>Batch 1</label>
+          </div>
+          <div>
+            <input class="form-check-input" type="radio" name="batch" id="batch-2" value="2" aria-label="...">
+            <label>Batch 2</label>
+          </div>
+          <div>
+            <input class="form-check-input" type="radio" name="batch" id="batch-3" value="3" aria-label="...">
+            <label> Batch 3</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="subjectCode">
+        <label class="txt">Enter Subject Code</label>
+        <input oninput="checkClassAvailability()" type="number" name="subjectcode" id="subjectcode" class="form-control">
+      </div>
+      <hr>
+      <span id="status"></span>
+      <hr>
+      <div style="display: inline-flex; align-items: center; justify-content: center;">
+        <Button class="btn btn-primary" style="margin: 5px;" name="gotoatt" id="gotoatt" type="submit" onclick="submitForm()"/><i class="fa-solid fa-chevron-right"></i>&nbsp; Go To Attendance</Button>
+
+        <Button class="btn btn-danger" style="margin: 5px; background: b368ff;" type="button" onclick="document.location.href = '/LOGOUT/'" value="LOG OUT" /><i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>&nbsp; LOG OUT</Button>
+      </div>
+          <Button class="btn btn-primary" style="margin: 5px; background: b368ff;" type="button" onclick="document.location.href = '/HOME/'" /><i class="fa-solid fa-house"></i>&nbsp; HOME</Button>
+    </form>
+  </div>
+</body>
+<script>
+
+  // Global Class
+
+
+
+  // Functions that will auto check the class avilability
+  function checkClassAvailability() {
+
+    var radios = document.querySelectorAll('input[name="division"]');
+
+    var selectedValue;
+
+    for (var i = 0; i < radios.length; i++) {
+      if (radios[i].checked) {
+        selectedValue = radios[i].value;
+        break;
+      }
+    }
+
+    sem = document.getElementById("sem")
+    
+    subjectCode = document.getElementById("subjectcode").value
+
+    year = document.getElementById("year").value
+
+    data = { sem: sem.value, div: selectedValue, subjectCode:subjectCode, year:year }
+    endpoint = '/MARK_ATTENDANCE/CHECK_CLASS_AVIALABILITY/?'
+
+    const params = new URLSearchParams(data);
+
+    fetch(endpoint + params.toString(), {
+      method: 'GET'
+    })
+      .then(response => response.json())
+      .then(data => {
+        if(data.status){
+          document.getElementById("status").innerHTML = `<i class="fa-regular fa-circle-check fa-fade"></i> <span class="fa-fade">${data.result}</span>`
+          document.getElementById("status").style.color = "green"
+          document.getElementById("gotoatt").disabled = false
+        }else{
+          document.getElementById("gotoatt").disabled = true
+          document.getElementById("status").innerHTML = `<i class="fa-regular fa-circle-xmark fa-fade"></i> <span class="fa-fade">${data.result}</span>`
+          document.getElementById("status").style.color = "red"
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+      })
+  }
+
+
+  function changesem(elm) {
+    var semesterElement = document.getElementById("sem");
+    semesterElement.innerHTML = ''
+    var options = []
+    if (elm.value == '1') {
+      options = [
+        { value: '1', text: 'SEM 1' },
+        { value: '2', text: 'SEM 2' }
+      ];
+    }
+    else if (elm.value == '2') {
+      options = [
+        { value: '3', text: 'SEM 3' },
+        { value: '4', text: 'SEM 4' }
+      ];
+    }
+    else {
+      options = [
+        { value: '5', text: 'SEM 5' },
+        { value: '6', text: 'SEM 6' }
+      ];
+    }
+    for (var i = 0; i < options.length; i++) {
+      var option = document.createElement('option');
+      option.value = options[i].value;
+      option.text = options[i].text;
+      semesterElement.appendChild(option);
+    }
+    checkClassAvailability()
+  }
+
+  changesem(document.getElementById("year"));
+
+  //  -----------------------------------------------------------------
+  // Function to set cookie
+  function setCookie(name, value) {
+    document.cookie = `${name}=${value};expires=Fri, 31 Dec 9999 23:59:59 GMT;path=/`;
+  }
+
+  // Function to submit form and set cookies
+  function submitForm() {
+    const department = document.forms['gotoattform']['department'].value;
+    const semester = document.forms['gotoattform']['semester'].value;
+    const attType = document.forms['gotoattform']['atttype'].value;
+    const division = document.forms['gotoattform']['division'].value;
+    const batch = document.forms['gotoattform']['batch'].value;
+    const subjectCode = document.forms['gotoattform']['subjectcode'].value;
+
+    setCookie('department', department);
+    setCookie('semester', semester);
+    setCookie('atttype', attType);
+    setCookie('division', division);
+    setCookie('batch', batch);
+    setCookie('subjectcode', subjectCode);
+    form.submit();
+  }
+
+  // Function to check and assign cookie values to fields
+  function checkAndAssignCookies() {
+    const departmentCookie = getCookie('department');
+    const semesterCookie = getCookie('semester');
+    const attTypeCookie = getCookie('atttype');
+    const divisionCookie = getCookie('division');
+    const batchCookie = getCookie('batch');
+    const subjectCodeCookie = getCookie('subjectcode');
+
+    if (departmentCookie) document.forms['gotoattform']['department'].value = departmentCookie;
+    if (semesterCookie) document.forms['gotoattform']['semester'].value = semesterCookie;
+    if (attTypeCookie) document.forms['gotoattform']['atttype'].value = attTypeCookie;
+    if (divisionCookie) document.forms['gotoattform']['division'].value = divisionCookie;
+    if (batchCookie) document.forms['gotoattform']['batch'].value = batchCookie;
+    if (subjectCodeCookie) document.forms['gotoattform']['subjectcode'].value = subjectCodeCookie;
+  }
+
+  // Function to get cookie value by name
+  function getCookie(name) {
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      if (cookie.startsWith(name + '=')) {
+        return cookie.substring(name.length + 1);
+      }
+    }
+    return null;
+  }
+
+  // Check and assign cookies on page load
+  window.onload = function () {
+    checkAndAssignCookies();
+    console.log('Checking cookies');
+    console.log(getCookie('atttype'));
+    changeintype(getCookie('atttype'));
+  };
+
+
+
+
+
+
+
+
+  //  -----------------------------------------------------------------
+  document.getElementById('batchselection').style.display = "none";
+  function changeintype(value) {
+    if (value == "TH") {
+      document.getElementById('batchselection').style.display = "none";
+    }
+    if (value == "PR") {
+      document.getElementById('batchselection').style.display = "";
+    }
+  }
+  function addItemOption(value, text) {
+
+    var option = document.createElement("option");
+    option.value = value;
+    option.text = text;
+    document.getElementById("sem").add(option);
+  }
+
+  function setSem() {
+    var yr = document.getElementById("year");
+    var sem = document.getElementById("sem");
+
+    sem.innerHTML = '';
+
+    if (yr.value === "First Year") {
+      addItemOption("1", "1");
+      addItemOption("2", "2");
+    }
+    else if (yr.value === "Second Year") {
+      addItemOption("3", "3");
+      addItemOption("4", "4");
+    }
+    else if (yr.value === "Third Year") {
+      addItemOption("5", "5");
+      addItemOption("6", "6");
+    }
+
+  }
+</script>
+
+</html>

@@ -1,0 +1,44 @@
+{
+    "class": [
+        "FY",
+        "SY",
+        "TY"
+    ],
+    "division": [
+        "A",
+        "B"
+    ],
+    "semester": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+    ],
+    "database": [
+        "erp_core",
+        "cw_2425",
+        "cw_2526"
+    ],
+    "base_database": "erp_core",
+    "priority_database": "cw_2425",
+    "schemes": [
+        "I",
+        "K"
+    ],
+    "marking_formats": [
+        "D3",
+        "D5",
+        "K3",
+        "K5"
+    ],
+    "UT_MARK_K": 30,
+    "UT_MARK_I": 20,
+    "LOW_ATT_PER": 75,
+    "LOW_ATT_HEAD": "Write Heading of Notice Here...",
+    "LOW_ATT_NOTICE": "Write Content of Notice Here...",
+    "IN_CODE": 1577,
+    "IN_NAME": "DKTE's Yashwantraon Chavhan Polytechnic Ichalkaranji.",
+    "LOW_NOTICE_HEADING": "<br><br>\n<span style='font-size: 20px;'>\n<u><b>\n\t\tNotice\n</b></u>\n</span>"
+}

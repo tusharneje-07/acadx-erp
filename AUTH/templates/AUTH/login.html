@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <!-- <link rel="icon" href="./Login-Page-img.png" type="image/x-icon" /> -->
+  {% load static %}
+  <title>ACADX | LOGIN</title>
+  <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+  <!-- <link rel="stylesheet" href="./style.css" /> -->
+  
+  <!-- <link rel="stylesheet" href="{{CDN}}LOGIN_style.css" /> -->
+  <link rel="stylesheet" href="{{CDN}}LOGIN_style.css" />
+  <link rel="icon" href="{{CDN}}icon.png" />
+
+  <!--<link rel="icon" href="{%static 'ACADX/icon.png'%}" type="image/png">-->
+  
+</head>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    font-family: "Lexend", sans-serif;
+    background-color: #f0f0f0;
+  }
+
+  
+</style>
+
+<body>
+  <p id="checkpass" style="display: none">{{error}}</p>
+  <div id="PCLOGINPAGE" class="main-container">
+    <div class="container">
+      <div class="left-section">
+        <div class="image">          
+          <img src="{{CDN}}LOGIN_img.png" alt="image can't be loaded" />
+        </div>
+        <div class="img-content">
+          <p class="h3">Welcome,</p>
+          <p class="h3">Login to ACADX</p>
+          <p class="txt">Seamless access to your enterprise's potential.</p>
+        </div>
+      </div>
+
+      <div class="right-section">
+        <div class="title">
+          <label class="main">Login</label>
+          <label class="sub">Login to Your Account</label>
+        </div>
+
+
+        {% csrf_token %}
+        <form action="authuser" method="post">
+          {% csrf_token %}
+          <div class="input-group flex-nowrap row username input-box">
+            <i class="fa-regular fa-user col col-auto" id="username-icon"></i>
+            <input style="font-family: 'Lexend', sans-serif" class="col in" type="text" class="form-control"
+              placeholder="Username" name="username" aria-label="Username" aria-describedby="addon-wrapping" />
+          </div>
+
+          <div class="input-group flex-nowrap row pass input-box">
+            <i class="fa-solid fa-lock col col-auto" id="lock-icon"></i>
+            <input style="font-family: 'Lexend', sans-serif" class="col in" id="Spass" type="password" name="password"
+              placeholder="Password" class="form-control" aria-label="Password" />
+            <i class="fa-regular fa-eye col col-auto" id="eye-icon-1"></i>
+          </div>
+
+          <div class="input-group flex-nowrap row pass input-box">
+            <i class="fa-solid fa-database col col-auto" id="lock-icon"></i>
+
+            <select name="database" id="db" style="font-size: 0.7rem; color: #212529;" class="form-select col in">
+              {% for database in databases %}
+              <option value="{{database}}">{{database}}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- <div class="forget-password-section">
+            <a href="forgetpassword">Forget password?</a>
+          </div> -->
+
+          <div class="btn-section">
+            <button class="btn" onclick="document.location.href = 'authuser';">
+              login
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script>
+      document.getElementById("db").value = '{{priority}}'
+    </script>
+  </div>
+  <!-- --------------------------------------------------------------------------------------------------------- -->
+  <div style="margin-top: 30%" id="MOBILE_LOGIN_PAGE">
+    <div class="login-container">
+      <form class="login-form" style="width: 300px;" method="post" action="authuser">
+        <h2>Welcome HOD/Faculty!</h2>
+        {% csrf_token %}
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" class="form-control" placeholder="Enter Username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter Password" class="form-control" required>
+
+        <label for="role">Year</label>
+        <select id="role" name="database" class="form-control dropdown">
+          {% for database in databases %}
+          <option value="{{database}}">{{database}}</option>
+          {% endfor %}
+        </select>
+
+        <button class="form-control mobile_submit" type="submit"><i class="fa-solid fa-user-lock"></i>&nbsp; Login </button>
+        <style>
+          .form-control{
+            margin-top: 5px;
+            margin-bottom: 5px;
+            border: 1px solid #bbbbbb none;
+          }
+          .form-control:focus, .form-control::after, .form-control::selection, .form-control::before{
+            box-shadow: none;
+            border: 1px solid #bbbbbb none;
+            border-color: #bbbbbb;
+            
+          }
+          .mobile_submit{
+            margin-top: 20px;
+            background-color: #ca364a;
+            color: white;
+          }
+          .mobile_submit:hover, .mobile_submit:focus, .mobile_submit::after{
+            background-color: #ca364a;
+            color: white;
+          }
+        </style>
+      </form>
+    </div>
+    <script>
+      document.getElementById("role").value = '{{priority}}'
+    </script>
+  </div>
+
+
+</body>
+
+
+<script>
+
+  function isMobileDevice() {
+    return /Mobile|Android/.test(navigator.userAgent);
+  }
+
+  function checkDevice() {
+
+    if (isMobileDevice()) {
+      document.getElementById("PCLOGINPAGE").style.display = "none";
+      document.getElementById("MOBILE_LOGIN_PAGE").style.display = "block";
+      document.body.style.background = "linear-gradient(rgb(255, 191, 197),rgba(250, 250, 250, 1))";
+      document.body.style.backgroundRepeat = "no-repeat";
+      document.body.style.backgroundAttachment = "fixed"
+    } else {
+      document.getElementById("MOBILE_LOGIN_PAGE").style.display = "none";
+      document.getElementById("PCLOGINPAGE").style.display = "block";
+    }
+  }
+  window.addEventListener('resize', checkDevice);
+  checkDevice()
+</script>
+
+
+
+<!-- <script src="./zoom.js"></script> -->
+<script src="{{CDN}}LOGIN_zoom.js"></script>
+<!-- <script src="./main.js"></script> -->
+
+<script src="{{CDN}}LOGIN_main.js"></script>
+<script>
+  if (document.getElementById("checkpass").innerHTML == "true") {
+    alert("Please Check Your Username and Password!");
+  }
+  function authenticate() {
+    document.location.href = "/authenticate";
+  }
+</script>
+
+</html>

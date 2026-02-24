@@ -1,0 +1,235 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Control Panel [VERSIONS]</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+    <!-- CDN FOR FONT AWESOME -->
+    <script src="https://kit.fontawesome.com/c130a7452a.js" crossorigin="anonymous"></script>
+    <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css' rel='stylesheet'>
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css' rel='stylesheet'>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
+
+    <link rel="stylesheet" href="{{CDN}}/ACADX_ADMIN_style.css">
+
+    <script>
+        var studentDict = {};
+    </script>
+</head>
+    <body>
+        <div>
+            <button class=" btn btn-primary">
+
+    <i class="fa-solid fa-sm fa-server fa-fade"> <span style="font-family: 'Lexiend';">ACTIVE : {{dbname}}</span> </i>
+    </button>
+
+    <a href="/ACADX_ADMIN/ACADX_ADMIN_HOME" class="btn btn-primary">
+        <i class="fa-solid fa-house fa-lg"></i> HOME
+    </a>
+
+    <a href="/ACADX_ADMIN/" class="btn btn-danger">
+        <i class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal fa-lg"></i> LOG OUT
+    </a>
+
+    </div>
+
+
+
+
+    <div id="student-data" class="height-auto cont-1 mt-2">
+        <div class="ml-5 p-3">
+            <!-- <span class="title">Student Data</span> -->
+            <h2> Database Management and Backup </h2>
+            <div class="col-md-4">
+                <label for="combo1" class="form-label">Select Database to Drop Database</label>
+                <label for="combo1" class="form-label"><i class="fa-solid fa-star"></i> Priority Database is : <b> {{priority_database}}</b></label>
+                <select class="form-select mt-1" id="dropDatabase">
+                    {% for class in databases %}
+                    <option value="{{class}}">{{class}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <!-- Button -->
+            <div class="col-12 mt-3">
+                <button class="btn btn-danger" type="button" id="createclassbtn" onclick="dropDatabase()">
+                    <i class="fa-solid fa-trash"></i>&nbsp; Delete Database</button>
+
+                <button class="btn btn-primary" type="button" id="createclassbtn" onclick="setPriority()">
+                    <i class="fa-solid fa-star"></i>&nbsp; Set Priority Database</button>
+
+            </div>
+            <script>
+                function setPriority(){
+                    db = document.getElementById("dropDatabase").value
+                    data = { dbname: db }
+                    endpoint = '/ACADX_ADMIN/SET_DATABASE_PRIORITY/?'
+
+                    const params = new URLSearchParams(data);
+
+                    fetch(endpoint + params.toString(), {
+                        method: 'GET'
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            alert(data.result)
+                            location.reload(true);
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        })
+                }
+                function dropDatabase() {
+                    db = document.getElementById("dropDatabase").value
+                    data = { dbname: db }
+                    endpoint = '/ACADX_ADMIN/DROP_DATABASE/?'
+
+                    const params = new URLSearchParams(data);
+
+                    fetch(endpoint + params.toString(), {
+                        method: 'GET'
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            alert(data.result)
+                            location.reload(true);
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        })
+                }
+            </script>
+            <hr />
+            <!--  Creation of new Database -->
+            <div class="col-md-4">
+                <h4><i class="fa-solid fa-database"></i>&nbsp;Create New Database</h4>
+                <input type="text" placeholder="Enter Database Name" name="newname" id="newname" class="form-control"
+                    required>
+                <label for="combo1" class="form-label mt-1">Select Year</label>
+                <select name="newyear" id="newyear" class="form-select" placholder="Select Year">
+                    <option value="2324">2023-2024</option>
+                    <option value="2425">2024-2025</option>
+                    <option value="2526">2025-2026</option>
+                    <option value="2627">2026-2027</option>
+                </select>
+            </div>
+
+            <!-- Buttons  -->
+            <div class="col-12 mt-3">
+                <button class="btn btn-primary" type="button" id="createclassbtn" onclick="createDatabase()"><i
+                        class="fa-solid fa-server"></i>&nbsp; Create Database</button>
+            </div>
+            <script>
+                function createDatabase() {
+                    databasename = document.getElementById("newname").value;
+                    if (databasename == '') { alert("Please Provide Propper Database Name!"); }
+                    dbyear = document.getElementById("newyear").value;
+
+                    newdbname = databasename + "_" + dbyear
+
+                    data = { dbname: databasename, dbyear: dbyear, newdbname: newdbname }
+                    endpoint = '/ACADX_ADMIN/CREATE_NEW_DATABSE/?'
+
+                    const params = new URLSearchParams(data);
+
+                    fetch(endpoint + params.toString(), {
+                        method: 'GET'
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            alert(data.result)
+                            location.reload(true);
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        })
+                }
+            </script>
+
+            <hr />
+            <!--  Backup Database -->
+            <div class="col-md-4">
+                <h4><i class="fa-solid fa-cloud-arrow-up"></i>&nbsp;Create Database Backup</h4>
+
+
+                <div class="container">
+                    <div class="row">
+                        <div class="col">
+                            <div class="source">
+                                <label for="combo1" class="form-label"><i class="fa-solid fa-right-from-bracket"></i>
+                                    Select <b>Source</b> Database</label>
+                                <select class="form-select me-2" id="source">
+                                    {% for class in databases %}
+                                    <option value="{{class}}">{{class}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="destination">
+                                <label for="combo1" class="form-label"><i
+                                        class="fa-solid fa-right-from-bracket fa-flip-horizontal"></i> Select
+                                    <b>Destination</b> Database</label>
+                                <select class="form-select me-2" id="destination">
+                                    {% for class in databases %}
+                                    <option value="{{class}}">{{class}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-3">
+                    <button class="btn btn-primary" type="button" id="copydatabase" onclick="createBackup()"><i
+                            class="fa-solid fa-cloud-arrow-up"></i>&nbsp; Copy Database</button>
+                </div>
+
+                <script>
+                    function createBackup() {
+                        src = document.getElementById("source");
+                        des = document.getElementById("destination");
+                        if (src.value == des.value) {
+                            alert("Source and Destination Can Not Be Same!")
+                        }
+                        else {
+                            data = { src: src.value, des: des.value }
+                            endpoint = '/ACADX_ADMIN/COPY_DATABASE/?'
+                            document.getElementById("copydatabase").innerHTML = '<i class="fa-solid fa-upload fa-beat-fade"></i>&nbsp; Copy Database'
+                            const params = new URLSearchParams(data);
+
+                            fetch(endpoint + params.toString(), {
+                                method: 'GET'
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    alert(data.result)
+                                    document.getElementById("copydatabase").innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i>&nbsp; Copy Database'
+                                    location.reload(true);
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                })
+                        }
+                    }
+                </script>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <script type='text/javascript'
+        src='https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js'></script>
+
+    </body>
+
+</html>

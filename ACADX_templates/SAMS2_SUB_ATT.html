@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acadx | Subject Attendance</title>
+  <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <!-- <link rel="stylesheet" href="{% static 'SAMS2_SUB_ATT.css'%}" /> -->
+  <link rel="stylesheet" href="{{CDN}}/SAMS2_SUB_ATT.css" />
+  <link rel="icon" href="{{CDN}}/icon.ico" type="image/x-icon">
+
+</head>
+
+<body>
+  <div class="main-container">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="left">
+        <img src="{{CDN}}/sams_logo_light.png" id="logo" alt="" width="100px" />
+      </div>
+
+      <div class="right">
+        <div class="icon">
+          <i class="fa-solid fa-bell" id="notification"></i>
+          <i class="fa-solid fa-gear" id="setting"></i>
+        </div>
+        <div class="line">
+          <div class="seperator"></div>
+        </div>
+        <div class="profile" id="profile">
+          <div class="img-container">
+            <img src="{{CDN}}/user.png" alt="pic" />
+          </div>
+          <div class="details">
+            <h6 class="details-text-name">{{username}}</h6>
+            <h6 class="details-text-role">{{type}}</h6>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- POPUP WINDOW FOR NOTIFICATION-->
+    <div id="popup" class="popup hidden">
+    </div>
+
+    <!-- POPUP WINDOW FOR SETTING -->
+    <div id="settings-popup" class="popup hidden">
+      <div class="popup-arrow"></div>
+      <div class="setting-item">
+        <span id="theme-text">Dark Theme</span>
+        <i class="fa-solid fa-toggle-off fa-xl" id="theme-toggle"></i>
+      </div>
+    </div>
+
+    <!-- POPUP WINDOW FOR PROFILE -->
+    <div id="profile-popup" class="profile-popup">
+      <div class="profile-details">
+        <img src="{{CDN}}/user.png" alt="Profile Picture" class="profile-picture" />
+        <div class="profile-info mt-2">
+          <p class="profile-data">
+            <i class="fa-regular fa-user"></i>&nbsp; {{username}}
+          </p>
+          <p class="profile-data">
+            <i class="fa-regular fa-address-card"></i>&nbsp; {{type}}
+          </p>
+          <hr />
+        </div>
+        <div class="">
+          <button class="logout-button" onclick="window.location.href='/LOGOUT/'">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress">
+      <!-- <div class="progress-bar"></div> -->
+      <div class="loader" id="loader"></div>
+    </div>
+
+    <div class="content">
+      <!-- SIDE BAR -->
+      <div class="sidebar">
+        <div class="sidebar-item">
+          <i class="fa-solid fa-square-poll-vertical fa-lg"></i>
+          <span class="sidebar-text" onclick="window.location.href='/SAMS2/'"
+          style="cursor: pointer;">Dashboard</span>
+          <!-- <i class="fas fa-chevron-up dropdown-icon"></i> -->
+          <i class="fas fa-chevron-down dropdown-icon"></i>
+        </div>
+        <div class="dropdown-content-wrapper">
+          <div class="dropdown-content">
+            <a href="/SAMS2/" class="sidebar-item sub-item selected" id="home-item">
+              <i class="fa-solid fa-house"></i>
+              <span class="sidebar-text" >Home</span>
+            </a>
+            <a href="/SAMS2/GENERATE/" class="sidebar-item sub-item" id="report-item">
+              <i class="fa-solid fa-star"></i>
+              <span class="sidebar-text">Generative Report</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ATTENDANCE FEATURES -->
+        <div class="sidebar-item">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span class="sidebar-text" onclick="window.location.href='/SAMS2/DAY_ATTENDANCE/'"
+          style="cursor: pointer;">Attendance</span>
+          <i class="fas fa-chevron-down Attendance-icon" data-target="attendance-dropdown"></i>
+        </div>
+        <div class="dropdown-content-wrapper" id="attendance-dropdown">
+          <div class="attendance-content">
+            <a href="/SAMS2/DAY_ATTENDANCE/" class="sidebar-item sub-item" id="day-attendance-item">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span class="sidebar-text">Day Attendance</span>
+            </a>
+            <a href="/SAMS2/ATTENDANCE_SHEET/" class="sidebar-item sub-item" id="attendanceSheet-item">
+              <i class="fa-solid fa-users-rectangle"></i>
+              <span class="sidebar-text">Attendance Sheet</span>
+            </a>
+            <a href="/SAMS2/LOW_ATTENDANCE/" class="sidebar-item sub-item" id="attendanceSheet-item">
+              <i class="fa-solid fa-chart-column"></i>
+              <span class="sidebar-text">Low Attendance</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- SUBJECT WISE ATTENDANCE FEATURE -->
+        <div class="sidebar-item">
+          <i class="fa-solid fa-book" style="color: #1890ff"></i>
+          <span class="sidebar-text" style="color: #1890ff">Subject</span>
+          <i class="fas fa-chevron-down subject-icon" style="transform: rotate(180deg)"></i>
+        </div>
+        <div class="dropdown-content-wrapper">
+          <div class="subject-content" style="display: flex">
+            <a href="/SAMS2/DAY_ATTENDANCE/" class="sidebar-item sub-item selected" id="sub-item">
+              <i class="fa-solid fa-square-check"></i>
+              <span class="sidebar-text">Subject Attendance</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard">
+        <div class="status">
+          <div class="back" onclick="window.history.back(); StartProgressBar()" style="cursor: pointer;">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back</span>
+          </div>
+          <div class="back" onclick="window.location.href='/HOME/'; StartProgressBar()" style="cursor: pointer;">
+            <i class="fa-solid fa-house"></i>
+            <span>HOME</span>
+          </div>
+          <div class="home">
+            <label>Subject</label>
+            <label>/<span style="color: #1890FF; cursor: pointer"
+                onclick="window.location.reload(true); StartProgressBar();"> Subject Attendance</span></label>
+          </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="container STD">
+          <div class="row" style="gap: 10px">
+            <h4 style="margin-bottom: 0" class="title mb-2">Subject Attendance</h4>
+            <form action="/SAMS2/SUBJECT_ATTENDANCE/" method="post" class="row selecting-details">
+              <!-- CLASS YEAR -->
+              <div class="col-3 mb-3">
+                <label for="select-class-year" class="form-label">Select Class Year</label>
+                <div class="custom-select-container">
+                  <select class="custom-select input" id="select-class-year" name="year"
+                    onchange="updateSem(this.value)">
+                    <option value="FY" selected>FY</option>
+                    <option value="SY">SY</option>
+                    <option value="TY">TY</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- SEMESTER -->
+              <div class="col-3 mb-3">
+                <label for="select-semester" class="form-label">Select Semester</label>
+                <div class="custom-select-container">
+                  <select class="custom-select input" name="sem" id="select-semester">
+                    <option value="sem-5" selected>Semester 5</option>
+                    <option value="sem-6">Semester 6</option>
+                  </select>
+                </div>
+              </div>
+
+              <script>
+                function updateSem(value) {
+                  semesters = document.getElementById('select-semester');
+                  semesters.innerHTML = ""
+
+                  let options = [];
+                  if (value === 'FY') {
+                    options = ['1', '2'];
+                  } else if (value === 'SY') {
+                    options = ['3', '4'];
+                  } else if (value === 'TY') {
+                    options = ['5', '6'];
+                  }
+
+                  // Add the new options to semSelect
+                  options.forEach(function (sem) {
+                    const option = document.createElement('option');
+                    option.value = sem;
+                    option.text = "Semester " + sem;
+                    semesters.add(option);
+                  });
+                }
+                updateSem(document.getElementById("select-class-year").value)
+              </script>
+
+              <!-- DIVISION -->
+              <div class="col-3 mb-3">
+                <label for="select-division" class="form-label">Select Division</label>
+                <div class="custom-select-container">
+                  <select class="input custom-select" name="div" id="select-division">
+                    <option value="A" selected>A</option>
+                    <option value="B">B</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- SUBJECT -->
+              <div class="col-3 mb-3">
+                <label for="select-subject" class="form-label">Select Subject</label>
+                <div class="custom-select-container">
+                  <select class="input custom-select" name="subject" id="select-subject">
+                    {% for item in subs %}
+                    <option value="{{item}}">{{item}}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+
+              <!-- FROM DATE -->
+              <div class="col-3 mb-3">
+                <label for="FromDate" class="form-label">From Date</label>
+                <input type="date" class="input custom-select" id="FromDate" name="from" style="width: 100%" />
+              </div>
+
+              <!-- TO DATE -->
+              <div class="col-3">
+                <label for="ToDate" class="form-label">To Date</label>
+                <input type="date" class="input custom-select" id="ToDate" name="to" style="width: 100%" />
+              </div>
+
+              <!-- Setting Current Date -->
+              <script>
+                const today = new Date();
+
+                // Format the date as YYYY-MM-DD
+                const year = today.getFullYear();
+                const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+                const day = String(today.getDate()).padStart(2, '0');
+                const formattedDate = `${year}-${month}-${day}`;
+
+                // Set the value of the date picker to the current date
+                document.getElementById('FromDate').value = formattedDate;
+                document.getElementById('ToDate').value = formattedDate;
+              </script>
+
+              <!-- THEORY/PRACTICAL -->
+              <div class="col-3 mb-3">
+                <!-- <label for="th/pr" class="form-label">Theory/Practical</label> -->
+                <div class="check" id="th/pr">
+                  <div class="form-check">
+                    <!-- <input class="form-check-input" type="checkbox" value="" id="TH" name="TH" checked />
+                    <label class="form-check-label" for="theory">
+                      Theory
+                    </label> -->
+                  </div>
+                  <div class="form-check">
+                    <!-- <input class="form-check-input" type="checkbox" value="" id="PR" name="PR" />
+                    <label class="form-check-label" for="Practical">
+                      Practical
+                    </label> -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- BATCH -->
+              <div class="col-3 mb-3">
+                <!-- <label for="batch" class="form-label">Batch</label> -->
+                <div class="check" id="batch">
+                  <div class="form-check">
+                    <!-- <input class="form-check-input" type="checkbox" value="" id="B1" name="B1" checked />
+                    <label class="form-check-label" for="B1"> B1 </label> -->
+                  </div>
+                  <div class="form-check">
+                    <!-- <input class="form-check-input" type="checkbox" value="" id="B2" name="B2" />
+                    <label class="form-check-label" for="B2"> B2 </label> -->
+                  </div>
+                  <div class="form-check">
+                    <!-- <input class="form-check-input" type="checkbox" value="" id="B3" name="B3" />
+                    <label class="form-check-label" for="B3"> B3 </label> -->
+                  </div>
+                </div>
+
+              </div>
+
+              <style>
+                .bttn {
+                  margin-top: 2.4%;
+                  display: flex;
+                }
+
+                .submit-btn {
+                  padding-left: 20px;
+                  padding-right: 20px;
+                  background-color: #1890FF;
+                  color: #ffffff;
+                  border: none;
+                  border-radius: 3px;
+                }
+              </style>
+              <div class="col-3">
+                <button class="submit-btn"
+                  onclick="this.style.color = '#2a2b2a'; this.style.backgroundColor = '#969696'; StartProgressBar()"
+                  style="padding: 0.4rem 1rem;">Submit</button>
+              </div>
+              {% csrf_token %}
+            </form>
+
+            {% if form_submit and not err %}
+
+            <script>
+              document.getElementById("select-class-year").value = "{{year}}"
+              document.getElementById("select-semester").value = "{{sem}}"
+              document.getElementById("select-division").value = "{{div}}"
+              document.getElementById("select-subject").value = "{{subject}}"
+              document.getElementById("FromDate").value = "{{from_date}}"
+              document.getElementById("ToDate").value = "{{to_date}}"
+
+              updateSem(document.getElementById("select-class-year").value)
+            </script>
+            <hr />
+            <!-- ATTENDANCE REPORT -->
+            <div class="container">
+              <h5>Attendance Report of Subject {{subject}}</h5>
+            </div>
+
+            <!-- GRAPHICAL REPRESENTATION -->
+
+            <div class="container">
+              <div class="row" style="gap: 10px">
+                <div class="mb-2 col card">
+                  <style>
+                    .center-text {
+                      text-align: center;
+                    }
+                  </style>
+                  <h4 class="mb-3">Overall Performance</h4>
+                  <div class="embed-responsive embed-responsive-16by9 mt-4">
+                    <canvas id="attendanceChart"></canvas>
+                  </div>
+                </div>
+                <div class="mb-2 col card">
+                  <h4 class="mb-3">Detailed Information</h4>
+                  <style>
+                    .upper {
+                      font-size: 12px;
+                      color: #808080;
+                    }
+                  </style>
+                  <table class="detailed-table mt-2">
+                    <tbody>
+                      <tr>
+                        <td colspan="4">Theory</td>
+                      </tr>
+                      <tr>
+                        <td colspan="2"><span class="upper">Taken</span><br>{{sendData.0}}</td>
+                        <td colspan="2"><span class="upper">Per. (%)</span><br>{{sendData.1}}%</td>
+                      </tr>
+                      <tr>
+                        <td colspan="4">Practicals</td>
+                      </tr>
+                      <tr>
+                        <td><span class="upper">B1</span><br>{{sendData.2}}</td>
+                        <td><span class="upper">B2</span><br>{{sendData.3}}</td>
+                        <td><span class="upper">B3</span><br>{{sendData.4}}</td>
+                        <td><span class="upper">Per. (%)</span><br>{{sendData.5}}%</td>
+                      </tr>
+                      <tr>
+                        <td colspan="4">Overall Performance in (%)</td>
+                      </tr>
+                      <tr>
+                        <td colspan="4"><span class="upper">Overall Performance</span><br>{{sendData.6}}%</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- LINE CHART -->
+            <div class="container">
+              <div class="row" style="gap: 10px">
+                <div class="mb-4 col card">
+                  <h4 class="mb-3">Subject/All Subject's Comparison</h4>
+                  <div class="embed-responsive embed-responsive-16by9 mt-4">
+                    <canvas id="myLineChart" height="60"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% else %}
+            {% if err %}
+            <script>
+              document.getElementById("select-class-year").value = "{{year}}"
+              document.getElementById("select-semester").value = "{{sem}}"
+              document.getElementById("select-division").value = "{{div}}"
+              document.getElementById("select-subject").value = "{{subject}}"
+              document.getElementById("FromDate").value = "{{from_date}}"
+              document.getElementById("ToDate").value = "{{to_date}}"
+
+              updateSem(document.getElementById("select-class-year").value)
+            </script>
+            <div style="text-align: center;">
+              <hr>
+              <img style="margin: 1.5rem;" src="{{CDN}}/sams2_error.svg" alt=""
+                height="280" width="280" alt="Complete the form to unlock your results!">
+              <p style="padding-bottom: 0.5rem; font-weight: 700;">Oops! Something went wrong. Please try selecting a
+                different parameter or data</p>
+              <p style="padding-bottom: 0.5rem;">ERROR : {{error_data}}</p>
+            </div>
+            {% else %}
+            <div style="text-align: center;">
+              <hr>
+              <img style="margin: 1.5rem;" src="{{CDN}}/fill_data.svg" alt=""
+                height="300" width="300" alt="Complete the form to unlock your results!">
+              <p>Complete the form to unlock your results!</p>
+            </div>
+            {% endif %}
+
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+  <script src="{{CDN}}/SAMS2_SUB_ATT.js"></script>
+
+  <script>
+    var thisSub = [];
+    var cmpSub = [];
+  </script>
+
+  {% for thisSub,cmpSub in lineChart %}
+  <script>
+    thisSub.push(parseInt("{{thisSub}}"))
+    cmpSub.push(parseInt("{{cmpSub}}"))
+  </script>
+  {% endfor %}
+
+  <script>
+    // TO START PROGRESSBAR
+    StartProgressBar();
+
+    //SIDEBAR FUNCTIONS
+    dashboardDrop();
+
+    //POPUP FUNCTIONS
+    popupNotification();
+    // popupSettings();
+    popupProfile();
+  </script>
+  {% if form_submit and not err %}
+
+  <script>
+    doughnutChart(["Present (%)", "Absent (%)"], [parseInt("{{chart1.0}}"), parseInt("{{chart1.1}}")]);
+    // PASS VALUES TO LINE CHART
+    const value1 = thisSub;
+    const value2 = cmpSub;
+    lineChart(value1, value2);
+  </script>
+  {% endif %}
+  <script>
+
+    function Notifications(notification) {
+      const newParagraph = document.createElement('p');
+      newParagraph.innerHTML = notification;
+      const popupElement = document.getElementById('popup');
+      const newHrLine = document.createElement('hr');
+      newHrLine.style.color = "black"
+      if (popupElement) {
+        popupElement.appendChild(newParagraph);
+        popupElement.appendChild(newHrLine);
+
+      } else {
+        console.error('Element with ID "popup" not found.');
+      }
+    }
+    function decodeHtmlEntities(encodedStr) {
+      const txt = document.createElement('textarea');
+      txt.innerHTML = encodedStr;
+      return txt.value;
+    }
+    StopProgressBar()
+  </script>
+</body>
+{% for item in notifications %}
+<script>
+  var data = decodeHtmlEntities("{{item}}")
+  Notifications(data)
+</script>
+{% endfor %}
+
+</html>

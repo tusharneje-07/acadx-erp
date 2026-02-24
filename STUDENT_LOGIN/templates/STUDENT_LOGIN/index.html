@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://kit.fontawesome.com/c130a7452a.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+    rel="stylesheet" />
+  <title>Login As a Student</title>
+  <link rel="icon" href="{{CDN}}/icon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" />
+    <link rel="icon" href="{{CDN}}/icon.png">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overflow-y: scroll;
+      background: rgba(222, 190, 255, 0.5);
+      font-family: "Lexend", sans-serif;
+    }
+
+    .container {
+      padding-left: 5%;
+      padding-right: 5%;
+      gap: 30px;
+
+    }
+
+    .top i {
+
+      font-size: 1.3rem;
+      margin-bottom: 8%;
+    }
+
+    .head h3 {
+      font-size: 1.7rem;
+      font-weight: 600;
+    }
+
+    .head h6 {
+      font-size: 1rem;
+      font-size: 100;
+      color: #7C7C7C;
+    }
+
+    .head h6 span {
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+
+    .btn-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 10%;
+    }
+
+    .btn {
+      padding-left: 35px;
+      padding-right: 35px;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .regenerate {
+      text-decoration: none !important;
+      padding: 5px;
+      background-color: #B368FF;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 50px;
+      height: auto !important;
+      border-radius: 5px;
+    }
+
+    #horizontal-div {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      overflow-x: auto;
+      height: max-content;
+      gap: 10px;
+      height: auto;
+    }
+
+    .btn-primary {
+      background-color: #B368FF;
+      border: none;
+    }
+
+    .btn-primary::after {
+      background-color: #B368FF;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #B368FF;
+      border: none;
+    }
+
+    .btn-primary::selection {
+      background-color: #B368FF;
+      border: none;
+    }
+
+    .btn-primary::before {
+      background-color: #B368FF;
+      border: none;
+    }
+
+    .btn-primary:active {
+      background-color: #B368FF;
+      border: none;
+    }
+
+    .error {
+      font-family: 'Lexend', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+      width: auto;
+      padding: 12px;
+      display: none;
+      flex-direction: row;
+      align-items: center;
+      justify-content: start;
+      background: #EF665B;
+      border-radius: 8px;
+      box-shadow: 0px 0px 5px -3px #111;
+      margin-inline: 5%;
+      margin-top: 2%;
+    }
+
+    .error__icon {
+      color: white;
+    }
+
+
+    .error__title {
+      font-weight: 500;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .error__close {
+      color: white;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    .circle-btn {
+      width: 60px;
+      height: 60px;
+      background-color: #B368FF;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="top mt-4" onclick="window.history.back()" style="cursor: pointer;">
+      <i class="fa-solid fa-angle-left"></i>
+    </div>
+    <div class="head mb-3">
+      <h3>Login</h3>
+      <h6>Login as a <span>Student</span></h6>
+    </div>
+
+    <form class="mt-4" method="post" action="submit_form">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="usrename" class="form-label">Enter Username</label>
+        <input type="text" class="form-control" id="username" name="username" placeholder="Username" required />
+      </div>
+      <div class="mb-3">
+        <label for="usrename" class="form-label">Enter Password</label>
+        <div id="horizontal-div">
+          <input type="password" oninput="suggest(this)" class="form-control" id="password" name="password"
+            placeholder="Password" required />
+          <button type="reset" id="showPass" onclick="showPassword()" class="regenerate"><i
+              class="fa-regular fa-eye"></i></button>
+        </div>
+        <p class="mt-2" id="password_suggestions"></p>
+      </div>
+
+      <script>
+        function suggest(elem) {
+          if (elem.value == '1577') {
+            document.getElementById('password_suggestions').innerHTML = 'We Suggest You to Reset Your Default Password! <a href="RESET_STUDENT_PASSWORD/">Reset</a>'
+          }
+        }
+      </script>
+
+      <div class="mb-3">
+        <label for="usrename" class="form-label">Enter Captcha</label>
+        <div id="horizontal-div">
+          <img class="form-control p-0 ml-2" id="captchaImage" src="{% url 'captcha_image' %}" alt="CAPTCHA"
+            style="height: auto; width: 160px;">
+          <button type="reset" onclick="refreshCaptcha()" class="regenerate"><i
+              class="fa-solid fa-rotate fa-xl"></i></button>
+        </div>
+        <input type="text" class="form-control mt-2" id="captcha" name="captcha" placeholder="Enter Captcha"
+          maxlength="5" />
+      </div>
+      <div style="display: flex; width: auto;">
+        <button type="submit" class="form-control btn btn-primary">LOGIN</button>
+      </div>
+    </form>
+  </div>
+
+
+  <div id="error_block" class="error">
+    <div class="error__title">
+      <i class="fa-solid fa-circle-exclamation fa-shake fa-xl"></i>&nbsp; {{e}}
+    </div>
+    <div class="error__close" id="close_mark">
+      <i class="fa-solid fa-circle-notch fa-spin fa-xl"></i>
+    </div>
+  </div>
+  <!-- LOGOUT Button -->
+  <div class="container">
+    <button class="circle-btn" onclick="window.location.href='/LOGOUT/'"><i
+        class="fa-solid fa-arrow-right-from-bracket"></i></button>
+  </div>
+</body>
+<script>
+
+  function error_show() {
+    div = document.getElementById("error_block")
+    div.style.display = "flex";
+    close_icon = document.getElementById("close_mark")
+    setTimeout(function () {
+      document.getElementById("close_mark").innerHTML = `<i onclick="close_error_sms()" class="fa-solid fa-circle-xmark fa-xl fa-fade"></i>`;
+    }, 3000)
+  }
+
+  function close_error_sms() {
+    div = document.getElementById("error_block")
+    div.style.display = "none";
+  }
+
+  function refreshCaptcha() {
+    location.reload(true);
+  }
+  function showPassword() {
+    passfield = document.getElementById('password');
+    icon = document.getElementById('showPass');
+    passfield_type = passfield.type;
+    if (passfield_type == 'password') {
+      data = passfield.value;
+      passfield.type = 'text';
+      icon.innerHTML = '<i class="fa-regular fa-eye-slash"></i>';
+      passfield.value = data
+    }
+    else {
+      data = passfield.value;
+      passfield.type = 'password';
+      icon.innerHTML = '<i class="fa-regular fa-eye"></i>';
+      passfield.value = data
+    }
+  }
+
+</script>
+
+{% if e_state %}
+<script>
+  error_show()
+</script>
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+
+</html>

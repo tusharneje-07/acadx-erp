@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us</title>
+  <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+  {% load static %}
+  <link rel="icon" href="{%static 'HOME/homepagefiles/icon.png'%}">
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      padding: .3rem;
+    }
+
+    section {
+      max-width: 80%;
+      margin: 20px auto;
+      padding: 20px 20px;
+      padding-right: 40px;
+      padding-left: 40px;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+    }
+
+    h2 {
+      color: #333;
+      border-bottom: 2px solid #333;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      font-size: 1.6rem;
+    }
+
+    p {
+      line-height: 1.6;
+      margin-bottom: 0;
+      margin-top: 0;
+    }
+
+    h4 {
+      margin-bottom: 0;
+      font-size: 1.2rem;
+    }
+
+    .link {
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    i {
+      margin-right: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1 style="font-size: 2.5rem;">About Us</h1>
+    <p>Redirecting to.... <a href="{{web}}">{{web}}</a></p>
+    <script>
+      setTimeout(function() {
+        window.location.href = "{{web}}";
+      }, 2000); // Redirect after 2 seconds
+    </script>
+  </header>
+
+  {% comment %} <section>
+    <div>
+      <h2>Introduction</h2>
+      <p>
+        Welcome to ACADX, a straightforward ERP system that manages
+        attendance, academic marks, library services, and generates NOC forms.
+        It's a web-based application designed for both desktop and mobile
+        platforms, catering to various users, including the principal, heads
+        of departments (HOD), faculties, and students.
+      </p>
+    </div>
+    <div>
+      <h2>Project Guide</h2>
+      <h3><b>Mr. R. A. Hatgine Sir</b></h3>
+      <p>HOD, Computer Science and Engineering Department, DKTE's Yashwantrao Chavhan Polytechnic, Ichalkaranji</p>
+    </div>
+    <div>
+      <h2>Developed By</h2>
+      <h4>Frontend</h4>
+      <p>Ms. Neha R. Patil</p>
+      <p>Education - Diploma in Computer Science</p>
+      <div class="link">
+        <a
+          href="https://www.linkedin.com/in/neha-patil-707b43293?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i
+            class="fab fa-linkedin"></i> LinkedIn Profile</a>
+        <a href="https://www.instagram.com/patil.neha_5?igsh=YW05dGNxMTVjMWV1">
+          <i class="fa-brands fa-instagram"></i>Instagram Profile</a>
+      </div>
+
+      <p style="margin-top: 0.5rem;">Ms. Runali R. Ramdurge</p>
+      <p>Education - Diploma in Computer Science</p>
+      <div class="link">
+        <a
+          href="https://www.linkedin.com/in/runali-ramdurge-a56145282?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i
+            class="fab fa-linkedin"></i> LinkedIn Profile</a>
+        <a href="https://www.instagram.com/runalii_09?igsh=MXU1a3lhdTRxdGtnbA==">
+          <i class="fa-brands fa-instagram"></i> Instagram Profile</a>
+      </div>
+    </div>
+
+    <div>
+      <h4>Backend</h4>
+      <p>Mr. Tushar S. Neje</p>
+      <p>Education - Diploma in Computer Science</p>
+      <div class="link">
+        <a
+          href="https://www.linkedin.com/in/tushar-neje-970752281?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i
+            class="fab fa-linkedin"></i> LinkedIn Profile</a>
+        <a href="https://www.instagram.com/tushar_neje_07?igsh=YXpxaTNyemQ4YTJu"><i class="fa-brands fa-instagram"></i>
+          Instagram Profile</a>
+        <a href="https://github.com/tusharneje-07"><i class="fa-brands fa-github"></i>
+          GitHub</a>
+      </div>
+    </div>
+
+    <div>
+      <h4>Documentation</h4>
+      <p>Mr. Rushabh R. Zore</p>
+      <p>Education - Diploma in Computer Science</p>
+      <div class="link">
+        <a
+          href="https://www.linkedin.com/in/rushabh-zore-837596285?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">
+          <i class="fab fa-linkedin"></i> LinkedIn Profile</a>
+        <a href="https://www.instagram.com/rush_09_1008?igsh=MWh3aGY1b2ZxdmMzcQ=="><i
+            class="fa-brands fa-instagram"></i>
+          Instagram Profile</a>
+      </div>
+    </div>
+    </div>
+
+    <div>
+      <h2>Designing Help and Support</h2>
+      <div>
+        <h3>UI/UX Design</h3>
+        <h3><b> Mr. Hrusheekesh S. Neje </b></h3>
+        <p>Education - Bse. Animation, UI/UX Dimploma</p>
+        <div class="link">
+          <a
+            href="https://www.linkedin.com/in/hrusheekesh-neje-83624419b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i
+              class="fab fa-linkedin"></i> LinkedIn Profile</a>
+          <a href="https://www.instagram.com/the_8th_alphabet?igsh=ZGo3ejM5aGZrNGUz"><i class="fab fa-instagram"></i>
+            Instagram Profile</a>
+          <a
+            href="https://www.behance.net/hrusheekeshneje?fbclid=PAAaYA1rdc-moi5It2PYATDS2UzbaQAjnCP-6bW4dn3sxKhQUkU43E2xCCf_Y"><i
+              class="fa-brands fa-square-behance"></i>
+            Behance Profile</a>
+        </div>
+      </div>
+      <div>
+        <h2>Technology Used</h2>
+        <p>
+          Frontend - HTML, CSS, Bootstrap and Javascript<br>
+          Backend - Python Django<br>
+          Database - MySQL (XAMPP)<br>
+        </p>
+      </div>
+
+      <div>
+        <h2>Version</h2>
+        <p>
+          The current version of the project is [ACADX 1.0.1]. We strive to
+          continually improve and enhance our project to provide the best
+          experience for our users.
+        </p>
+      </div>
+
+      <div>
+        <h2>Contact Us</h2>
+        <p>Email : <a href="mailto:help.acadx@gmail.com">help.acadx@gmail.com</a>
+        </p>
+      </div>
+      <div>
+        <h2>Support Application</h2>
+        <p>ACADX SERVER SUPPORT 0.0.1v <a
+            href="http://tusharneje.000webhostapp.com/data/ACADX_SERVER_setup.zip">Download</a></p>
+        <p>ACADX CLIENT SUPPORT 0.0.1v <a
+            href="http://tusharneje.000webhostapp.com/data/ACADX_CLIENT_setup.zip">Download</a></p>
+        </p>
+      </div>
+  </section> {% endcomment %}
+</body>
+
+</html>

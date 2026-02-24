@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Login</title>
+    <script src="https://kit.fontawesome.com/c130a7452a.js" crossorigin="anonymous"></script>
+</head>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Poppinse, sans-serif;
+        background-color: #f0f0f0;
+    }
+
+    .login-container {
+        background-color: #dfe8ff;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #bacdff;
+        box-shadow: 0 0 10px #093d971a;
+    }
+
+    .login-form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .login-form h2 {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .login-form label {
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    .login-form input,
+    .login-form select,
+    .login-form button {
+        margin-bottom: 15px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .login-form button {
+        background-color: #007bff;
+        color: rgb(255, 255, 255);
+        border: none;
+        cursor: pointer;
+    }
+
+    .login-form button:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<body>
+    <div class="login-container">
+        <form class="login-form" style="width: 300px;" method="post" action="AUTH_ADMIN">
+            <h2>Admin Login</h2>
+            {% csrf_token %}
+            <label for="username">Username</label>
+            <input type="text" id="username" name="adminusername" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="adminpassword" required>
+
+            <label for="role">Database</label>
+            <select id="role" name="year">
+                {% for database in databases %}
+                    <option value="{{database}}">{{database}}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit"><i class="fa-solid fa-user-lock"></i>&nbsp; Login as Admin</button>
+        </form>
+    </div>
+</body>
+
+</html>

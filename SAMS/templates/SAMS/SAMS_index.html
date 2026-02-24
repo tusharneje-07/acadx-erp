@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACADX | SAMS</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://acadx.tusharneje.online/acadx-1.2.0/index_style.css" />
+    <link rel="icon" href="https://acadx.tusharneje.online/acadx-1.2.0/icon.png" />
+</head>
+<style>
+    .graphcenter {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+</style>
+
+<body onload="setFilter('F1'); pingServer();">
+    <!-- -HTML START HERE- -->
+    <div class="main-container">
+        <!-- - POP-UP - -->
+        <div class="overlay" id="overlay">
+            <div class="popup-box">
+                <h5>Account Information</h5>
+                <p id="popupmsg">User ID : {{ username }}</p>
+                <p>User Type : {{ usertype }}</p>
+                <p>User Department : {{ dept }}</p>
+            </div>
+        </div>
+        <!-- - POP-UP - -->
+        <div class="top-section">
+            <div class="txt">Student Attendance Management System <sup style="color: red;">BETA</sup></div>
+            <div class="left">
+                <a href="/LOGOUT/" class="top">
+                    <div class="btn">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <button class="log-out">LOG OUT</button>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="container">
+            <form action="filterdata" method="get" class="left-section">
+                <label for="" class="text">Please Select Filter </label>
+                <select class="form-select input-box" aria-label="Default select example" name="filter_select"
+                    id="filter_select" onchange="setFilter(this.value)">
+                    <option value="F1">Student/Month</option>
+                    <option value="F2">Descriptive Attendance</option>
+                    <option value="F3">Date/Attendance</option>
+                    <option value="F4">Low Attendance Students</option>
+                </select>
+                <div id="filter1">
+                    <label for="F1_enrollment" class="text">Enter Student Enrollment No </label>
+                    <input type="text" name="F1_enrollment" id="F1_enrollment" class="input" />
+                    <select name="F1_month" id="F1_month" class="form-select input-box"
+                        aria-label="Default select example">
+                        <option value="01">JAN</option>
+                        <option value="02">FEB</option>
+                        <option value="03">MAR</option>
+                        <option value="04">APR</option>
+                        <option value="05">MAY</option>
+                        <option value="06">JUN</option>
+                        <option value="07">JUL</option>
+                        <option value="08">AUG</option>
+                        <option value="09">SEP</option>
+                        <option value="10">OCT</option>
+                        <option value="11">NOV</option>
+                        <option value="12">DEC</option>
+                    </select>
+                </div>
+
+                <div id="filter2">
+                    <label class="text">Select Class</label>
+                    <br>
+                    <input checked onchange="changeSemesterinFilter2(this.value)" type="radio" value="FY"
+                        name="F2_class"><label class="text" style="margin-right: 20px;">
+                        &nbsp FY{{dept}}</label>
+                    <input onchange="changeSemesterinFilter2(this.value)" type="radio" value="SY" name="F2_class"><label
+                        class="text" style="margin-right: 20px;">
+                        &nbsp SY{{dept}}</label>
+                    <input onchange="changeSemesterinFilter2(this.value)" type="radio" value="TY" name="F2_class"><label
+                        class="text" style="margin-right: 20px;">
+                        &nbsp TY{{dept}}</label> <br>
+
+                    <hr style="margin-right: 20%;">
+
+                    <label class="text">Select Semester</label><br>
+                    <input checked type="radio" name="F2_semester" id="semester1" value="1"><label id="semesterLableOdd"
+                        class="text" style="margin-right: 20px;">
+                        &nbsp Semester 1</label>
+                    <input type="radio" name="F2_semester" id="semester2" value="2"><label id="semesterLableEven"
+                        class="text" style="margin-right: 20px;">
+                        &nbsp Semester 2</label> <br>
+
+                    <hr style="margin-right: 20%;">
+
+                    <label class="text">Select Division</label><br>
+                    <input checked type="radio" name="F2_division" value="A"><label id="semesterLableOdd" class="text"
+                        style="margin-right: 20px;">
+                        &nbsp A Division</label>
+                    <input type="radio" name="F2_division" value="B"><label id="semesterLableEven" class="text"
+                        style="margin-right: 20px;">
+                        &nbsp B Division</label> <br>
+
+                    <hr style="margin-right: 20%;">
+                    <script>
+                        function changeSemesterinFilter2(year) {
+                            if (year == 'FY') {
+                                document.getElementById("semester1").value = '1';
+                                document.getElementById("semester2").value = '2';
+                                document.getElementById("semesterLableOdd").innerHTML = "&nbsp Semester 1"
+                                document.getElementById("semesterLableEven").innerHTML = "&nbsp Semester 2"
+                            }
+                            if (year == 'SY') {
+                                document.getElementById("semester1").value = '3';
+                                document.getElementById("semester2").value = '4';
+                                document.getElementById("semesterLableOdd").innerHTML = "&nbsp Semester 3"
+                                document.getElementById("semesterLableEven").innerHTML = "&nbsp Semester 4"
+                            }
+                            if (year == 'TY') {
+                                document.getElementById("semester1").value = '5';
+                                document.getElementById("semester2").value = '6';
+                                document.getElementById("semesterLableOdd").innerHTML = "&nbsp Semester 5"
+                                document.getElementById("semesterLableEven").innerHTML = "&nbsp Semester 6"
+                            }
+                        }
+                    </script>
+                    <label class="text">From : </label>
+                    <input class="input-box form-control" type="date" name="F2_fromdate" id="f2_fromdate" min="">
+                    <label class="text">To : </label>
+                    <input class="input-box form-control" type="date" name="F2_todate" id="f2_todate" min="">
+                    <script>
+                        let today = new Date();
+                        let formattedDate = today.toISOString().split('T')[0];
+                        document.getElementById('f2_fromdate').setAttribute('max', formattedDate);
+                        document.getElementById('f2_fromdate').value = formattedDate
+                        document.getElementById('f2_todate').setAttribute('max', formattedDate);
+                        document.getElementById('f2_todate').value = formattedDate
+
+                    </script>
+                </div>
+
+                <div id="filter3">
+                    <label class="text">Select Date</label>
+                    <input class="input-box form-control" type="date" name="F3_selectedDate" id="F3_selectedDate">
+                    <script>
+                        document.getElementById('F3_selectedDate').setAttribute('max', formattedDate);
+                        document.getElementById('F3_selectedDate').value = formattedDate;
+                    </script>
+                </div>
+
+                <div id="filter4">
+                    <label class="text">Please Select Month</label>
+                    <select name="F4_month" id="F4_month" class="form-select input-box"
+                        aria-label="Default select example">
+                        <option value="till_now">Overall</option>
+                        <option value="01">JAN</option>
+                        <option value="02">FEB</option>
+                        <option value="03">MAR</option>
+                        <option value="04">APR</option>
+                        <option value="05">MAY</option>
+                        <option value="06">JUN</option>
+                        <option value="07">JUL</option>
+                        <option value="08">AUG</option>
+                        <option value="09">SEP</option>
+                        <option value="10">OCT</option>
+                        <option value="11">NOV</option>
+                        <option value="12">DEC</option>
+                    </select>
+                </div>
+                <div class="btn-section">
+                    <input type="submit" value="Show" />
+                </div>
+            </form>
+
+            <div class="line">
+                <svg xmlns="http://www.w3.org/2000/svg" width="4" height="450" viewBox="0 0 2 724" fill="none">
+                    <path d="M1 0V723.5" stroke="#BDBDBD" />
+                </svg>
+            </div>
+            <!-- -Graphs Starts Here- -->
+            <div class="right-section">
+                <p>Graphs for FY, SYB, and TYB Not Displaying in BETA Version</p>
+                <div class="upper">
+                    <div class="first" style="background-color: rgba(255, 186, 186, 0.5); overflow: hidden;">
+                        <label for="" class="cls">{{dept}} First Year</label>
+                        <div class="graphcenter">
+                            <center>
+                                <canvas id="FYCHART" width="200px"></canvas>
+                            </center>
+                        </div>
+                    </div>
+                    <div class="second" style="background-color: rgba(186, 210, 255, 0.5)">
+                        <label for="" class="cls" style="margin-right: 53%;">{{dept}} Second Year</label>
+                        <div class="graphcenter">
+                            <center>
+                                <canvas id="SYCHART" width="200px"></canvas>
+                            </center>
+                        </div>
+                    </div>
+                </div>
+                <div class="lower">
+                    <div class="third" style="background-color: rgba(250, 217, 185,0.5)">
+                        <label for="" class="cls" style="margin-right: 57%;">{{dept}} Third Year</label>
+                        <div class="graphcenter">
+                            <center>
+                                <canvas id="TYCHART" width="200px"></canvas>
+                            </center>
+                        </div>
+                    </div>
+                    <div class="fourth" style="background-color: rgba(230, 230, 230,0.5)">
+                        <label for="" class="cls" style="margin-right: 54%;">Defaulters</label>
+                        <div class="graphcenter">
+                            <center>
+                                <canvas id="defaulter" height="200px""></canvas>
+                            </center>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br><br><br><br><br><br><br><br><br>
+
+        <!-- -HTML ENDS HERE- -->
+        <div class=" status-bar">
+                                    <div class="status-bar-left">
+                                        <a onmouseout="closePopup()" onmouseover="openPopup(this.innerHTML)"
+                                            style="cursor: pointer; color: #7cff7a;">{{username}}</a> |
+                                        <a style="text-decoration: none; color: #7aa9ff;" href="/HOME/">HOME</a> /
+                                        <a style="text-decoration: none; color: #7aa9ff;" href="/SAMS/">SAMS</a>
+                                    </div>
+                                    <div class="status-bar-right" id="copyrightinfo"></div>
+                        </div>
+                    </div>
+                    
+                    <script src="https://acadx.tusharneje.online/acadx-1.2.0/dashboard.js"></script>
+                    <!-- <script src="./main.js"></script> -->
+                    <script src="https://acadx.tusharneje.online/acadx-1.2.0/main.js"></script>
+                    <!-- <script src="./zoom.js"></script> -->
+                    <!-- <script src="{%static 'SAMS/zoom.js'%}"></script> -->
+                    <script>
+
+                        function pingServer() {
+                            var xhr = new XMLHttpRequest();
+                            xhr.onreadystatechange = function () {
+                                if (xhr.readyState === XMLHttpRequest.DONE) {
+                                    if (xhr.status === 200) {
+                                        console.log('Server is reachable!');
+                                    } else {
+                                        console.log('Server is unreachable.');
+                                    }
+                                }
+                            };
+                            xhr.open('GET', 'http:127.0.0.1:8000/', true);
+                            xhr.send();
+                        }
+
+
+                        var data = {
+                            labels: ['FY Absent', 'FY Present'],
+                            datasets: [{
+                                data: [50, 50],
+                                backgroundColor: ['#fc8888', '#fc4949'],
+                                hoverBackgroundColor: ['#fc8888', '#fc4949'],
+                                borderWidth: 0
+                            }]
+                        };
+
+                        var ctx = document.getElementById('FYCHART').getContext('2d');
+                        var myDoughnutChart = new Chart(ctx, {
+                            type: 'doughnut',
+                            data: data,
+                            options: {
+                                title: {
+                                    display: true,
+                                    text: 'FY Chart'
+                                },
+                                color: 'black',
+                                cutoutPercentage: 60, // Set cutoutPercentage to 0 for no inner circle
+                            },
+                            responsive: false,
+                            maintainAspectRatio: false,
+                        });
+
+
+
+
+
+
+
+
+
+                        var sydata = {
+                            labels: ['SY Absent', 'SY Present'],
+                            datasets: [{
+                                data: ["{{ sylen }}", "{{ syrem }}"],
+                                backgroundColor: ['#7aa9ff', '#2b76ff'],
+                                hoverBackgroundColor: ['#7aa9ff', '#2b76ff'],
+                                borderWidth: 0
+                            }]
+                        };
+
+                        var syctx = document.getElementById('SYCHART').getContext('2d');
+                        var sychart = new Chart(syctx, {
+                            type: 'doughnut',
+                            data: sydata,
+                            options: {
+                                title: {
+                                    display: true,
+                                    text: 'SY Chart'
+                                },
+                                cutoutPercentage: 0, // Set cutoutPercentage to 0 for no inner circle
+                                color: 'black'
+                            },
+                            responsive: true, // Set to false to fix the width
+                            maintainAspectRatio: true,
+                        });
+
+
+
+
+
+
+                        var tydata = {
+                            labels: ['TY Absent', 'TY Present'],
+                            datasets: [{
+                                data: ["{{ tylen }}", "{{ tyrem }}"],
+                                backgroundColor: ['#ffc78f', '#ff9f40'],
+                                hoverBackgroundColor: ['#ffc78f', '#ff9f40'],
+                                borderWidth: 0
+                            }]
+                        };
+
+                        var tyctx = document.getElementById('TYCHART').getContext('2d');
+                        var tychart = new Chart(tyctx, {
+                            type: 'doughnut',
+                            data: tydata,
+                            options: {
+                                title: {
+                                    display: true,
+                                    text: 'TY Chart'
+                                },
+                                color: 'black',
+                                cutoutPercentage: 0, // Set cutoutPercentage to 0 for no inner circle
+                            },
+                            responsive: false, // Set to false to fix the width
+                            maintainAspectRatio: false,
+                        });
+
+
+
+
+
+                        var defaulter_ctx = document.getElementById('defaulter').getContext('2d');
+                        var defaulter = new Chart(defaulter_ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: ['FY', 'SY', 'TY'],
+                                datasets: [{
+                                    label: '',
+                                    data: [0, "{{ sylen }}", "{{ tylen }}"],
+                                    backgroundColor: [
+                                        'rgba(252, 73, 73, 0.7)',
+                                        'rgba(43, 118, 255, 0.7)',
+                                        'rgba(255, 159, 64, 0.7)'
+                                    ],
+                                    borderColor: [
+                                        'rgba(252, 73, 73, 1)',
+                                        'rgba(43, 118, 255, 1)',
+                                        'rgba(255, 159, 64, 1)'
+                                    ],
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                scales: {
+                                    y: {
+                                        beginAtZero: true
+                                    }
+                                },
+                                color: 'black',
+                                plugins: {
+                                    legend: {
+                                        display: false
+                                    }
+                                }
+                            },
+                            responsive: true, // Set to false to fix the width
+                            maintainAspectRatio: false,
+                        });
+
+
+
+
+
+
+
+
+
+
+
+
+                    </script>
+</body>
+
+</html>

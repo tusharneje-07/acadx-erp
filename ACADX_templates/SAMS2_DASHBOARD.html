@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acadx | SAMS</title>
+    <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+    rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    {% load static %}
+    <!-- <link rel="stylesheet" href="{% static 'SAMS2_DASHBOARD.css'%}" /> -->
+    
+    <link rel="stylesheet" href="{{CDN}}/SAMS2_DASHBOARD.css" />
+    <link rel="shortcut icon" href="{{CDN}}/icon.ico" type="image/x-icon">
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <div class="left">
+                <img src="{{CDN}}/sams_logo_light.png" id="logo" alt=""
+                    width="100px">
+            </div>
+
+            <div class="right">
+                <div class="icon">
+                    <i class="fa-solid fa-bell" id="notification"></i>
+                    <i class="fa-solid fa-gear" id="setting"></i>
+                </div>
+                <div class="line">
+                    <div class="seperator"></div>
+                </div>
+                <div class="profile" id="profile">
+                    <div class="img-container">
+                        <img src="{{CDN}}/user.png" alt="pic" />
+                    </div>
+                    <div class="details">
+                        <h6 class="details-text-name">{{username}}</h6>
+                        <h6 class="details-text-role">{{type}}</h6>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- POPUP WINDOW FOR NOTIFICATION-->
+        <div id="popup" class="popup hidden">
+        </div>
+
+        <!-- POPUP WINDOW FOR SETTING -->
+        <div id="settings-popup" class="popup hidden">
+            <div class="popup-arrow"></div>
+            <div class="setting-item">
+                <span id="theme-text">Dark Theme</span>
+                <i class="fa-solid fa-toggle-off fa-xl" id="theme-toggle"></i>
+            </div>
+        </div>
+
+        <!-- POPUP WINDOW FOR PROFILE -->
+        <div id="profile-popup" class="profile-popup">
+            <div class="profile-details">
+                <img src="{{CDN}}/user.png" alt="Profile Picture"
+                    class="profile-picture">
+                <div class="profile-info mt-2">
+                    <p class="profile-data"><i class="fa-regular fa-user"></i>&nbsp; {{username}}</p>
+                    <p class="profile-data"><i class="fa-regular fa-address-card"></i>&nbsp; {{type}}</p>
+                    <hr>
+                </div>
+                <div class="" onclick="window.location.href='/LOGOUT/'">
+                    <button class="logout-button"><i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Log
+                        Out</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- PROGRESS BAR -->
+        <div class="progress">
+            <!-- <div class="progress-bar"></div> -->
+            <div class="loader" id="loader"></div>
+        </div>
+
+        <div class="content">
+            <!-- SIDE BAR -->
+            <div class="sidebar">
+                <div class="sidebar-item" style="cursor: pointer;">
+                    <i class="fa-solid fa-square-poll-vertical fa-lg" style="color: #1890FF;"></i>
+                    <span class="sidebar-text" style="color: #1890FF;" onclick="window.location.reload(true)">Dashboard</span>
+                    <!-- <i class="fas fa-chevron-up dropdown-icon"></i> -->
+                    <i class="fas fa-chevron-down dropdown-icon" style="transform: rotate(180deg);"></i>
+                </div>
+                <div class="dropdown-content-wrapper">
+                    <div class="dropdown-content" style="display: flex;">
+                        <a onclick="window.location.href='/SAMS2/'" style="cursor: pointer;"
+                            class="sidebar-item sub-item selected" id="home-item">
+                            <i class="fa-solid fa-house"></i>
+                            <span class="sidebar-text">Home</span>
+                        </a>
+                        <a href="/SAMS2/GENERATE/" class="sidebar-item sub-item" id="report-item">
+                            <i class="fa-solid fa-star"></i>
+                            <span class="sidebar-text">Generative Report</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ATTENDANCE FEATURES -->
+                <div class="sidebar-item">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span class="sidebar-text" onclick="window.location.href='/SAMS2/DAY_ATTENDANCE/'"
+                        style="cursor: pointer;">Attendance</span>
+                    <i class="fas fa-chevron-down Attendance-icon" data-target="attendance-dropdown"></i>
+                </div>
+                <div class="dropdown-content-wrapper" id="attendance-dropdown">
+                    <div class="attendance-content">
+                        <a href="/SAMS2/DAY_ATTENDANCE/" class="sidebar-item sub-item" id="day-attendance-item">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span class="sidebar-text">Day Attendance</span>
+                        </a>
+                        <a href="/SAMS2/ATTENDANCE_SHEET/" class="sidebar-item sub-item " id="attendanceSheet-item">
+                            <i class="fa-solid fa-users-rectangle"></i>
+                            <span class="sidebar-text">Attendance Sheet</span>
+                        </a>
+                        <a href="/SAMS2/LOW_ATTENDANCE/" class="sidebar-item sub-item " id="attendanceSheet-item">
+                            <i class="fa-solid fa-chart-column"></i>
+                            <span class="sidebar-text">Low Attendance</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- SUBJECT WISE ATTENDANCE FEATURE -->
+          <div class="sidebar-item">
+            <i class="fa-solid fa-book"></i>
+            <span class="sidebar-text" onclick="window.location.href='/SAMS2/SUBJECT_ATTENDANCE/'" style="cursor: pointer;">Subject</span>
+            <i class="fas fa-chevron-down subject-icon"></i>
+          </div>
+          <div class="dropdown-content-wrapper">
+            <div class="subject-content">
+              <a href="/SAMS2/SUBJECT_ATTENDANCE/" class="sidebar-item sub-item" id="sub-item">
+                <i class="fa-solid fa-square-check"></i>
+                <span class="sidebar-text">Subject Attendance</span>
+              </a>
+            </div>
+          </div>
+
+                
+
+            </div>
+
+            <div class="dashboard">
+                <div class="status">
+                    <div class="back" onclick="window.history.back()" style="cursor: pointer;">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </div>
+                    <div class="back" onclick="window.location.href='/HOME/'" style="cursor: pointer;">
+                        <i class="fa-solid fa-house"></i>
+                        <span>HOME</span>
+                    </div>
+
+                    <div class="home" onclick="window.location.reload(true)">
+                        <label>Dashboard</label>
+                        <label>/<span style="color: #1890FF; cursor: pointer"> Home</span></label>
+                    </div>
+                </div>
+
+                <!-- STUDENT ATTENDACE DASHBOARD -->
+                <div class="container STD">
+                    <div class="row" style="gap: 10px">
+                        <h6 style="margin-bottom: 0;" class="title">Student Attendance Dashboard</h6>
+                        <div class="col class" style="background-color: #ffe2e6">
+                            <div class="details">
+                                <h6 class="main">SYCWA</h6>
+                                <h6 class="sub">
+                                    Attendance Of Class Second Year Division (A)
+                                </h6>
+                                <h5 id="class_1">00%</h5>
+                            </div>
+                            <div class="pie-chart">
+                                <canvas id="std_sycw-a" class="a-graph"></canvas>
+                            </div>
+                        </div>
+                        <div class="col class" style="background-color: #fff4de">
+                            <div class="details">
+                                <h6 class="main">SYCWB</h6>
+                                <h6 class="sub">
+                                    Attendance Of Class Second Year Division (B)
+                                </h6>
+                                <h5 id="class_2">00%</h5>
+                            </div>
+                            <div class="pie-chart">
+                                <canvas id="std_sycw-b" class="a-graph"></canvas>
+                            </div>
+                        </div>
+                        <div class="col class" style="background-color: #dcfce7">
+                            <div class="details">
+                                <h6 class="main">TYCWA</h6>
+                                <h6 class="sub">
+                                    Attendance Of Class Third Year Division (A)
+                                </h6>
+                                <h5 id="class_3">00%</h5>
+                            </div>
+                            <div class="pie-chart">
+                                <canvas id="std_tycw-a" class="a-graph"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Start Second Row if Needed -->
+                    <!--
+          <div class="row mt-3" style="gap: 10px;">
+            <div class="col class" style="background-color: #ffe2e6">
+              <div class="details">
+                <h6 class="main">SYCWA</h6>
+                <h6 class="sub">
+                  Attendance Of Class Second Year Division (A)
+                </h6>
+                <h5>75%</h5>
+              </div>
+              <div class="pie-chart">
+                <canvas id="std_sycw-a" class="a-graph"></canvas>
+              </div>
+            </div>
+            <div class="col class" style="background-color: #fff4de">
+              <div class="details">
+                <h6 class="main">SYCWB</h6>
+                <h6 class="sub">
+                  Attendance Of Class Second Year Division (B)
+                </h6>
+                <h5>90%</h5>
+              </div>
+              <div class="pie-chart">
+                <canvas id="std_sycw-b" class="a-graph"></canvas>
+              </div>
+            </div>
+            <div class="col class" style="background-color: #dcfce7">
+              <div class="details">
+                <h6 class="main">TYCWA</h6>
+                <h6 class="sub">
+                  Attendance Of Class Third Year Division (A)
+                </h6>
+                <h5>80%</h5>
+              </div>
+              <div class="pie-chart">
+                <canvas id="std_tycw-a" class="a-graph"></canvas>
+              </div>
+            </div>
+          </div> -->
+                    <!-- End Second Row if Needed -->
+
+                </div>
+
+                <!-- WEEKLY REPORT -->
+                <div class="container weekly-report">
+                    <div class="row" style="gap: 10px">
+                        <div class="col-8 weekly-graph">
+                            <div class="title">
+                                <label class="mt-0">Weekly Report</label>
+                                <div class="date-selector">
+                                    <input type="date" name="" id="fromDate" class="date" />
+                                    <input type="date" name="" id="toDate" class="date" />
+                                </div>
+                            </div>
+                            <div id="weekly_graph" class="graph">
+                                <canvas id="myChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="col percentage">
+                            <div class="title">
+                                <label>Overall Percentage</label>
+                            </div>
+                            <div class="circle-graph">
+                                <div class="per">
+                                    <h4><b id="overall_per">75%</b></h4>
+                                </div>
+                                <canvas id="overall-percentage"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABSENT AND PRESENT REPORT -->
+                <div class="container STD">
+                    <div class="row" style="gap: 10px">
+                        <h6 style="margin-bottom: 0" class="title">Absent And Present Report</h6>
+                        <div class="col class" style="background-color: #acf1ff">
+                            <div class="details">
+                                <h6 class="main">SYCWA</h6>
+                                <h6 class="sub">
+                                    Attendance Of Class Second Year Division (A)
+                                </h6>
+                                <h5 style="font-weight: 700;" id="ap_class_1"><span style="font-size: 2rem;">5</span>/75
+                                </h5>
+                            </div>
+                            <div class="pie-chart">
+                                <canvas id="ap_sycw-a" class="a-graph"></canvas>
+                            </div>
+                        </div>
+                        <div class="col class" style="background-color: #dbc9ff">
+                            <div class="details">
+                                <h6 class="main">SYCWB</h6>
+                                <h6 class="sub">
+                                    Attendance Of Class Second Year Division (B)
+                                </h6>
+                                <h5 style="font-weight: 700;" id="ap_class_2"><span
+                                        style="font-size: 2rem;">12</span>/70</h5>
+                            </div>
+                            <div class="pie-chart">
+                                <canvas id="ap_sycw-b" class="a-graph"></canvas>
+                            </div>
+                        </div>
+                        <div class="col class" style="background-color: #ffc8e8">
+                            <div class="details">
+                                <h6 class="main">TYCWA</h6>
+                                <h6 class="sub">
+                                    Attendance Of Class Third Year Division (A)
+                                </h6>
+                                <h5 style="font-weight: 700;" id="ap_class_3"><span
+                                        style="font-size: 2rem;">10</span>/75</h5>
+                            </div>
+                            <div class="pie-chart">
+                                <canvas id="ap_tycw-a" class="a-graph"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{CDN}}/SAMS2_DASHBOARD.js"></script>
+
+    <script>
+        // TO START PROGRESSBAR
+        StartProgressBar();
+
+        //SIDEBAR FUNCTIONS
+        dashboardDrop();
+
+        //POPUP FUNCTIONS
+        popupNotification();
+        // popupSettings();
+        popupProfile();
+
+        //STUDENT ATTENDANCE FUNCTIONS
+        std_sycw_a("{{dashboard_per.0}}")
+        std_sycw_b("{{dashboard_per.1}}");
+        std_tycw_a("{{dashboard_per.2}}");
+
+        // ABSENT AND PRESENT FUNCTIONS
+        ap_sycw_a("{{ab_report.0.0}}", "{{ab_report.0.1}}");
+        ap_sycw_b("{{ab_report.1.0}}", "{{ab_report.1.1}}");
+        ap_tycw_a("{{ab_report.2.0}}", "{{ab_report.2.1}}");
+
+        // WEEKLY REPORT AND OVERALL PERCENTAGE FUNCTIONS
+        overall_percentage("{{overall_per}}");
+        selectDateWith7Days();
+
+        // TO STOP PROGRESSBAR
+        setTimeout(StopProgressBar, 300);
+
+        function Notifications(notification) {
+            const newParagraph = document.createElement('p');
+            newParagraph.innerHTML = notification;
+            const popupElement = document.getElementById('popup');
+            const newHrLine = document.createElement('hr');
+            if (popupElement) {
+                popupElement.appendChild(newParagraph);
+                popupElement.appendChild(newHrLine);
+
+            } else {
+                console.error('Element with ID "popup" not found.');
+            }
+        }
+        function decodeHtmlEntities(encodedStr) {
+            const txt = document.createElement('textarea');
+            txt.innerHTML = encodedStr;
+            return txt.value;
+        }
+    </script>
+
+    {% for item in notifications %}
+    <script>
+        var data = decodeHtmlEntities("{{item}}")
+        Notifications(data)
+    </script>
+    {% endfor %}
+</body>
+
+</html>

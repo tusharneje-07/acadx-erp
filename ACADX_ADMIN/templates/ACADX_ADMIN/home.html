@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Home</title>
+
+    <!-- Google Font CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Font Aws. Icons -->
+    <script src="https://kit.fontawesome.com/c130a7452a.js" crossorigin="anonymous"></script>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            background: linear-gradient(#4291ff, #91bfff);
+            background-repeat: no-repeat;
+            background-size: 100%;
+            height: 100%;
+        }
+
+        .card-body {
+            text-align: center;
+            width: auto;
+        }
+
+        .card {
+            border-radius: 10px;
+        }
+
+        .card-body img {
+            height: 190px;
+            width: 190px;
+            margin-bottom: 1rem;
+            margin-top: 0px;
+            border-radius: 10px;
+            aspect-ratio: 100;
+        }
+
+        .card-columns {
+            column-count: 4;
+        }
+
+        @media (max-width: 1200px) {
+            .card-body img {
+                height: 250px;
+                width: 250px;
+            }
+
+            .card-columns {
+                column-count: 3;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .card-body img {
+                height: 290px;
+                width: 290px;
+            }
+
+            .card-columns {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card-body img {
+                height: 310px;
+                width: 310px;
+            }
+
+            .card-columns {
+                column-count: 1;
+            }
+        }
+
+        hr {
+            border-top: 0.0002rem solid rgb(98, 98, 98);
+            margin: 15px;
+        }
+
+        .card-text {
+            cursor: pointer;
+            color: #003784;
+            text-decoration: none !important;
+        }
+
+        .text-container {
+            background-color: white;
+            border-radius: 10px;
+            text-align: center !important;
+            padding: 20px;
+        }
+
+        a {
+            color: black;
+            text-decoration: none;
+            border: none;
+        }
+
+        a:hover {
+            color: black;
+            text-decoration: none;
+        }
+
+        .circle-btn {
+            padding: 10px 20px 10px 20px;
+            background-color: #003784;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" style="margin-top: 2%">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="container text-container">
+                <h1><i class="fa-solid fa-user-lock"></i>&nbsp; Admin's Control</h1>
+                <hr>
+                <h4 class="fa-fade"><i class="fa-solid fa-database"></i>&nbsp; Currently Working On <b>{{dbname}}</b>
+                    </h6>
+            </div>
+        </div>
+
+
+        <div class="container">
+            <form id="logoutform" action="ACADX_ADMIN_LOGOUT/">
+                <input type="text" name="log" id="" hidden>
+            </form>
+            <button class="circle-btn" onclick="document.getElementById('logoutform').submit()"><i
+                    class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Logout</button>
+        </div>
+
+        <div class="card-columns mb-5">
+            <div class="card">
+                <div class="card-body">
+                    <a href="CLASS_CONTROL/">
+                        <img src="{{CDN}}/class_control.png" alt="">
+                        <!-- <img src="{% static 'ACADX_ADMIN/class_control.png' %}" alt=""> -->
+                        <h5 class="card-title">Class Control</h5>
+                    </a>
+
+                    <hr style="color: black;">
+                    <a class="card-text"><i class="fa-solid fa-file-arrow-down"></i>&nbsp; Download Excel</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <a href="DATABASE_OPERATION/">
+
+                        <img src="{{CDN}}/databas_operations.png"
+                            alt="">
+                        <h5 class="card-title">Databsase Operation</h5>
+                    </a>
+                    <hr style="color: black;">
+                    <a class="card-text"><i class="fa-solid fa-file-arrow-down"></i>&nbsp; Download Excel</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <a href="SUBJECT_CONTROL/">
+                        <img src="{{CDN}}/subject_control.png" alt="">
+                        <h5 class="card-title">Subject Control</h5>
+                    </a>
+                    <hr style="color: black;">
+                    <a class="card-text"><i class="fa-solid fa-file-arrow-down"></i>&nbsp; Download Excel</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <a href="CENTRAL_SUBJECT_MANAGEMENT/">
+
+                        <img src="{{CDN}}/central_subject_management.png"
+                            alt="">
+                        <h5 class="card-title">Central Subject </h5>
+                    </a>
+                    <hr style="color: black;">
+                    <a class="card-text"><i class="fa-solid fa-file-arrow-down"></i>&nbsp; Download Excel</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <a href="USER_CONTROL/">
+                        <img src="{{CDN}}/user_control.png" alt="">
+                        <h5 class="card-title">User Control</h5>
+                    </a>
+                    <hr style="color: black;">
+                    <a class="card-text"><i class="fa-solid fa-file-arrow-down"></i>&nbsp; Download Excel</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <a href="STUDENT_MANAGEMENT/">
+
+                        <img src="{{CDN}}/student_management.jpg"
+                            alt="">
+                        <h5 class="card-title">Student Management</h5>
+                    </a>
+                    <hr style="color: black;">
+                    <a class="card-text"><i class="fa-solid fa-file-arrow-down"></i>&nbsp; Download Excel</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <a href="ATTENDACE_MANAGEMENT/">
+                        <img src="{{CDN}}/table.jpg" alt="">
+                        <h5 class="card-title">Attendance Control</h5>
+                    </a>
+                    <hr style="color: black;">
+                    <a class="card-text"><i class="fa-solid fa-file-arrow-down"></i>&nbsp; Download Excel</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <a href="DNOC_MANAGEMENT/">
+                        <img src="{{CDN}}/dnoc.jpg" alt="">
+                        <h5 class="card-title">D-NOC Management</h5>
+                    </a>
+                    <hr style="color: black;">
+                    <a class="card-text"><i class="fa-solid fa-file-arrow-down"></i>&nbsp; Download Excel</a>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Bootstrap JS and dependencies -->
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>

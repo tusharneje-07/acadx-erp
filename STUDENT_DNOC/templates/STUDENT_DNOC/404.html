@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Not Found</title>
+    <link rel="icon" href="{{CDN}}/icon.png">
+</head>
+<style>
+    /* Ensure the body covers the full viewport height */
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'poppinse', sans-serif;
+    overflow: hidden;
+}
+
+/* Container to center content */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+}
+
+/* Large 404 heading */
+h1 {
+    font-size: 10vw;
+    margin: 0;
+}
+
+/* Message styling */
+p {
+    font-size: 1.5rem;
+    margin: 10px 0 0;
+}
+
+/* Animated gradient background */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, #00c6ff, #0072ff, #00c6ff, #0072ff);
+    background-size: 400% 400%;
+    z-index: -1;
+    animation: gradientAnimation 10s linear infinite;
+}
+
+/* Keyframes for gradient animation */
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 20vw;
+    }
+
+    p {
+        font-size: 1.2rem;
+    }
+}
+.reset{
+    background-color: white;
+    padding: 20px 40px 20px 40px;
+    margin: 2rem;
+    font-size: 1.1rem;
+    text-decoration: none !important;
+    color: black;
+    border-radius: 10px;
+    font-weight: 600;
+}
+</style>
+
+<body>
+    <div class="container">
+        <h1>{{code}}</h1>
+        <p>{{msg1}}</p>
+        <p>{{msg2}}</p>
+        <p>{{msg3}}</p>
+        <a href="/" class="reset">Reset</a>
+        <a href="mailto:help.acadx@gmail.com" class="reset">Send a Report</a>
+    </div>
+</body>
+
+</html>

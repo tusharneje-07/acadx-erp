@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mark-Attendance</title>
+
+    <link rel="stylesheet"
+        href="{{CDN}}/MARK_ATTENDANCE_Style_matt.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://kit.fontawesome.com/c130a7452a.js" crossorigin="anonymous"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="{{CDN}}/icon.png">
+
+</head>
+<style>
+    .popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: white;
+        padding: 20px;
+        border: 1px solid #ccc;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        display: none;
+        /* Initially hide the popup */
+        width: 300px;
+    }
+
+    /* Style for the close button */
+    .close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        cursor: pointer;
+    }
+
+    /* Style for the blurred background */
+    .blur-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        backdrop-filter: blur(5px);
+        /* Adjust the blur amount as needed */
+        z-index: 999;
+        /* Ensure the blur background is behind the popup */
+    }
+    body{
+        background: linear-gradient(rgb(255, 255, 255),rgb(255, 255, 255));
+    }
+</style>
+
+<body>
+    <div class="main">
+        <div class="top-section">
+            <div class="top">
+                <!-- <label class="clas">CW | Third Year | Div-A </label> -->
+                <label class="clas">
+                    {{DEPT}} | {{YEAR}} | Div - {{DIV}}
+                </label>
+                <label class="sub">
+                    {{subjectInfo}} - {{ATT_TYPE}}
+                </label>
+            </div>
+
+            <div class="date-time">
+                <label for="date" class="day-tim" id="day_date">
+                    <?php echo "$display_DateandTime";?>
+                </label>
+                <label for="time" class="day-tim" id="time">00:00:00 AM</label>
+            </div>
+
+        </div>
+
+        <div class="container">
+
+            {% for line in roll_numbers %}
+            <div class='btn-row'>
+                {% for roll in line %}
+                <button onclick="addno('{{roll}}')" class='btn' id='btn'>{{roll}}</button>
+                {% endfor %}
+            </div>
+            {% endfor %}
+
+            <hr>
+            <div class="mark">
+                <form action="" method="post">
+                    <textarea id="txtid" name="txtname" class="fixed-width-textarea" readonly></textarea>
+                    <a style="height: 20px;" onclick="openPopup()" name="markatt" class="mBtn">Next &nbsp;<i
+                            class="fa-solid fa-chevron-right"></i></a>
+                </form>
+
+
+                <form action="" method="post">
+                    <a style="height: 20px; margin-top:10px; background-color: rgb(255, 206, 206); color:red;"
+                        onclick="document.location.href = '/LOGOUT/'" name="markatt" class="mBtn"><i
+                            class="fa-solid fa-arrow-right-from-bracket fa-flip-horizontal"></i>&nbsp; Cancel and Logout
+                    </a>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</body>
+<div id="popup" class="popup">
+    <span class="close" onclick="closePopup()"><i class="fa-solid fa-xmark"></i></span>
+    <p>Marking Attendance for <b>{{YEAR}}{{DEPT}}{{DIV}}</b> and Subject <b>{{subjectInfo}}</b></p>
+    <div style="display: inline-flex;">
+        <form action="/MARK_ATTENDANCE/MARKING_ATTENDACE/" method="post">
+            {% csrf_token %}
+            <input type="text" name="absent" value="" id="absent" hidden>
+            <Button type="submit" class="finalMark"><i class="fa-solid fa-list-check"></i>&nbsp; Mark Attendance</Button>
+
+        </form>
+
+
+        <Button onclick="shareOnWhatsApp()" class="shareonWp"><i class="fa-brands fa-whatsapp"></i>&nbsp; Share it on
+            Whatsapp</Button>
+        <script>
+            function shareOnWhatsApp() {
+                absentStudents = document.getElementById("txtid").value
+
+                if (absentStudents.length > 0) {
+                    console.log(absentStudents.length)
+                    absents = absentStudents.split(",")
+                } else {
+                    absents = []
+                    absentStudents = "No Absents Student/(s)"
+                }
+                countAbs = absents.length
+                prenstStd = parseInt("{{totalStd}}") - countAbs
+
+
+                persentage = ((prenstStd) / parseInt("{{totalStd}}")) * 100
+                console.log(persentage)
+
+
+
+                var text = "🔴 SAMS Attendance of Class *{{YEAR}}{{DEPT}}{{DIV}}* 🔴 \n\n {{ATTENDACE_INFO}} \n\n *Absent/Present Students* " + countAbs + "/" + prenstStd + "\n\n *Attendance Percentage is*  (" + persentage.toFixed(2) + "%) \n\n *Absent Students Roll Number(s)* : " + absentStudents + ".";
+
+
+                const now = new Date();
+
+                // Get the date components
+                const day = String(now.getDate()).padStart(2, '0');
+                const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+                const year = now.getFullYear();
+
+                // Get the time components
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+
+                // Format the date and time
+                const formattedDate = `${day}/${month}/${year}`;
+                const formattedTime = `${hours}:${minutes}`;
+
+
+                let [hr, min] = formattedTime.split(':');
+
+                // Convert hours and minutes to numbers
+                hr = parseInt(hr);
+                min = parseInt(min);
+
+                // Determine the period (AM/PM)
+                const period = hr >= 12 ? 'PM' : 'AM';
+
+                // Convert hours from 24-hour to 12-hour format
+                hr = hr % 12 || 12;
+
+                // Pad minutes with leading zero if necessary
+                min = min < 10 ? '0' + min : min;
+
+
+                var text = `🔴 *SAMS Attendance Report for Class {{className}}* 🔴 \n\n📚 {{ATTENDACE_INFO}} \n\n- *👥 Present Students:* ${prenstStd} \n\n- *📉 Absent Students:* ${countAbs}\n\n- *📊 Attendance Percentage:* ${persentage.toFixed(2)}% \n\n- *🚫 Absent Student Roll Number(s):* ${absentStudents} \n\n- *📅 Date and Time:* ${formattedDate} and ${hr}:${min} ${period} \n\n\n_Generated by *ACADX*_`
+
+                var url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+                window.open(url, '_blank');
+            }
+        </script>
+    </div>
+</div>
+
+<script>
+    function openPopup() {
+        absentStudents = document.getElementById("txtid").value
+        document.getElementById("absent").value = absentStudents
+        var popup = document.getElementById("popup");
+        var blurBackground = document.createElement("div");
+        blurBackground.classList.add("blur-background");
+        document.body.appendChild(blurBackground);
+        popup.style.display = "block";
+    }
+
+    // Function to close the popup
+    function closePopup() {
+        var popup = document.getElementById("popup");
+        var blurBackground = document.querySelector(".blur-background");
+        blurBackground.remove();
+        popup.style.display = "none";
+    }
+</script>
+
+<script src="{{CDN}}/MARK_ATTENDANCE_Style_matt.js"></script>
+
+</html>

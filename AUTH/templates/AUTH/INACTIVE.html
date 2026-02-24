@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Expired</title>
+</head>
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th,
+    td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+        padding-left: 1.3%;
+    }
+
+    th {
+        width: 10%;
+        background-color: #f2f2f2;
+    }
+</style>
+
+<body>
+    <img src="{% static 'SAMS/logo.png' %}" alt="acadx" height="30px"><br> <h4 style="margin-top: 10px;">ACADX License Details </h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Client-ID</th>
+                <th>Client-Name</th>
+                <th>Client-Activation</th>
+                <th>Client-IP</th>
+                <th>Authorized By</th>
+                <th>Version</th>
+                <th>License</th>
+                <th>Validity</th>
+                <th>DEPT</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                {% for item in data %}
+                {% if item == 1 %}
+                <td>ACTIVE</td>
+                {% elif item == 0 %}
+                <td>IN-ACTIVE</td>
+                {% else %}
+                <td>{{item}}</td>
+                {% endif %}
+                {% endfor %}
+            </tr>
+        </tbody>
+    </table>
+    <center style="margin-top: 20px;">
+        <h4>The product license has expired. Please contact the authorized vendor for renewal options.</h4>
+        <a href="mailto:help.acadx@gmail.com">help.acadx@gmail.com</a>
+    </center>
+
+    <center style="margin-top: 30px;">
+        <p style="font-size: 10px;">{{version}}</p>
+    </center>
+</body>
+
+</html>

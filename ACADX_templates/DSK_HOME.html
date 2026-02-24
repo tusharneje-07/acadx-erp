@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acadx | Home</title>
+    <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+    rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Agrandir:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <link rel="icon" href="{{CDN}}/icon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="{{CDN}}/DSK_HOME.css" />
+
+    <style>
+        a {
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <div class="left">
+                <!-- <img src="./light-logo.png" id="logo" alt="" width="100px" /> -->
+            </div>
+
+            <div class="right">
+                <div class="icon">
+                    <i class="fa-solid fa-bell" id="notification"></i>
+                    <i class="fa-solid fa-gear" id="setting"></i>
+                </div>
+                <div class="line">
+                    <div class="seperator"></div>
+                </div>
+                <div class="profile" id="profile">
+                    <div class="img-container">
+                        <img src="{{CDN}}/user.png" alt="pic" />
+                    </div>
+                    <div class="details">
+                        <h6 class="details-text-name">{{username}}</h6>
+                        <h6 class="details-text-role">{{type}}</h6>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- POPUP WINDOW FOR NOTIFICATION-->
+        <div id="popup" class="popup hidden">
+        </div>
+
+        <!-- POPUP WINDOW FOR SETTING -->
+        <div id="settings-popup" class="popup hidden">
+            <div class="popup-arrow"></div>
+            <div class="setting-item">
+                <span id="theme-text">Dark Theme</span>
+                <i class="fa-solid fa-toggle-off fa-xl" id="theme-toggle"></i>
+            </div>
+        </div>
+
+        <!-- POPUP WINDOW FOR PROFILE -->
+        <div id="profile-popup" class="profile-popup">
+            <div class="profile-details">
+                <img src="{{CDN}}/user.png" alt="Profile Picture"
+                    class="profile-picture" />
+                <div class="profile-info mt-2">
+                    <p class="profile-data">
+                        <i class="fa-regular fa-user"></i>&nbsp; {{username}}
+                    </p>
+                    <p class="profile-data">
+                        <i class="fa-regular fa-address-card"></i>&nbsp; {{type}}
+                    </p>
+                    <hr />
+                </div>
+                <div class="">
+                    <button class="logout-button" onclick="window.location.href='/LOGOUT/'">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Log Out
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- SIDE BAR -->
+            <div class="sidebar">
+                <footer class="intro">
+                    <div class="side-bar-content">
+                        <img src="{{CDN}}/wave.gif" alt="" class="gif" />
+                        <h4 class="headline">Welcome <br> Aboard...!</h4>
+                        <p class="txt">Let's transform the way you <br> work with ACADX.</p>
+                        <img src="{{CDN}}/logo_light.png" alt="acadXlogo"
+                            class="logo" id="logo" />
+                        <p class="version">1.3.0v</p>
+                    </div>
+                </footer>
+            </div>
+
+            <!-- DASHBOARD -->
+            <div class="dashboard">
+
+                <!-- ATTENDANCE -->
+                <div class="row mb-3">
+                    <div class="col-6 attendance" onclick="window.location.href='/MARK_ATTENDANCE/'">
+                        <button class="atten-btn">
+                            <div>
+                                <i class="fa-solid fa-user-check"></i>&nbsp; Mark Student
+                                Attendance
+                            </div>
+                            <i class="fa-solid fa-angle-right arrow"></i>
+                        </button>
+                    </div>
+                    {% if type == 'HOD' %}
+                    <div class="col-6 attendance" onclick="window.location.href='/MARK_ATTENDANCE/LOG/'">
+                        <button class="atten-btn">
+                            <div>
+                                <i class="fa-solid fa-clipboard-user"></i>&nbsp; Who Has
+                                Marked?
+                            </div>
+                            <i class="fa-solid fa-angle-right arrow"></i>
+                        </button>
+                    </div>
+                    {% else %}
+                    <div class="col-6 attendance" onclick="window.location.href='/SAMS/'">
+                        <button class="atten-btn older-version">
+                            <div>
+                                <i class="fa-solid fa-hourglass-start"></i>&nbsp; Load SAMS Older Version
+                                <sub>(1.2.0v)</sub>
+                            </div>
+                            <i class="fa-solid fa-angle-right arrow"></i>
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- MODULES -->
+                <div class="row">
+
+                    <!-- Student Attendance Management System -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow-sm sams" id="sams" onclick="window.location.href='/SAMS2/'">
+                            <div class="card-body">
+                                <div class="info">
+                                    <img src="{{CDN}}/text_sams.png" alt=""
+                                        class="heading" />
+                                    <h6 class="card-subtitle mb-2">
+                                        Student Attendance Management System
+                                    </h6>
+                                    <p class="card-text">
+                                        Say goodbye to manual attendance tracking headaches.
+                                        Effortlessly monitor & manage student attendance in
+                                        real-time.
+                                    </p>
+                                </div>
+                                <img src="{{CDN}}/vector_sams.png" alt="Attendance"
+                                    class="img-fluid" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Academic Score Management System -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow-sm sasm" id="sasm" onclick="window.location.href='/SASM/'"> 
+                            <div class="card-body">
+                                <div class="info">
+                                    <!-- <h2 class="card-title" style="color: #2a9548">
+                      <i class="fa-duotone fa-solid fa-graduation-cap"></i> SASM
+                    </h2> -->
+                                    <img src="{{CDN}}/text_sasm.png" alt=""
+                                        class="heading" />
+                                    <h6 class="card-subtitle mb-2">
+                                        Student Academic Score Management System
+                                    </h6>
+                                    <p class="card-text">
+                                        Automate grading with our Academic Score Management ERP
+                                        System, giving educators more time for personalized
+                                        instruction and student support.
+                                    </p>
+                                </div>
+                                <img src="{{CDN}}/vector_sasm.png" alt="Attendance"
+                                    class="img-fluid" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Digital NOC Form -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card shadow-sm dnoc" id="dnoc" onclick="window.location.href='/DNOC/'">
+                            <div class="card-body">
+                                <div class="info">
+                                    <!-- <h2 class="card-title" style="color: #ff8a16">
+                      <i class="fa-solid fa-clipboard-check"></i> DNOC
+                    </h2> -->
+                                    <img src="{{CDN}}/text_dnoc.png" alt=""
+                                        class="heading" />
+                                    <h6 class="card-subtitle mb-2">Digital NOC Form</h6>
+                                    <h6 class="card-subtitle mb-2">
+                                        (No Objection Certificate)
+                                    </h6>
+                                    <p class="card-text">
+                                        Elevate compliance and streamline approvals with our NOC
+                                        Form ERP System. With built-in security measures and audit
+                                        trails, ensure data integrity and confidentiality
+                                        throughout the process
+                                    </p>
+                                </div>
+                                <img src="{{CDN}}/vector_dnoc.png" alt="Attendance"
+                                    class="img-fluid" />
+                            </div>
+                        </div>
+                    </div>
+                    {% if type == 'HOD' %}
+                    <div class="row mb-5">
+                        <div class="col-6 attendance" onclick="window.location.href='/SAMS/'">
+                            <button class="atten-btn older-version">
+                                <div>
+                                    <i class="fa-solid fa-hourglass-start"></i>&nbsp; Load SAMS Older Version
+                                    <sub>(1.2.0v)</sub>
+                                </div>
+                                <i class="fa-solid fa-angle-right arrow"></i>
+                            </button>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{CDN}}/DSK_HOME.js"></script>
+
+    <script>
+        //POPUP FUNCTIONS
+        popupNotification();
+        popupProfile();
+        function Notifications(notification) {
+            const newParagraph = document.createElement('p');
+            newParagraph.innerHTML = notification;
+            const popupElement = document.getElementById('popup');
+            const newHrLine = document.createElement('hr');
+            newHrLine.style.color = "black"
+            if (popupElement) {
+              popupElement.appendChild(newParagraph);
+              popupElement.appendChild(newHrLine);
+
+            } else {
+              console.error('Element with ID "popup" not found.');
+            }
+          }
+          function decodeHtmlEntities(encodedStr) {
+            const txt = document.createElement('textarea');
+            txt.innerHTML = encodedStr;
+            return txt.value;
+          }
+    </script>
+    {% for item in notifications %}
+        <script>
+            var data = decodeHtmlEntities("{{item}}")
+            Notifications(data)
+        </script>
+    {% endfor %}
+</body>
+
+</html>

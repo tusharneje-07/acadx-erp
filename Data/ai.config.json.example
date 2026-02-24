@@ -1,0 +1,14 @@
+{
+    "generation_config": {
+        "temperature": 2,
+        "top_p": 0.95,
+        "top_k": 64,
+        "max_output_tokens": 8192,
+        "response_mime_type": "text/plain"
+    },
+    "model_name": "MODLE_NAME",
+    "API_KEY": "YOUR_KEY_HERE",
+    "max_words": 1000,
+    "generation_limit_max": 100,
+    "generation_limit": 7
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Selection</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet" />
+    <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+    <link rel="icon" href="{{CDN}}icon.ico" type="image/x-icon">
+
+
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            background: linear-gradient(#ce9dff, #ffffff);
+            background-repeat: no-repeat;
+            height: 100vh;
+        }
+
+        .custom-div {
+            padding: 20px;
+            margin-top: 1.5rem;
+        }
+
+        .title-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .main-title-text {
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .sub-title-text {
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .main-sub-title-text {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .container {
+            margin-top: 2rem;
+            padding: 0px 20px 0px 20px;
+        }
+
+        .heading {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .user {
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+        a{
+            color: black;
+            text-decoration: none;
+        }
+        a:hover{
+            color: black;
+            text-decoration: none;
+        }
+        .circle-btn {
+            width: 60px;
+            height: 60px;
+            background-color: #B368FF;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="text-container">
+            <h2 class="heading">Welcome <span id="user" class="user">Faculty!</span></h2>
+        </div>
+        <script>
+            setInterval(function () {
+                elem = document.getElementById("user")
+                if (elem.textContent == 'Faculty!') {
+                    elem.textContent = "Student!"
+                }
+                else {
+                    elem.textContent = "Faculty!"
+                }
+            }, 2000)
+        </script>
+        <hr>
+        <h4 class="main-title-text">Profile Selection</h4>
+        <h6 class="main-sub-title-text">Select your profile according to your profession</h6>
+        {% load static %}
+        <!-- Responsive Divs -->
+        <div class="row mt-4">
+            <div class="col-md-6 custom-div">
+                <a href="ACADX_LOGIN">
+                    <div class="text-center">
+                        
+                        <img width="230px" src="{{CDN}}/PROFILE_Faculty.png" alt="">
+                    </div>
+                    <h3 class="text-center mt-4 title-text">Faculty Login</h3>
+                    <h6 class="text-center sub-title-text">Login as faculty</h6>
+                </a>
+
+            </div>
+            <div class="col-md-6 custom-div">
+                <a href="/STUDENT_LOGIN/">
+                    <div class="text-center">
+                        <img width="230px" src="{{CDN}}/PROFILE_Student.png" alt="">
+                    </div>
+                    <h3 class="text-center mt-4 title-text">Student Login</h3>
+                    <h6 class="text-center sub-title-text">Login as student</h6>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGOUT Button -->
+    <div class="container">
+        <button class="circle-btn" onclick="window.location.href='/LOGOUT/'"><i
+                class="fa-solid fa-arrow-right-from-bracket"></i></button>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>

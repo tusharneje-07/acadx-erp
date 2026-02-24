@@ -1,0 +1,26 @@
+<form id="myForm">
+    <input type="checkbox" name="checkbox1"> Checkbox 1<br>
+    <input type="checkbox" name="checkbox2"> Checkbox 2<br>
+    <input type="checkbox" name="checkbox3"> Checkbox 3<br>
+    <input type="checkbox" name="checkbox4"> Checkbox 4<br>
+</form>
+
+<script>
+    console.log("Script executed"); // Check if the script is running
+    
+    function dodo(formId) {
+        var form = document.getElementById(formId);
+        if (!form) {
+            console.error("Form not found!");
+            return;
+        }
+        console.log(form)
+        var checkboxes = form.querySelectorAll('input[type="checkbox"]');
+        for (var i = 0; i < checkboxes.length; i++) {
+            checkboxes[i].checked = true;
+        }
+    }
+
+    // Call the function with the form ID
+    //checkAllCheckboxes('myForm');
+</script>

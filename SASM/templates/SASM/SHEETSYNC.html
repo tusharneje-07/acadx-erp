@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACADX | SASM-SHEET</title>
+    {% load static %}
+    <link rel="icon" href="{{CDN}}/icon.png">
+</head>
+
+<body>
+    {% if DFORMAT == "D3" %}
+    <div class="container p-3" id="D3TABLE" style="overflow-x: scroll; background-color: #f2f2f2;">
+        <style>
+            table {
+                border: 1px solid black;
+                border-collapse: collapse;
+            }
+
+            table td,
+            table th {
+                border: 1px solid black;
+                padding: 8px;
+            }
+        </style>
+        <!--  -->
+        <button onclick="document.getElementById('sheetsync').submit()">SUBMIT DATA</button>
+
+        <form method="post" name="sheetsync" id="sheetsync" action="UPDATESHEETSYNC">
+            <table>
+                <tr>
+                    <td colspan="{{TB_ToatalColSpan}}" style="align-content: center; justify-content: center;">
+                        <center>
+                            <h3>Maharashtra State Board of Technical Education</h3>
+                        </center>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="{{TB_ToatalColSpan}}">
+                        <center>
+                            <h3>PROGRESSIVE ASSESSMENT OF PRACTICALS</h3>
+                        </center>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="{{TB_ToatalColSpan}}">Academic Year : 2023-2024
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="5">Program -
+                    </td>
+                    <td colspan="5">Course - {{TB_Course}}
+                    </td>
+                    <td colspan="5">Course code: {{TB_CourseCode}}
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="10">Semester - {{TB_Semester}}</td>
+                    <td colspan="12">Name Of Faculty - {{TB_Faculty}}</td>
+                </tr>
+                <div id="onlyData">
+                    <tr>
+                        <td rowspan="2">Roll No.</td>
+                        <td rowspan="2">Enrollement No.</td>
+                        <td rowspan="2">Exam Seat No.</td>
+                        <td rowspan="2">Name Of Student</td>
+                        <td rowspan="1" colspan="{{TB_NumberOfPracticals}}">Experiment/job/assignment/sheet/Activity of
+                            the
+                            project
+                            (Marks out of {{maxMarks}} per
+                            Experiment)</td>
+                        <td rowspan="2">Total Marks out of ({{maxMarks}}*No. of Expt.)( )</td>
+                        <td rowspan="2">PA Marks of Practical Converted According to T.E. Scheme (Max Marks: )</td>
+                    </tr>
+                    <tr>
+                        {% for i in TB_NumberList %}
+                        <td>{{ i }}</td>
+                        {% endfor %}
+                    </tr>
+                    <!-- Repeated TR as Per the Data -->
+
+                    {% for row in TB_StudentData %}
+                    <tr>
+                        {% for data in row %}
+                        {% with enroll=row.1 %}
+                        <td><input type="text" name="{{forloop.counter}}|{{enroll}}" value="{{ data }}"
+                                style="size: auto; width:30px;"></td>
+                        {% endwith %}
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+
+                </div>
+
+                <tr style="border: none;">
+                    <td style="border: none;" colspan="22"></td>
+                </tr>
+                <tr style="border: none;">
+                    <td style="border: none;" colspan="22"></td>
+                </tr>
+                <tr style="border: none;">
+                    <td style="border: none;" colspan="22"></td>
+                </tr>
+                <tr style="border: none;">
+                    <td style="border: none;" colspan="22"></td>
+                </tr>
+                <tr style="border: none;">
+                    <td style="border: none;" colspan="2"></td>
+                    <td style="border: none;" colspan="9">(Name &amp; Signature of faculty )</td>
+                    <td style="border: none;" colspan="10">(Name &amp; Signature of HOD)</td>
+                </tr>
+            </table>
+            {% csrf_token %}
+        </form>
+    </div>
+    <!-- Script for Print Controls -->
+    <script>
+        function openInNewTab() {
+            var divContent = document.getElementById('D3TABLE').innerHTML;
+            var newWindow = window.open('', '_blank');
+            newWindow.document.write(divContent);
+        }
+
+        function printDataOnly() {
+            alert('We are Working on it!');
+            //var divContent = document.getElementById('onlyData').innerHTML;
+            //var newWindow = window.open('', '_blank');
+            //newWindow.document.write("<table>");
+            //newWindow.document.write(divContent);
+            //newWindow.document.write("</table>");
+        }
+
+        function printWithD3Format() {
+            var divContent = document.getElementById('D3TABLE').innerHTML;
+            var newWindow = window.open('', '_blank');
+            newWindow.document.write(divContent);
+            newWindow.document.close();
+            var a = newWindow.print();
+            // newWindow.close();
+        }
+        function exportExcel() {
+            alert('exportExcel');
+            document.getElementById('tableData').value = document.getElementById('D3TABLE').innerHTML
+            document.getElementById('excelExportForm').submit();
+        }
+    </script>
+
+    {% else %}
+
+    {% endif %}
+</body>
+
+</html>

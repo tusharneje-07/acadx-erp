@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://kit.fontawesome.com/c130a7452a.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://kit.fontawesome.com/c130a7452a.js" crossorigin="anonymous"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+        <link rel="icon" href="{{CDN}}/icon.png">
+
+<title>Attendace Marked...</title>
+<style>
+    body, html {
+        font-family: 'Lexend';
+        height: 100%;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        background-color: #f0f0f0;
+        overflow: hidden;
+    }
+    .success-animation {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100px;
+        height: 100px;
+        background-color: #4CAF50;
+        border-radius: 50%;
+        animation: successAnimation 2s ease-in-out infinite; /* Made the animation infinite */
+    }
+    .success-animation:before {
+        content: "✔";
+        font-size: 50px;
+        color: white;
+    }
+    @keyframes successAnimation {
+        0% {
+            transform: scale(0);
+            opacity: 0;
+        }
+        50% {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+        70% {
+            transform: scale(0.9);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+    .button {
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    .button:hover {
+        background-color: #0056b3;
+    }
+</style>
+</head>
+<body>
+
+<div class="success-animation" id="success-animation"></div>
+<h4>Attendance Marked for <b>{{YEAR}}{{DEPT}}{{DIV}}</b> and Subject <b>{{subjectInfo}}.</b></h4>
+
+<form id="form" action="/MARK_ATTENDANCE/LOGOUT/">
+    <button type="submit" class="button"><i class="fa-solid fa-house"></i> &nbsp;Home</button>
+</form>
+<p id="timer">Redirecting to the Home Page in ... 5</p>
+
+<script>
+    var a = 4
+    setInterval(function() {
+        if(a > 0){
+            document.getElementById("timer").innerHTML = "Redirecting to the Home Page in ... " + a
+            a = a-1
+        }
+        else{
+            document.getElementById("form").submit()
+        }
+    },1000)
+
+</script>
+
+</body>
+</html>

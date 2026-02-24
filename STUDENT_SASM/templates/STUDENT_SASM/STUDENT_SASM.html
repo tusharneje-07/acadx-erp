@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet" />
+    <!-- GOOGLE FONT -->
+
+    <!-- ICONS -->
+    <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+    <!-- ICONS -->
+
+    <title>Student SASM</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" />
+    <!-- BOOTSTRAP -->
+
+
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: scroll;
+            background: linear-gradient(#d9b3ff, #ffdefd);
+            height: 100%;
+            background-repeat: no-repeat;
+            font-family: "Lexend", sans-serif;
+        }
+
+        table {
+            border: 1px solid #000;
+            border-radius: 20px;
+        }
+
+        th,
+        tr,
+        td {
+            border: 1px solid #5d5d5d;
+        }
+
+        .container {
+            padding-left: 6%;
+            padding-right: 6%;
+            gap: 30px;
+        }
+
+        h5 {
+            line-height: 1.8rem;
+        }
+
+        .circle-btn {
+            width: 60px;
+            height: 60px;
+            background-color: #B368FF;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .card {
+            margin: 10%;
+            margin-top: 10%;
+            background-color: #ffffff;
+            text-align: left;
+            border-radius: 0.5rem;
+            max-width: 320px !important;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .header {
+            padding: 1.25rem 1rem 1rem 1rem;
+            background-color: #ffffff;
+        }
+
+        .image {
+            display: flex;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: #FEE2E2;
+            flex-shrink: 0;
+            justify-content: center;
+            align-items: center;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 9999px;
+        }
+
+        .image svg {
+            color: #DC2626;
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .content {
+            margin-top: 0.75rem;
+            text-align: center;
+        }
+
+        .title {
+            color: #111827;
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.5rem;
+        }
+
+        .message {
+            margin-top: 0.5rem;
+            color: #6B7280;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+        }
+
+        .actions {
+            margin: 0.75rem 1rem;
+            background-color: #F9FAFB;
+        }
+
+        .desactivate {
+            display: inline-flex;
+            padding: 0.5rem 1rem;
+            background-color: #DC2626;
+            color: #ffffff;
+            font-size: 1rem;
+            line-height: 1.5rem;
+            font-weight: 500;
+            justify-content: center;
+            width: 100%;
+            border-radius: 0.375rem;
+            border-width: 1px;
+            border-color: transparent;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .cancel {
+            display: inline-flex;
+            margin-top: 0.75rem;
+            padding: 0.5rem 1rem;
+            background-color: #ffffff;
+            color: #374151;
+            font-size: 1rem;
+            line-height: 1.5rem;
+            font-weight: 500;
+            justify-content: center;
+            width: 100%;
+            border-radius: 0.375rem;
+            border: 1px solid #D1D5DB;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .showInfo {
+            padding: 5px 20px 5px 20px;
+            border: none;
+            text-decoration: none !important;
+            border-radius: 5px;
+            background-color: #B368FF;
+            color: white;
+            display: inline-block;
+        }
+
+        .showInfo:hover {
+            padding: 5px 20px 5px 20px;
+            border: none;
+            text-decoration: none !important;
+            border-radius: 5px;
+            background-color: #B368FF;
+            color: white;
+            display: inline-block;
+            cursor: pointer !important;
+        }
+        .centered-div {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mb-3">
+        <div class="head mt-4">
+            <h4>SASM - Student Acadamic Score Management</h4>
+        </div>
+    </div>
+
+
+    <div class="container">
+        <form action="SELECT_STUDENT_SASM" method="post" id="STUDENT_SASM_FORM">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-12 col-md-6 mb-3">
+                    <label for="selectMenu1" class="form-label">Select Semester</label>
+                    <select name="SEM" id="selectMenu1" class="form-select" aria-label="Select menu example 1">
+                        {% for sem in semester %}
+                        <option value="{{sem}}">Semester {{sem}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <label for="selectMenu2" class="form-label">Select Scheme</label>
+                    <select name="SCH" id="selectMenu2" class="form-select" aria-label="Select menu example 2">
+                        <option value="D">Scheme I</option>
+                        <option value="K">Scheme K</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <a onclick="submitForm()" class="showInfo" id="showInfo"><i class="fa-solid fa-eye"></i>&nbsp; Show
+                        Info</a>
+                </div>
+        </form>
+    </div>
+    </div>
+
+
+    {% if execution %}
+    <div id="main_content">
+        <div class="container">
+            <hr class="mt-2">
+        </div>
+        <div class="container mt-2">
+            <h5><i class="fa-solid fa-user-graduate"></i>&nbsp; Student Information</h5>
+            <table class="table mt-3">
+                <tbody>
+                    <tr>
+                        <th scope="row">Roll No.</th>
+                        <td>{{student_data.0}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Full Name</th>
+                        <td>{{student_data.1}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Enrollment</th>
+                        <td>{{student_data.2}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Class</th>
+                        <td>{{student_data.3}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Divison</th>
+                        <td>{{student_data.4}}</td>
+                    </tr>
+                    <th scope="row">Subjects</th>
+                    <td>{{student_data.5}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        {% for subject in table_data %}
+        <div class="container mt-4">
+            <h5><i class="fa-solid fa-circle-dot"></i>&nbsp; ({{subject.0}})-{{subject.1}} [{{subject.2}}]</h5>
+
+            <button onclick="Collapse_open(this,'BTN{{subject.0}}')" class="btn btn-secondary">Expand&nbsp; <i
+                    class="fa-solid fa-angle-down"></i></button>
+            <table class="table mt-3" id="{{subject.0}}" style="display: none;">
+                <tbody>
+                    <tr class="fac_name">
+                        <th class="fac_name" scope="row">Faculty Name</th>
+                        <td class="fac_name">{{subject.3}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Total Practicals</th>
+                        <td>{{subject.4}}</td>
+                    </tr>
+                    <!-- Adding Total Practicals -->
+                    {% for p,m in subject.5 %}
+                    <tr>
+                        <th scope="row">{{p}}</th>
+                        <td>{{m}}</td>
+                    </tr>
+                    {% endfor %}
+
+                    <!-- <tr>
+                        <th scope="row">Practical No. 2</th>
+                        <td>21/25</td>
+                    </tr> -->
+                    <tr>
+                        <th scope="row">Total Marks</th>
+                        <td>{{subject.6}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Average Marks</th>
+                        <td>{{subject.7}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        {% endfor %}
+
+        <!-- Unit Test Marks Data -->
+        <div class="container mt-4">
+            <h5><i class="fa-regular fa-circle-dot"></i>&nbsp; Unit Test Marks</h5>
+            <button onclick="Collapse_open(this,'BTNUTTABLE')" class="btn btn-secondary">Expand&nbsp; <i
+                    class="fa-solid fa-angle-down"></i></button>
+            <table class="table mt-3" id="UTTABLE" style="display: none;">
+                <thead>
+                    <th>Test</th>
+                    <th>UT1 ({{UTMAX}})</th>
+                    <th>UT2 ({{UTMAX}})</th>
+                    <th>AVG</th>
+                </thead>
+                <tbody>
+                    {% for item in utdata %}
+                    <tr class="fac_name">
+                        <th class="fac_name" scope="row">{{item.0}}</th>
+                        {% for data in item.1 %}
+                        <td class="fac_name">{{data}}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                    <!-- <tr class="fac_name">
+                        <th class="fac_name" scope="row">Subject</th>
+                        <td class="fac_name">18</td>
+                        <td class="fac_name">18</td>
+                        <td class="fac_name">18</td>
+                    </tr> -->
+                </tbody>
+            </table>
+            <hr>
+            <p class="mt-3"><i class="fa-solid fa-note-sticky fa-fade"></i>&nbsp; <b>NOTE :</b> 
+                If a subject is not shown here, it simply means the subject teacher has not yet registered the information for that subject. This applies to both experiment/manual marks and unit test scores.  
+ 
+                
+                <br><br>Once they are
+                registered, you will be able to see the information on this page.</p>
+        </div>
+
+    </div>
+
+
+
+
+    <!-- Footer With Logo -->
+    <div class="container mb-4" style="text-align: center;">
+        <hr class="mt-2">
+        <!-- Generated By Logo -->
+        {% load static %}
+        <img src="{{CDN}}/logo.png" height="30px" width="auto" alt="" />
+        <p style="font-size: 0.5rem;">{{version}}v</p>
+    </div>
+    {% endif %}
+
+    <!-- LOGOUT Button -->
+    <div class="container">
+        <button class="circle-btn" onclick="window.location.href='/STUDENT_LOGIN/STUDENT_HOME'"><i
+                class="fa-solid fa-home"></i></button>
+    </div>
+
+    <!-- Error Div -->
+    <div class="centered-div">
+        <div id="error-div">
+            <div class="card">
+                <div class="header">
+                    <div class="image"><svg aria-hidden="true" stroke="currentColor" stroke-width="1.5"
+                            viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"
+                                stroke-linejoin="round" stroke-linecap="round"></path>
+                        </svg></div>
+                    <div class="content">
+                        <span class="title">Error Occured!</span>
+                        <p class="message">
+                            {{e}}
+                        </p>
+                    </div>
+                    <div class="actions">
+                        <button class="desactivate" id="timer" onclick="closeError()" type="button">Back</button>
+                        <button class="cancel" type="button" onclick='window.location.href="/LOGOUT/"'>Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <!-- Handling Body Background -->
+    {% if not execution or errors %}
+    <script>
+        document.body.style.height = '100vh';
+    </script>
+    {% endif %}
+
+
+    <!-- Handling the Main Container and Errors -->
+    {% if errors %}
+    <script>
+        document.getElementById("error-div").style.display = "";
+        var a = 11;
+        setInterval(function () {
+            document.getElementById("timer").innerHTML = `Closing in...${a}`;
+            if (a == 0) {
+                document.getElementById("error-div").style.display = "none";
+                window.history.back();
+            }
+            a -= 1;
+
+        }, 1000)
+
+        function closeError() {
+            document.getElementById("error-div").style.display = "none";
+        }
+    </script>
+    {% else %}
+    <script>
+        document.getElementById("error-div").style.display = "none";
+    </script>
+    {% endif %}
+
+</body>
+<script>
+    function submitForm() {
+        document.getElementById("showInfo").innerHTML = `<i class="fa-solid fa-circle-notch fa-spin-pulse"></i>&nbsp; Loading...`;
+        document.getElementById("showInfo").style.color = "#FFFFFF";
+        document.getElementById("showInfo").style.backgroundColor = "#98a2b3";
+        document.getElementById("STUDENT_SASM_FORM").submit();
+    }
+    function Collapse_open(btn, elem) {
+
+        tableID = elem.slice(3)
+        table = document.getElementById(tableID)
+        button = btn
+        if (table.style.display == '' || table.style.display == null || table.style.display === '') {
+            btn.innerHTML = `Expand&nbsp; <i class="fa-solid fa-angle-down"></i>`;
+            table.style.display = 'none';
+        }
+        else {
+            btn.innerHTML = `Collapse&nbsp; <i class="fa-solid fa-angle-up"></i>`;
+            table.style.display = '';
+        }
+    }
+</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.min.js"></script>
+
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acadx | Attendance Sheet</title>
+  <script src="https://kit.fontawesome.com/1e65ae6775.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <!-- <link rel="stylesheet" href="{% static 'SAMS2_ATT_SHEET.css'%}" /> -->
+  <link rel="stylesheet" href="{{CDN}}/SAMS2_ATT_SHEET.css" />
+  <link rel="icon" href="{{CDN}}/icon.ico" type="image/x-icon">
+</head>
+
+<body>
+  <div class="main-container">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="left">
+        <img src="{{CDN}}/sams_logo_light.png" id="logo" alt="" width="100px">
+      </div>
+
+      <div class="right">
+        <div class="icon">
+          <i class="fa-solid fa-bell" id="notification"></i>
+          <i class="fa-solid fa-gear" id="setting"></i>
+        </div>
+        <div class="line">
+          <div class="seperator"></div>
+        </div>
+        <div class="profile" id="profile">
+          <div class="img-container">
+            <img src="{{CDN}}/user.png" alt="pic" />
+          </div>
+          <div class="details">
+            <h6 class="details-text-name">{{username}}</h6>
+            <h6 class="details-text-role">{{type}}</h6>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- POPUP WINDOW FOR NOTIFICATION-->
+    <div id="popup" class="popup hidden">
+    </div>
+
+    <!-- POPUP WINDOW FOR SETTING -->
+    <div id="settings-popup" class="popup hidden">
+      <div class="popup-arrow"></div>
+      <div class="setting-item">
+        <span id="theme-text">Dark Theme</span>
+        <i class="fa-solid fa-toggle-off fa-xl" id="theme-toggle"></i>
+      </div>
+    </div>
+
+    <!-- POPUP WINDOW FOR PROFILE -->
+    <div id="profile-popup" class="profile-popup">
+      <div class="profile-details">
+        <img src="{{CDN}}/user.png" alt="Profile Picture" class="profile-picture">
+        <div class="profile-info mt-2">
+          <p class="profile-data"><i class="fa-regular fa-user"></i>&nbsp; {{username}}</p>
+          <p class="profile-data"><i class="fa-regular fa-address-card"></i>&nbsp; {{type}}</p>
+          <hr>
+        </div>
+        <div>
+          <button class="logout-button" onclick="window.location.href='/LOGOUT/'"><i
+              class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Log Out</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- PROGRESS BAR -->
+    <div class="progress">
+      <!-- <div class="progress-bar"></div> -->
+      <div class="loader"></div>
+    </div>
+
+    <div class="content">
+      <!-- SIDE BAR -->
+      <div class="sidebar">
+        <div class="sidebar-item">
+          <i class="fa-solid fa-square-poll-vertical fa-lg"></i>
+          <span class="sidebar-text" style="cursor: pointer;" onclick="window.location.href='/SAMS2/'">Dashboard</span>
+          <i class="fas fa-chevron-down dropdown-icon"></i>
+        </div>
+        <div class="dropdown-content-wrapper">
+          <div class="dropdown-content">
+            <a href="/SAMS2/" class="sidebar-item sub-item" id="home-item">
+              <i class="fa-solid fa-house"></i>
+              <span class="sidebar-text">Home</span>
+            </a>
+            <a href="/SAMS2/GENERATE/" class="sidebar-item sub-item" id="report-item">
+              <i class="fa-solid fa-star"></i>
+              <span class="sidebar-text">Generative Report</span>
+            </a>
+          </div>
+        </div>
+        <!-- ATTENDANCE FEATURES -->
+        <div class="sidebar-item">
+          <i class="fa-solid fa-calendar-days" style="color: #1890FF;"></i>
+          <span class="sidebar-text" style="color: #1890FF; cursor: pointer;" onclick="window.location.href='/SAMS2/DAY_ATTENDANCE/'">Attendance</span>
+          <i class="fas fa-chevron-down Attendance-icon" data-target="attendance-dropdown"
+            style="transform: rotate(180deg);"></i>
+        </div>
+        <div class="dropdown-content-wrapper" id="attendance-dropdown">
+          <div class="attendance-content" style="display: flex;">
+            <a href="/SAMS2/DAY_ATTENDANCE/" onclick="StartProgressBar();" class="sidebar-item sub-item"
+              id="day-attendance-item">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span class="sidebar-text">Day Attendance</span>
+            </a>
+            <a href="/SAMS2/ATTENDANCE_SHEET/" onclick="StartProgressBar();" class="sidebar-item sub-item selected"
+              id="attendanceSheet-item">
+              <i class="fa-solid fa-users-rectangle"></i>
+              <span class="sidebar-text">Attendance Sheet</span>
+            </a>
+            <a href="/SAMS2/LOW_ATTENDANCE/" onclick="StartProgressBar();" class="sidebar-item sub-item"
+              id="attendanceSheet-item">
+              <i class="fa-solid fa-chart-column"></i>
+              <span class="sidebar-text">Low Attendance</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- SUBJECT WISE ATTENDANCE FEATURE -->
+        <div class="sidebar-item">
+          <i class="fa-solid fa-book"></i>
+          <span class="sidebar-text" style="cursor: pointer;" onclick="window.location.href='/SAMS2/SUBJECT_ATTENDANCE/'">Subject</span>
+          <i class="fas fa-chevron-down subject-icon"></i>
+        </div>
+        <div class="dropdown-content-wrapper">
+          <div class="subject-content">
+            <a href="/SAMS2/SUBJECT_ATTENDANCE/" class="sidebar-item sub-item" id="sub-item">
+              <i class="fa-solid fa-square-check"></i>
+              <span class="sidebar-text">Subject Attendance</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="dashboard">
+        <div class="status">
+          <div class="back" onclick="window.history.back(); StartProgressBar()" style="cursor: pointer;">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back</span>
+          </div>
+          <div class="back" onclick="window.location.href='/HOME/'; StartProgressBar()" style="cursor: pointer;">
+            <i class="fa-solid fa-house"></i>
+            <span>HOME</span>
+          </div>
+          <div class="home">
+            <label>Attendance</label>
+            <label>/<span style="color: #1890FF; cursor: pointer"
+                onclick="window.location.reload(true); StartProgressBar();"> Attendance
+                Sheet</span></label>
+          </div>
+        </div>
+        <!-- CONTAINER -->
+        <div class="container">
+          <div class="form">
+            <h5>Attendance Sheet</h5>
+            <form action="" method="post" class="row selecting-details">
+              {% csrf_token %}
+              <div class="col">
+                <label for="select-class-year" class="form-label">Select Class Year</label>
+                <div class="custom-select-container">
+                  <select class="custom-select input" id="year" name="year" onchange="change_sem(this.value)">
+                    <option value="FY">FY</option>
+                    <option value="SY" selected>SY</option>
+                    <option value="TY">TY</option>
+
+                  </select>
+
+                  <script>
+
+                  </script>
+                </div>
+
+              </div>
+
+              <div class="col">
+                <label for="inputCity" class="form-label">Select Division</label>
+                <div class="custom-select-container">
+                  <select class="input custom-select" name="division" id="div">
+                    <option value="A" selected>A</option>
+                    <option value="B">B</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col">
+                <label for="inputCity" class="form-label">Select Semester</label>
+                <div class="custom-select-container">
+                  <select class="input custom-select" name="semester" id="sem">
+                    <option value="3" selected>Semester 3</option>
+                    <option value="4">Semester 4</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col">
+                <label for="Select-date" class="form-label">From </label>
+                <input type="date" class="input custom-select" id="FromDate" name="from_date" style="width: 100%;" />
+              </div>
+
+              <div class="col">
+                <label for="Select-date" class="form-label">To</label>
+                <input type="date" class="input custom-select" id="ToDate" name="to_date" style="width: 100%;" />
+              </div>
+
+              <script>
+                const today = new Date();
+
+                // Format the date as YYYY-MM-DD
+                const year = today.getFullYear();
+                const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+                const day = String(today.getDate()).padStart(2, '0');
+                const formattedDate = `${year}-${month}-${day}`;
+
+                // Set the value of the date picker to the current date
+                document.getElementById('FromDate').value = formattedDate;
+                document.getElementById('ToDate').value = formattedDate;
+              </script>
+
+
+          </div>
+          <style>
+            .in-row {
+              display: flex;
+              margin-top: 2rem;
+            }
+          </style>
+          <div class="in-row">
+
+            <div class="col">
+              <label for="Select-date" class="form-label">Valuation &nbsp; <i
+                  class="fa-solid fa-circle-info"></i></label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="avg_of" name="avg_of" />
+                <label class="form-check-label" for="avg_of">
+                  Practical Mean
+                </label>
+              </div>
+            </div>
+
+            <div class="col">
+              <label for="Select-date" class="form-label">Display&nbsp; <i class="fa-solid fa-circle-info"></i></label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="count_display" name="count_display"
+                  checked />
+                <label class="form-check-label" for="count_display">
+                  Show Count
+                </label>
+              </div>
+            </div>
+
+            <div class="col">
+              <label for="Select-date" class="form-label">Max Attendance&nbsp; <i
+                  class="fa-solid fa-circle-info"></i></label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" onchange="change_batch(this.checked)"
+                  id="max_attendance" name="max_attendance" checked />
+                <label class="form-check-label" for="count_display">
+                  TH/PR Separate
+                </label>
+              </div>
+            </div>
+            <script>
+
+            </script>
+            <div class="col">
+              <label for="Select-date" class="form-label">Batch Waise&nbsp; <i
+                  class="fa-solid fa-circle-info"></i></label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="batch_sep" name="batch_sep" checked />
+                <label class="form-check-label" for="batch_sep">
+                  Batch Separate
+                </label>
+              </div>
+            </div>
+
+
+            <div class="col">
+              <button class="submit-btn"
+                onclick="this.style.color = '#2a2b2a'; this.style.backgroundColor = '#969696'; StartProgressBar()"
+                style="padding: 0.4rem 1rem;">Submit</button>
+            </div>
+
+          </div>
+          </form>
+
+
+
+          {% if form_submit and not err %}
+          <script>
+            document.getElementById('year').value = "{{year}}"
+            document.getElementById('div').value = "{{div}}"
+            document.getElementById('sem').value = "{{sem}}"
+            document.getElementById('sem').value = "{{sem}}"
+            document.getElementById('FromDate').value = "{{from_date}}"
+            document.getElementById('ToDate').value = "{{to_date}}"
+          </script>
+
+          {% if batch_sep %}
+          <script>
+            document.getElementById('batch_sep').checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById('batch_sep').checked = false
+          </script>
+          {% endif %}
+
+          {% if max_attendance %}
+          <script>
+            document.getElementById('max_attendance').checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById('max_attendance').checked = false
+          </script>
+          {% endif %}
+
+          {% if count_display %}
+          <script>
+            document.getElementById('count_display').checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById('count_display').checked = false
+          </script>
+          {% endif %}
+
+          {% if avg_of %}
+          <script>
+            document.getElementById('avg_of').checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById('avg_of').checked = false
+          </script>
+          {% endif %}
+
+          <hr />
+          <div class="btn-section">
+            <h5>Showing Attendance Sheet of Class {{class_name}} From <span>{{from_date}} to {{to_date}}</span></h5>
+            <div class="btn-grp">
+              <div class="left-btns">
+                <button class="button" onclick="printStudentList()">
+                  <i class="fa-solid fa-print"></i>&nbsp; Print Attendance Sheet
+                </button>
+                <button class="button" onclick="exportExcel()">
+                  <i class="fa-solid fa-file-excel"></i>&nbsp; Export Excel Sheet
+                </button>
+                <button class="button" onclick="exportToPDF()">
+                  <i class="fa-solid fa-file-pdf"></i>&nbsp; Export PDF Sheet <sub>(<i
+                      class="fa-solid fa-lock"></i>&nbsp;
+                    Premium)
+                </button>
+                <button class="button" onclick="openTableInNewTab()">
+                  <i class="fa-solid fa-window-maximize"></i>&nbsp; Open In New Tab
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="std-list" style="overflow-x: scroll;">
+            <h6>Overall Performance of Class {{class_name}} : {{overall_performance}}%</h6>
+            <div id="std-list">
+              <table class="stud-table table-bordered" id="attendanceSheet">
+                <thead>
+                  <tr>
+                    <th rowspan="3">ROLL NO.</th>
+                    <th rowspan="3">NAME OF STUDENT</th>
+
+                    <!-- <th colspan="4">MGT - 22509</th> -->
+                    {% for item in subject_name_code %}
+                    <th colspan="4">{{item}}</th>
+                    {% endfor %}
+                    <th rowspan="3">TOT <br> */{{total_per}}%</th>
+                    <th rowspan="3">AVG <br> */100%</th>
+                  </tr>
+                  <tr>
+                    {% for item in subject_name_code %}
+                    <th>TH</th>
+                    <th>PR</th>
+                    <th>TOT</th>
+                    <th>PER</th>
+                    {% endfor %}
+
+
+                  </tr>
+                  <tr>
+                    {% for item in count_lect_pact_DISP %}
+                    <th>{{ item|safe }}</th>
+                    {% endfor %}
+
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for std in std_data %}
+                  <tr>
+                    {% for data in std %}
+                    <td>{{data}}</td>
+                    {% endfor %}
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+
+              <style>
+                .watermark {
+                  display: block;
+                  justify-content: center;
+                  text-align: center;
+                  margin-top: 5rem;
+                }
+
+                .watermark p {
+                  font-size: 10px;
+                  margin: 0px;
+                }
+              </style>
+              <div class="watermark">
+                <p>Generated and Published By,</p>
+                <img src="{{CDN}}/logo_dark.png" alt="" height="40">
+              </div>
+            </div>
+          </div>
+          {% else %}
+          {% if err %}
+          <script>
+            document.getElementById('year').value = "{{year}}"
+            document.getElementById('div').value = "{{div}}"
+            document.getElementById('sem').value = "{{sem}}"
+            document.getElementById('sem').value = "{{sem}}"
+            document.getElementById('FromDate').value = "{{from_date}}"
+            document.getElementById('ToDate').value = "{{to_date}}"
+          </script>
+
+          {% if batch_sep %}
+          <script>
+            document.getElementById('batch_sep').checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById('batch_sep').checked = false
+          </script>
+          {% endif %}
+
+          {% if max_attendance %}
+          <script>
+            document.getElementById('max_attendance').checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById('max_attendance').checked = false
+          </script>
+          {% endif %}
+
+          {% if count_display %}
+          <script>
+            document.getElementById('count_display').checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById('count_display').checked = false
+          </script>
+          {% endif %}
+
+          {% if avg_of %}
+          <script>
+            document.getElementById('avg_of').checked = true
+          </script>
+          {% else %}
+          <script>
+            document.getElementById('avg_of').checked = false
+          </script>
+          {% endif %}
+          <div style="text-align: center;">
+            <hr />
+            <img style="margin: 1.5rem;" src="{{CDN}}/sams2_error.svg" alt=""
+              height="280" width="280" alt="Complete the form to unlock your results!">
+            <p style="padding-bottom: 0.5rem; font-weight: 700;">Oops! Something went wrong. Please try selecting a
+              different parameter or data</p>
+            <p style="padding-bottom: 0.5rem;">ERROR : {{error_data}}</p>
+          </div>
+          {% else %}
+          <div style="text-align: center;">
+            <!-- <img src="{{CDN}}/sams_logo_light.png" alt="No Recored Found for Selected Parameter!"> -->
+            <hr />
+            <img style="margin: 1.5rem;" src="{{CDN}}/fill_data.svg" alt=""
+              height="300" width="300" alt="Complete the form to unlock your results!">
+            <p>Complete the form to unlock your results!</p>
+          </div>
+          {% endif %}
+
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.16.9/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.6.0/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.5.0/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- <script src="{% static 'SAMS2_ATT_SHEET.js'%}"></script> -->
+  <script src="{{CDN}}/SAMS2_ATT_SHEET.js"></script>
+
+  <script>
+    //SIDEBAR FUNCTIONS
+    dashboardDrop();
+    // selectingFeature();
+
+    //POPUP FUNCTIONS
+    popupNotification();
+    // popupSettings();
+    popupProfile();
+
+    function Notifications(notification) {
+      const newParagraph = document.createElement('p');
+      newParagraph.innerHTML = notification;
+      const popupElement = document.getElementById('popup');
+      const newHrLine = document.createElement('hr');
+      newHrLine.style.color = "black"
+      if (popupElement) {
+        popupElement.appendChild(newParagraph);
+        popupElement.appendChild(newHrLine);
+
+      } else {
+        console.error('Element with ID "popup" not found.');
+      }
+    }
+    function decodeHtmlEntities(encodedStr) {
+      const txt = document.createElement('textarea');
+      txt.innerHTML = encodedStr;
+      return txt.value;
+    }
+    StopProgressBar()
+  </script>
+</body>
+{% for item in notifications %}
+<script>
+  var data = decodeHtmlEntities("{{item}}")
+  Notifications(data)
+</script>
+{% endfor %}
+
+</html>
