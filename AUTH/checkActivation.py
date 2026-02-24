@@ -5,9 +5,9 @@ def runQuery(query):
     try:
         connection = pymysql.connect(
             host='bkzcfkoohjy13qamogvr-mysql.services.clever-cloud.com',
-            user='uwkpzzq6ncfburhd',
-            password='mr03nEa5h2JVmdaOE7Xp',
-            database='bkzcfkoohjy13qamogvr',
+            user='',
+            password='',
+            database='',
         )
         cursor = connection.cursor()
         cursor.execute(query)
